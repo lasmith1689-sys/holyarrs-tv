@@ -195,6 +195,7 @@ struct ODMoviePage: View {
     @State private var resume: Double?
     @State private var watching: LiveRequest?
     @State private var casting = false
+    @State private var imdbInfo: IMDbInfo?
 
     private var duration: Double? { info["duration_s"].double }
 
@@ -209,6 +210,7 @@ struct ODMoviePage: View {
                     VStack(alignment: .leading, spacing: S(24)) {
                         Text(item.title).font(.system(size: F(64), weight: .bold)).lineLimit(2).minimumScaleFactor(0.6)
                         Text(meta).font(.system(size: F(26))).foregroundStyle(Theme.dim)
+                        if let i = imdbInfo { IMDbBadge(info: i) }
                         if let plot = info["plot"].string {
                             Text(plot).font(.system(size: F(26))).lineLimit(6).frame(maxWidth: W(1100), alignment: .leading)
                         }
@@ -242,6 +244,7 @@ struct ODMoviePage: View {
             info = (try? await RTXAPI(base: base).get("tv/ondemand/movie", [URLQueryItem(name: "id", value: item.id)])) ?? .null
             let p = await pos
             resume = p["movie-\(item.id)"]
+            imdbInfo = await IMDb.lookup(base, kind: "movie", title: item.title, year: item.year, od: "movie:\(item.id)")
         }
         .fullScreenCover(item: $watching, onDismiss: {
             Task { resume = await OnDemand.positions(rtx.base)["movie-\(item.id)"] }
@@ -276,6 +279,7 @@ struct ODSeriesPage: View {
     @State private var resume: [String: Double] = [:]
     @State private var loading = true
     @State private var watching: LiveRequest?
+    @State private var imdbInfo: IMDbInfo?
 
     private var seasons: [JSON] { info["seasons"].array }
 
@@ -291,6 +295,7 @@ struct ODSeriesPage: View {
                         VStack(alignment: .leading, spacing: S(18)) {
                             Text(item.title).font(.system(size: F(60), weight: .bold)).lineLimit(2).minimumScaleFactor(0.6)
                             Text(item.line).font(.system(size: F(24))).foregroundStyle(Theme.dim)
+                            if let i = imdbInfo { IMDbBadge(info: i) }
                             if let plot = info["plot"].string {
                                 Text(plot).font(.system(size: F(24))).lineLimit(5).frame(maxWidth: W(1100), alignment: .leading)
                             }
@@ -330,6 +335,7 @@ struct ODSeriesPage: View {
             info = (try? await RTXAPI(base: base).get("tv/ondemand/series", [URLQueryItem(name: "id", value: item.id)])) ?? .null
             resume = await pos
             loading = false
+            imdbInfo = await IMDb.lookup(base, kind: "series", title: item.title, year: item.year, od: "series:\(item.id)")
         }
         .fullScreenCover(item: $watching, onDismiss: { Task { resume = await OnDemand.positions(rtx.base) } }) {
             LivePlayerScreen(request: $0)

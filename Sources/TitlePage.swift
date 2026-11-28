@@ -16,6 +16,8 @@ struct TitleInfo {
     var rating: String?
     var network: String?
     var tmdb: String?
+    /// IMDb id from HolyArrs (ids.imdb), for the IMDb rating and link.
+    var imdb: String?
     var titleId: Int?
     var neverAdd = false
     var stateLabel: String?
@@ -87,6 +89,8 @@ struct TitlePage: View {
     @State private var onDemand: (id: String, ext: String)?
     @State private var watchNow: LiveRequest?
     @AppStorage("watchNow4K") private var watchNow4K = true
+    /// IMDb rating and link (the PC's copy of IMDb's datasets).
+    @State private var imdbInfo: IMDbInfo?
 
     var body: some View {
         ZStack {
@@ -112,6 +116,10 @@ struct TitlePage: View {
             await checkPC()
             if let info, info.kind == .show, let id = info.titleId { pcEpisodes = await rtx.show(titleId: id) }
             await findOnDemand()
+            if let info, info.kind != .artist {
+                imdbInfo = await IMDb.lookup(rtx.base, imdb: info.imdb, tmdb: info.tmdb, kind: info.kind == .show ? "series" : "movie",
+                                             title: info.name, year: info.year, film: rtxFilm?.id)
+            }
         }
         .fullScreenCover(item: $playing) { req in
             PlayerScreen(request: req).onDisappear { Task { await rtx.syncPositions() } }
@@ -185,6 +193,7 @@ struct TitlePage: View {
             if let r = info.runtime, r > 0 { Text(r >= 60 ? "\(r / 60)h \(r % 60)m" : "\(r)m") }
             if let n = info.network { Text(n) }
             if let r = info.rating { Badge(text: r) }
+            if let i = imdbInfo { IMDbBadge(info: i) }
             if let q = info.quality { Badge(text: q) }
             if let f = rtxFilm { Badge(text: f.label) }
             if let hdr = rtxFilm?.range, hdr != "SDR" { Badge(text: hdr) }
@@ -457,6 +466,7 @@ struct TitlePage: View {
         i.runtime = t["runtime_minutes"].int
         i.rating = t["rating"].string
         i.tmdb = t["ids"]["tmdb"].string ?? i.tmdb
+        i.imdb = t["ids"]["imdb"].string ?? i.imdb
         i.titleId = t["id"].int ?? i.titleId
         let slots = t["slots"].array
         i.stateLabel = slots.first?["state_label"].string ?? "In library"
@@ -509,6 +519,7 @@ struct TitlePage: View {
         let list = l[i.kind == .show ? "shows" : "movies"].array
         guard let hit = list.first(where: { $0["ids"]["tmdb"].string == i.tmdb }) ?? list.first else { return }
         i.titleId = i.titleId ?? hit["title_id"].int
+        i.imdb = i.imdb ?? hit["ids"]["imdb"].string
         i.neverAdd = hit["never_add"].bool
         let a = hit["ask"]
         if let id = a["id"].int, a["state"].string != "turned_down" {
@@ -774,6 +785,14 @@ struct EpisodesSheet: View {
             return r
         }
         if rows.isEmpty { error = "No episodes listed for this season yet." }
+        // IMDb's rating for each episode, on its line ("Nov 23 · 58 min · IMDb 8.4")
+        let ratings = await IMDb.episodes(rtx.base, imdb: info.imdb, tmdb: info.tmdb, season: n)
+        guard current == n, !ratings.isEmpty else { return }
+        rows = rows.map { r in
+            guard let t = ratings[r.n]?.ratingText else { return r }
+            let line = [r.line, "IMDb \(t)"].filter { !$0.isEmpty }.joined(separator: " · ")
+            return EpisodeRow(n: r.n, name: r.name, line: line, state: r.state, still: r.still, overview: r.overview)
+        }
     }
 
     private func row(_ e: EpisodeRow, trailing: String?, progress: Double?) -> some View {

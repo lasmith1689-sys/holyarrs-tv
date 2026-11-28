@@ -408,6 +408,15 @@ class Handler(BaseHTTPRequestHandler):
                 {"id": ep_id(5, n), "key": f"e:tmdb1396:s05e{n:02d}", "kind": "episode", "title": f"Breaking Bad S5 E{n}",
                  "name": f"Episode {n}", "season": 5, "episode": n, "duration_s": 2820.0, "width": 1920, "height": 1080,
                  "range": "SDR", "upscale": True} for n in range(1, 9)]})
+        if path == "/health":
+            return self._send(200, {"at": 1795300000.0, "problems": [], "screens": [], "newest_build": None,
+                                    "alerts": [], "stale": False})
+        if path == "/imdb":
+            return self._send(200, {"imdb": "tt0133093", "rating": 8.7, "votes": 2296643,
+                                    "url": "https://www.imdb.com/title/tt0133093/"})
+        if path == "/imdb/episodes":
+            return self._send(200, {"show": "tt0903747", "episodes": {
+                f"5|{n}": {"imdb": f"tt00000{n:02d}", "rating": 9.0, "votes": 50000, "url": None} for n in range(1, 9)}})
         if path == "/whoami":
             return self._send(200, {"service": "rtx-upscale-stream", "version": 1, "host": "MOCK"})
         if path == "/positions":

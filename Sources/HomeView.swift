@@ -265,6 +265,7 @@ struct HomeView: View {
                 ConnectionLine()
                 ContinueRow(focus: $homeFocus)
                 HomeShortcuts(liveTV: rtx.liveTV, open: { tab = $0 }, downloads: { downloadsOpen = true })
+                HealthWarning()
                 SubscriptionWarning()
                 if approvals > 0 || stuck > 0 {
                     AdaptiveStack(spacing: S(30)) {

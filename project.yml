@@ -118,8 +118,10 @@ targets:
           NSAllowsArbitraryLoads: true
           NSAllowsLocalNetworking: true
         NSLocalNetworkUsageDescription: Connects to HolyArrs, Sportarr and the RTX 4K server on your PC.
-        # Keeps an AirPlay cast to an Apple TV going while the phone is locked.
-        UIBackgroundModes: [audio]
+        # Keeps an AirPlay cast to an Apple TV going while the phone is locked; fetch: the PC watchdog's alerts
+        # (background app refresh, task afterglow.health).
+        UIBackgroundModes: [audio, fetch]
+        BGTaskSchedulerPermittedIdentifiers: [afterglow.health]
         ITSAppUsesNonExemptEncryption: false
     settings:
       base:

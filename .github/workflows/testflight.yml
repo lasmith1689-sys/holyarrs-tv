@@ -12,6 +12,7 @@ concurrency:
 
 permissions:
   contents: read
+  actions: read  # to see the Screen check's result on this commit
 
 jobs:
   testflight:
@@ -22,6 +23,18 @@ jobs:
       HOMEBREW_NO_AUTO_UPDATE: '1'
       HOLYARRS_BUNDLE_ID: ${{ vars.HOLYARRS_BUNDLE_ID || 'com.lasmith1689.slot03' }}  # App Store Connect app record (tvOS)
     steps:
+      # The ship rule (audit 2026-11-25), enforced here since 2026-11-28: no upload without a green Screen check
+      # (ui-check.yml) on the same commit. A green re-run of a check counts.
+      - name: Require a green Screen check on this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/ui-check.yml/runs?head_sha=${GITHUB_SHA}&status=success&per_page=1" --jq '.total_count')
+          if [ "${n:-0}" -lt 1 ]; then
+            echo "::error::No green Screen check on ${GITHUB_SHA}. Run the Screen check on this commit first."
+            exit 1
+          fi
+          echo "Screen check passed on ${GITHUB_SHA}"
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false

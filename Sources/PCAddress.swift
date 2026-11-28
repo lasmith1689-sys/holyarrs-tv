@@ -8,6 +8,8 @@ import Foundation
 enum PCAddress {
     /// What GET /whoami answers on the RTX server (rtx-upscale-stream src/server.py, 2026-11-28).
     static let service = "rtx-upscale-stream"
+    /// The name the PC announces on the house network (rtx-upscale-stream src/announce.py, mDNS / Bonjour).
+    static let mdnsName = "afterglow-pc.local"
     /// A network other than the PC's (another house, a hotel) is looked over at most this often.
     static let foreignScanGap: TimeInterval = 30 * 60
 

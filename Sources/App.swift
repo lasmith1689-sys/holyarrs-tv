@@ -5,6 +5,14 @@ import SwiftUI
 /// Hands iOS's "your background downloads finished" wake-up to the offline store (offline copies keep downloading
 /// with the phone locked or the app closed).
 final class AppDelegate: NSObject, UIApplicationDelegate {
+    func application(_ application: UIApplication,
+                     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        HealthAlerts.register()  // the PC watchdog's alerts as notifications (background app refresh)
+        if !CommandLine.arguments.contains("-rtxAddress") { HealthAlerts.askPermission() }  // not in the screen check
+        HealthAlerts.schedule()
+        return true
+    }
+
     func application(_ application: UIApplication, handleEventsForBackgroundURLSession identifier: String,
                      completionHandler: @escaping () -> Void) {
         MainActor.assumeIsolated { OfflineStore.shared.backgroundDone = completionHandler }
@@ -221,10 +229,21 @@ struct RootView: View {
                     await Away.shared.check(home: rtx.homeBase)  // left home or came back while the app slept
                     if api.unreachable || wasAway != Away.shared.active { await api.restore() }
                     await rtx.refreshIfStale(maxAge: 30)
+                    await PCHealth.shared.refresh(base: rtx.base)
                     #if os(iOS)
                     await OfflineStore.shared.resumeWanted(rtx: rtx.error == nil ? rtx.base : nil)
                     #endif
                 }
+            }
+            #if os(iOS)
+            if phase == .background { HealthAlerts.schedule() }
+            #endif
+        }
+        .task(id: rtx.address) {
+            // The PC watchdog's report for Home and Settings, every 5 minutes while the app is open.
+            while !Task.isCancelled {
+                await PCHealth.shared.refresh(base: rtx.base)
+                try? await Task.sleep(nanoseconds: 300_000_000_000)
             }
         }
         .task(id: "\(sportarr.address)|\(sportarr.enabled)") { await sportarr.connect() }

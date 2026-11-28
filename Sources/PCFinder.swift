@@ -22,19 +22,54 @@ enum PCFinder {
             guard let home = rtx.homeBase, let oldHost = home.host, PCAddress.isPrivate(oldHost),
                   let saved = PCAddress.prefix(of: oldHost) else { return false }
             if await Away.answers(home, timeout: 3) { return false }
+            let port = home.port ?? 8787
+            // By name first: the PC announces afterglow-pc.local (2026-11-28), so no sweep is needed.
+            if let found = await byName(port: port), found != oldHost {
+                move(rtx: rtx, api: api, sportarr: sportarr, from: oldHost, to: found)
+                return true
+            }
             guard let local = localPrefix(),
                   PCAddress.shouldScan(local: local, saved: saved, lastScan: scanned[local]) else { return false }
             // A second, longer look before sweeping 253 addresses: a PC that is busy or waking answers late.
             if await Away.answers(home, timeout: 6) { return false }
             if local != saved { scanned[local] = Date() }
-            guard let found = await scan(prefix: local, port: home.port ?? 8787, skip: oldHost) else { return false }
-            rtx.address = PCAddress.moved(rtx.address, from: oldHost, to: found)
-            api.address = PCAddress.moved(api.address, from: oldHost, to: found)
-            sportarr.address = PCAddress.moved(sportarr.address, from: oldHost, to: found)
+            guard let found = await scan(prefix: local, port: port, skip: oldHost) else { return false }
+            move(rtx: rtx, api: api, sportarr: sportarr, from: oldHost, to: found)
             return true
         }
         running = task
         return await task.value
+    }
+
+    private static func move(rtx: RTXServer, api: HolyArrs, sportarr: Sportarr, from oldHost: String, to found: String) {
+        rtx.address = PCAddress.moved(rtx.address, from: oldHost, to: found)
+        api.address = PCAddress.moved(api.address, from: oldHost, to: found)
+        sportarr.address = PCAddress.moved(sportarr.address, from: oldHost, to: found)
+    }
+
+    /// The PC by its announced name: it must answer /whoami as the RTX server, then its private IPv4 address is kept
+    /// (the saved addresses stay numbers; a name lookup on every request would be slower).
+    nonisolated static func byName(port: Int) async -> String? {
+        guard let url = URL(string: "http://\(PCAddress.mdnsName):\(port)"), await isRTX(url, timeout: 4) else { return nil }
+        return await Task.detached { resolveIPv4(PCAddress.mdnsName) }.value
+    }
+
+    nonisolated static func resolveIPv4(_ host: String) -> String? {
+        var hints = addrinfo()
+        hints.ai_family = AF_INET
+        hints.ai_socktype = SOCK_STREAM
+        var res: UnsafeMutablePointer<addrinfo>?
+        guard getaddrinfo(host, nil, &hints, &res) == 0, let first = res else { return nil }
+        defer { freeaddrinfo(res) }
+        for p in sequence(first: first, next: { $0.pointee.ai_next }) {
+            guard let sa = p.pointee.ai_addr else { continue }
+            var buf = [CChar](repeating: 0, count: Int(NI_MAXHOST))
+            if getnameinfo(sa, p.pointee.ai_addrlen, &buf, socklen_t(buf.count), nil, 0, NI_NUMERICHOST) == 0 {
+                let ip = String(cString: buf)
+                if PCAddress.isPrivate(ip) { return ip }
+            }
+        }
+        return nil
     }
 
     /// The first three parts of this device's private IPv4 address ("192.168.68"), from Wi-Fi or Ethernet (never

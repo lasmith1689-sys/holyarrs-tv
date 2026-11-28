@@ -234,6 +234,7 @@ struct SettingsView: View {
                 Text("With Tailscale on the PC and this iPhone, the app reaches the PC by this name when the home address doesn't answer. Films and episodes then play at phone size (1080p, a few Mbps) instead of 4K.")
             }
             #endif
+            HealthSection()
             SubscriptionsSection()
             RoomsSection()
             Section {

@@ -257,6 +257,9 @@ final class PhoneTour: XCTestCase {
             // Play outside: the stand-in PC answers that the TV is playing.
             let outside = app.buttons["Play outside"]
             if outside.waitForExistence(timeout: 5) {
+                // Just after the player closes the page is still settling (run 46174493281: "not hittable"): wait.
+                let settle = Date().addingTimeInterval(10)
+                while !outside.isHittable && Date() < settle { RunLoop.current.run(until: Date().addingTimeInterval(0.25)) }
                 outside.tap()
                 XCTAssertTrue(app.buttons["Stop outside"].waitForExistence(timeout: 15), "outside TV reported playing")
                 XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Continue here'")).firstMatch.exists, "Continue here offered")
