@@ -748,7 +748,7 @@ final class PlaybackModel: ObservableObject {
         #endif
         let fromPC = session != nil
         itemSince = fromPC ? Date() : nil
-        timeObserver =p.addPeriodicTimeObserver(forInterval: CMTime(seconds: 10, preferredTimescale: 1), queue: .main) { [weak self] t in
+        timeObserver = p.addPeriodicTimeObserver(forInterval: CMTime(seconds: 10, preferredTimescale: 1), queue: .main) { [weak self] t in
             Task { @MainActor in
                 guard let self else { return }
                 self.savePosition(t.seconds + self.offset)
