@@ -51,7 +51,7 @@ jobs:
           grep -E "warning:" "$RUNNER_TEMP/build.log" | grep -v "appintents" | sort -u | head -n 30 || true
       - name: Continue Watching merge rules (logic checks)
         run: |
-          xcrun swiftc -o "$RUNNER_TEMP/logic" Sources/JSON.swift Sources/Resume.swift Sources/Recovery.swift ci/logic/main.swift
+          xcrun swiftc -o "$RUNNER_TEMP/logic" Sources/JSON.swift Sources/Resume.swift Sources/Recovery.swift Sources/PCAddress.swift Sources/DownloadQueue.swift ci/logic/main.swift
           "$RUNNER_TEMP/logic"
       - name: Run the screens in the simulator
         run: |

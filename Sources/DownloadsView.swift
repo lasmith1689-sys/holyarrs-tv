@@ -24,8 +24,9 @@ struct DownloadsView: View {
                 }
                 .tvFocusSection()
                 if let note { Text(note).foregroundStyle(Theme.accent) }
+                let waiting = queuedRows
                 ForEach(rows.indices, id: \.self) { i in
-                    DownloadRowView(d: rows[i], queued: queued(rows[i]),
+                    DownloadRowView(d: rows[i], queued: waiting.contains(i),
                                     pause: { Task { await act("downloads/\(rows[i]["id"].int ?? 0)/pause", "Paused.") } },
                                     resume: { Task { await act("downloads/\(rows[i]["id"].int ?? 0)/resume", "Resumed.") } },
                                     remove: { removing = rows[i] })
@@ -52,14 +53,16 @@ struct DownloadsView: View {
     }
 
     /// SABnzbd fetches one job at a time, but HolyArrs reports every job in its queue as "downloading" with the total
-    /// speed split between them. A job with nothing in yet while another is part way through is waiting its turn.
-    private func queued(_ d: JSON) -> Bool {
-        d["phase"].string == "downloading" && (d["progress"].double ?? 0) <= 0
-            && rows.contains { $0["phase"].string == "downloading" && ($0["progress"].double ?? 0) > 0 }
+    /// speed split between them: the rows waiting their turn (DownloadQueue).
+    private var queuedRows: Set<Int> {
+        DownloadQueue.queued(rows.map {
+            DownloadQueue.Job(downloading: $0["phase"].string == "downloading", progress: $0["progress"].double ?? 0,
+                              eta: $0["eta"].int)
+        })
     }
 
     private var summary: String {
-        let waiting = rows.filter(queued).count
+        let waiting = queuedRows.count
         let speed = rows.filter { $0["phase"].string == "downloading" }.compactMap { $0["speed"].double }.reduce(0, +)
         var bits = ["\(active - waiting) active"]
         if waiting > 0 { bits.append("\(waiting) queued") }

@@ -662,6 +662,10 @@ final class PlaybackModel: ObservableObject {
     private var hdrFailed = false
     /// The 4K stream never started on this screen: play the 1080p one (the away stream) for the rest of this film.
     private var smallStream = false
+    /// Streams of this film that never started here.
+    private var failedStarts = 0
+    /// When the player got the PC's current stream (for the never-started watchdog in tick).
+    private var itemSince: Date?
     private func sdrOnly(_ film: RTXFilm) -> Bool {
         guard let r = film.range, r != "SDR" else { return false }
         return hdrFailed || !AVPlayer.eligibleForHDRPlayback
@@ -671,10 +675,16 @@ final class PlaybackModel: ObservableObject {
     /// screen took the PC's film (then ask, never retry into it).
     private func recover(checkTaken: Bool = true) {
         guard base != nil, film != nil, !closed, !recovering else { return }
-        if let r = film?.range, r != "SDR" { hdrFailed = true }  // the retries use the SDR stream
-        // Never started here (the basement Apple TV got the 4K stream's first segment and no further; the workout
-        // room's Apple TV HD can't decode 4K HEVC at all): the retries use the PC's 1080p H.264 stream instead.
-        if startup == nil { smallStream = true }
+        // Only a stream that never played here says anything about this screen (Recovery.afterFailure): an HDR film
+        // that never started retries as SDR; a film that failed to start twice (the basement Apple TV got the 4K
+        // stream's first segment and no further; the workout room's Apple TV HD can't decode 4K HEVC) retries as
+        // the PC's 1080p H.264 stream. A drop mid-film is a plain retry of the same stream.
+        let neverPlayed = startup == nil
+        if neverPlayed { failedStarts += 1 }
+        let learned = Recovery.afterFailure(neverPlayed: neverPlayed, hdrFilm: (film?.range ?? "SDR") != "SDR",
+                                            failedStarts: failedStarts)
+        if learned.sdr { hdrFailed = true }
+        if learned.small { smallStream = true }
         recovering = true
         let t = max(0, lastGood - 2)  // a little before, so nothing is missed
         teardown()
@@ -737,7 +747,8 @@ final class PlaybackModel: ObservableObject {
         try? AVAudioSession.sharedInstance().setActive(true)
         #endif
         let fromPC = session != nil
-        timeObserver = p.addPeriodicTimeObserver(forInterval: CMTime(seconds: 10, preferredTimescale: 1), queue: .main) { [weak self] t in
+        itemSince = fromPC ? Date() : nil
+        timeObserver =p.addPeriodicTimeObserver(forInterval: CMTime(seconds: 10, preferredTimescale: 1), queue: .main) { [weak self] t in
             Task { @MainActor in
                 guard let self else { return }
                 self.savePosition(t.seconds + self.offset)
@@ -788,6 +799,11 @@ final class PlaybackModel: ObservableObject {
         if p.timeControlStatus == .playing, t.isFinite, t > 0 { lastGood = t + offset }
         if let since = playingSince, Date().timeIntervalSince(since) > Recovery.healthy { recovery.reset() }
         if Recovery.stalled(since: waitingSince) { waitingSince = nil; recover() }
+        // Never started (no error, just 0:00): rebuild it, unless the viewer paused before it began.
+        if startup == nil, p.timeControlStatus != .paused, Recovery.startTimedOut(since: itemSince) {
+            itemSince = nil
+            recover()
+        }
     }
 
     private func updateStats() {

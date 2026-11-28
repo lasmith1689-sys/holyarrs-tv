@@ -408,6 +408,8 @@ class Handler(BaseHTTPRequestHandler):
                 {"id": ep_id(5, n), "key": f"e:tmdb1396:s05e{n:02d}", "kind": "episode", "title": f"Breaking Bad S5 E{n}",
                  "name": f"Episode {n}", "season": 5, "episode": n, "duration_s": 2820.0, "width": 1920, "height": 1080,
                  "range": "SDR", "upscale": True} for n in range(1, 9)]})
+        if path == "/whoami":
+            return self._send(200, {"service": "rtx-upscale-stream", "version": 1, "host": "MOCK"})
         if path == "/positions":
             return self._send(200, {"positions": Handler.positions, "cleared": Handler.cleared})
         if path == "/position":

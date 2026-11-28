@@ -12,8 +12,27 @@ struct Recovery {
     static let slowStart: Double = 20
     /// Playing this long without trouble starts the try count over.
     static let healthy: Double = 60
+    /// A stream the player has had this long without starting never will (the basement Apple TV sat at 0:00 with no
+    /// error on Nov 26): it is rebuilt. The PC answers /play only once the first segments exist, so a healthy start
+    /// takes a few seconds.
+    static let neverStarted: Double = 40
 
     private(set) var tries = 0
+
+    /// The player got the stream at `since` and it hasn't played yet: long enough to give up on it.
+    static func startTimedOut(since: Date?, now: Date = Date()) -> Bool {
+        guard let since else { return false }
+        return now.timeIntervalSince(since) > neverStarted
+    }
+
+    /// What a failure says about this screen (audit 2026-11-28). Only a stream that never played here does: an HDR
+    /// film that never started goes to the SDR stream, and any film that failed to start twice goes to the 1080p
+    /// stream. A drop after it played (Wi-Fi, the PC busy) is a plain retry and changes neither.
+    /// `failedStarts` counts this failure.
+    static func afterFailure(neverPlayed: Bool, hdrFilm: Bool, failedStarts: Int) -> (sdr: Bool, small: Bool) {
+        guard neverPlayed else { return (false, false) }
+        return (hdrFilm, failedStarts >= 2)
+    }
 
     /// The wait before the next try, or nil when the tries are used up.
     mutating func next() -> Double? {

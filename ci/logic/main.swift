@@ -1,5 +1,5 @@
 // Merge rules for Continue Watching (Sources/Resume.swift), run on the Mac in the screen check:
-//   swiftc -o logic Sources/JSON.swift Sources/Resume.swift ci/logic/main.swift && ./logic
+//   swiftc -o logic Sources/JSON.swift Sources/Resume.swift Sources/Recovery.swift Sources/PCAddress.swift Sources/DownloadQueue.swift ci/logic/main.swift && ./logic
 // Each case is one device's view: its own notes (UserDefaults) and what GET /positions answered.
 import Foundation
 
@@ -83,6 +83,52 @@ check(Recovery.busy(title: "Dune", place: "iphone", taken: false) == "The PC is 
       && Recovery.busy(title: "Heat", place: "apple-tv", taken: true) == "The PC switched to Heat for the Apple TV."
       && Recovery.busy(title: "", place: "", taken: false) == "The PC is upscaling another film for another screen.",
       "a busy PC says which film and which screen")
+
+// 9. Audit 2026-11-28: a failure only teaches something about this screen when the stream never played here.
+check(Recovery.afterFailure(neverPlayed: false, hdrFilm: true, failedStarts: 0) == (false, false),
+      "a Wi-Fi drop mid-film on an HDR screen keeps HDR and 4K (plain retry)")
+check(Recovery.afterFailure(neverPlayed: true, hdrFilm: true, failedStarts: 1) == (true, false),
+      "an HDR film that never started retries as SDR")
+check(Recovery.afterFailure(neverPlayed: true, hdrFilm: false, failedStarts: 1) == (false, false)
+      && Recovery.afterFailure(neverPlayed: true, hdrFilm: false, failedStarts: 2) == (false, true),
+      "one failed start retries the 4K stream; a second goes to 1080p")
+check(!Recovery.startTimedOut(since: nil, now: t0) && !Recovery.startTimedOut(since: t0.addingTimeInterval(-30), now: t0)
+      && Recovery.startTimedOut(since: t0.addingTimeInterval(-41), now: t0),
+      "a stream stuck at 0:00 for over 40 s is rebuilt (no error needed)")
+
+// 10. The PC finder (audit 2026-11-28): only a host that says it is the RTX server, and only nearby networks.
+check(PCAddress.moved("http://192.168.68.100:8787", from: "192.168.68.100", to: "192.168.68.96") == "http://192.168.68.96:8787"
+      && PCAddress.moved("http://192.168.68.100:6262/", from: "192.168.68.100", to: "192.168.68.96") == "http://192.168.68.96:6262/",
+      "the PC's addresses move to the new host, port and path kept")
+check(PCAddress.moved("http://luke-primary-desktop.tail804d7f.ts.net:8787", from: "192.168.68.100", to: "192.168.68.96")
+      == "http://luke-primary-desktop.tail804d7f.ts.net:8787"
+      && PCAddress.moved("http://192.168.68.50:9898", from: "192.168.68.100", to: "192.168.68.96") == "http://192.168.68.50:9898",
+      "an address on another host (Tailscale, another machine) is left alone")
+check(PCAddress.isPrivate("192.168.68.96") && PCAddress.isPrivate("10.0.0.4") && PCAddress.isPrivate("172.20.1.9")
+      && !PCAddress.isPrivate("100.125.227.45") && !PCAddress.isPrivate("127.0.0.1") && !PCAddress.isPrivate("8.8.8.8")
+      && !PCAddress.isPrivate("192.168.68") && !PCAddress.isPrivate("192.168.68.300") && !PCAddress.isPrivate("luke-pc"),
+      "only private IPv4 addresses count as a home address (not Tailscale, loopback or names)")
+check(PCAddress.prefix(of: "192.168.68.96") == "192.168.68" && PCAddress.prefix(of: "192.168.68.") == nil
+      && PCAddress.prefix(of: "1.2.3.4.5") == nil, "the /24 of an address")
+check(PCAddress.isRTX(Data(#"{"service": "rtx-upscale-stream", "version": 1, "host": "LUKE"}"#.utf8))
+      && !PCAddress.isRTX(Data(#"{"positions": {}, "cleared": {}}"#.utf8)) && !PCAddress.isRTX(Data("<html>".utf8)),
+      "only the RTX server's /whoami counts (any device answering /positions did before)")
+check(PCAddress.shouldScan(local: "192.168.68", saved: "192.168.68", lastScan: t0, now: t0)
+      && PCAddress.shouldScan(local: "10.1.2", saved: "192.168.68", lastScan: nil, now: t0)
+      && !PCAddress.shouldScan(local: "10.1.2", saved: "192.168.68", lastScan: t0.addingTimeInterval(-600), now: t0)
+      && PCAddress.shouldScan(local: "10.1.2", saved: "192.168.68", lastScan: t0.addingTimeInterval(-1900), now: t0),
+      "the PC's own network is always looked over; another (a hotel) at most every 30 minutes")
+
+// 11. Downloads: one active job, the rest queued, even between jobs (audit 2026-11-28).
+typealias Job = DownloadQueue.Job
+check(DownloadQueue.queued([Job(downloading: true, progress: 0.4, eta: 300), Job(downloading: true, progress: 0, eta: 900),
+                            Job(downloading: true, progress: 0, eta: 600)]) == [1, 2], "behind a job part way in, the rest wait")
+check(DownloadQueue.queued([Job(downloading: true, progress: 0, eta: 900), Job(downloading: true, progress: 0, eta: 600),
+                            Job(downloading: false, progress: 0, eta: nil)]) == [0],
+      "between jobs (none started) the soonest done is active and the others still show Queued")
+check(DownloadQueue.queued([Job(downloading: true, progress: 0, eta: nil)]).isEmpty
+      && DownloadQueue.queued([Job(downloading: true, progress: 0, eta: nil), Job(downloading: true, progress: 0, eta: nil)]) == [1],
+      "a lone job is never queued; with no times, the first listed is active")
 
 print(failures == 0 ? "All logic checks passed." : "\(failures) logic check(s) failed.")
 exit(failures == 0 ? 0 : 1)
