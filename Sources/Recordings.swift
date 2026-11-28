@@ -127,3 +127,34 @@ struct RecordingCell: View {
         .accessibilityLabel("\(recording.title), \(recording.line)")
     }
 }
+
+/// Settings: Luke's teams' games recorded on their own (the PC's GET /rec/auto, 2026-11-28). An automatic recording
+/// never takes the plan's one stream from someone watching another channel: it waits, or pauses and carries on.
+struct AutoRecordSection: View {
+    @EnvironmentObject private var rtx: RTXServer
+    @State private var on: Bool?
+
+    var body: some View {
+        Section {
+            Toggle("Record my teams' games", isOn: Binding(get: { on ?? true }, set: { v in
+                on = v
+                Task { await set(v) }
+            }))
+            .disabled(on == nil)
+        } footer: {
+            Text("Bears, Bills, Buccaneers, Patriots and Manchester United games on the Sports list are recorded on their own, with ad breaks marked. Never at the cost of someone watching another channel: the recording waits, or pauses and carries on. Delete one and that game stays deleted.")
+        }
+        .task(id: rtx.address) { await load() }
+    }
+
+    private func load() async {
+        guard let base = rtx.base, let j = try? await RTXAPI(base: base, quick: true).get("rec/auto") else { return }
+        on = j["on"].bool
+    }
+
+    private func set(_ v: Bool) async {
+        guard let base = rtx.base else { return }
+        _ = try? await RTXAPI(base: base, quick: true).get("rec/auto", [URLQueryItem(name: "on", value: v ? "1" : "0")])
+        await load()
+    }
+}

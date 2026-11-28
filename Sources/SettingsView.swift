@@ -242,6 +242,7 @@ struct SettingsView: View {
             } footer: {
                 Text("A film your plan has On Demand plays at once while HolyArrs fetches the standard 4K copy (never Ultra); the picture switches to 4K at the same moment once the PC has it.")
             }
+            AutoRecordSection()
             Section {
                 Toggle("Show the Sports tab", isOn: $sportarr.enabled)
                 TextField(Sportarr.defaultAddress, text: $sportarr.address)
