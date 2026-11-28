@@ -99,15 +99,18 @@ enum HealthAlerts {
     /// The newest alert number in a report; alerts up to it count as seen.
     static func newest(_ j: JSON) -> Int { j["alerts"].array.compactMap { $0["seq"].int }.max() ?? 0 }
 
+    /// Written also when the feed is empty (0): the key's presence is what says "not the first look" (audit
+    /// 2026-11-28: with an empty feed it was never written, and each phone's first real alert was dropped).
     static func markSeen(_ j: JSON) {
+        let d = UserDefaults.standard
         let n = newest(j)
-        if n > UserDefaults.standard.integer(forKey: seenKey) { UserDefaults.standard.set(n, forKey: seenKey) }
+        if d.object(forKey: seenKey) == nil || n > d.integer(forKey: seenKey) { d.set(n, forKey: seenKey) }
     }
 
     /// The alerts not yet shown on this phone (the first look ever shows none, so an update doesn't replay old ones).
     static func unseen(_ j: JSON) -> [JSON] {
         let d = UserDefaults.standard
-        guard d.object(forKey: seenKey) != nil else { markSeen(j); return [] }
+        guard d.object(forKey: seenKey) != nil else { d.set(newest(j), forKey: seenKey); return [] }
         let seen = d.integer(forKey: seenKey)
         return j["alerts"].array.filter { ($0["seq"].int ?? 0) > seen }
     }
