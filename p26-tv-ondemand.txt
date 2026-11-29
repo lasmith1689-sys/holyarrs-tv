@@ -1,0 +1,181 @@
+Optional(Attributes: Application, 0x11592e960, pid: 32679, label: 'Afterglow'
+Element subtree:
+ →Application, 0x11592e960, pid: 32679, label: 'Afterglow'
+    Window (Main), 0x11592d4c0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x11592ce80, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x11592dd00, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x11592d8e0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x115928a00, {{0.0, 0.0}, {402.0, 874.0}}
+              Image, 0x11592e120, {{82.0, -71.0}, {320.0, 269.0}}, label: 'Rays'
+              Other, 0x11592e540, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x11592ef00, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x11592f320, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x11592f440, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x11592f560, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x11592f680, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x11592f7a0, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x11592f8c0, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x11592f9e0, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x11592fb00, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x11592fc20, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Image, 0x11592fd40, {{82.0, -71.0}, {320.0, 269.0}}, label: 'Rays'
+                                    ScrollView, 0x11592fe60, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x11592ff80, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x1159300a0, {{0.0, 726.2}, {402.0, 147.8}}
+                                      Other, 0x1159301c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x1159302e0, {{0.0, 726.2}, {402.0, 147.8}}
+                                          Image, 0x115930400, {{-120.0, 731.0}, {642.0, 286.0}}, identifier: 'AdditionalDimmingOverlay'
+                                          Other, 0x115930520, {{0.0, 726.2}, {402.0, 147.8}}
+                                            Other, 0x115930640, {{0.0, 726.2}, {402.0, 147.8}}
+                                          Other, 0x115930760, {{0.0, 726.2}, {402.0, 147.8}}
+                                            Other, 0x115930880, {{0.0, 726.2}, {402.0, 147.8}}
+                                            Other, 0x1159309a0, {{0.0, 726.2}, {402.0, 147.8}}
+                                      Other, 0x115930ac0, {{0.0, 62.0}, {402.0, 1069.0}}
+                                        StaticText, 0x115930be0, {{34.0, 79.0}, {191.3, 42.0}}, label: 'On Demand'
+                                        SegmentedControl, 0x115930d00, {{34.0, 134.0}, {302.0, 31.0}}
+                                          Button, 0x115930e20, {{34.0, 134.0}, {100.0, 32.0}}, label: 'Live'
+                                          Button, 0x115930f40, {{134.0, 134.0}, {101.0, 32.0}}, label: 'Guide'
+                                          Button, 0x115931060, {{235.0, 134.0}, {101.0, 32.0}}, label: 'On Demand', Selected
+                                        Button, 0x115931180, {{34.0, 199.0}, {100.0, 32.0}}, label: 'Search'
+                                          Image, 0x1159312a0, {{47.7, 207.3}, {14.7, 15.0}}, identifier: 'magnifyingglass', label: 'Search'
+                                          StaticText, 0x1159313c0, {{34.0, 199.0}, {100.0, 32.0}}, label: 'Search'
+                                        StaticText, 0x1159314e0, {{34.0, 250.0}, {121.3, 23.0}}, label: 'New releases'
+                                        ScrollView, 0x115931600, {{0.0, 281.0}, {402.0, 221.7}}
+                                          Other, 0x115931720, {{0.0, 281.0}, {793.0, 221.7}}
+                                            Other, 0x115931840, {{33.5, 293.5}, {726.0, 196.0}}
+                                              Button, 0x115931960, {{33.5, 293.5}, {106.0, 196.0}}, label: 'The Odyssey, 2026'
+                                                StaticText, 0x115931a80, {{56.7, 346.8}, {59.7, 33.7}}, label: 'The Odyssey'
+                                                StaticText, 0x115931ba0, {{71.5, 384.5}, {30.0, 14.3}}, label: '2026'
+                                                StaticText, 0x115931cc0, {{34.0, 457.5}, {82.0, 15.7}}, label: 'The Odyssey'
+                                                StaticText, 0x115931de0, {{34.0, 475.2}, {70.0, 14.3}}, label: '2026 · ★ 7.1'
+                                              Button, 0x115931f00, {{157.5, 293.5}, {106.0, 196.0}}, label: 'Nimrods, 2026'
+                                                StaticText, 0x115932020, {{181.2, 355.2}, {58.7, 17.0}}, label: 'Nimrods'
+                                                StaticText, 0x115932140, {{195.5, 376.2}, {30.0, 14.3}}, label: '2026'
+                                                StaticText, 0x115932260, {{158.0, 457.5}, {53.3, 15.7}}, label: 'Nimrods'
+                                                StaticText, 0x115932380, {{158.0, 475.2}, {70.0, 14.3}}, label: '2026 · ★ 7.1'
+                                              Button, 0x1159324a0, {{281.5, 293.5}, {106.0, 196.0}}, label: 'The Fix, 2026'
+                                                StaticText, 0x1159325c0, {{309.7, 355.2}, {49.7, 17.0}}, label: 'The Fix'
+                                                StaticText, 0x1159326e0, {{319.5, 376.2}, {30.0, 14.3}}, label: '2026'
+                                                StaticText, 0x115932800, {{282.0, 457.5}, {45.7, 15.7}}, label: 'The Fix'
+                                                StaticText, 0x115932920, {{282.0, 475.2}, {70.0, 14.3}}, label: '2026 · ★ 7.1'
+                                              Button, 0x115932a40, {{405.5, 293.5}, {106.0, 196.0}}, label: 'Heartland, 2026'
+                                                StaticText, 0x115932b60, {{424.2, 355.2}, {68.7, 17.0}}, label: 'Heartland'
+                                                StaticText, 0x115932c80, {{443.5, 376.2}, {30.0, 14.3}}, label: '2026'
+                                                StaticText, 0x1154738b0, {{406.0, 457.5}, {62.7, 15.7}}, label: 'Heartland'
+                                                StaticText, 0x1154f06b0, {{406.0, 475.2}, {70.0, 14.3}}, label: '2026 · ★ 7.1'
+                                              Button, 0x1154f0070, {{529.5, 293.5}, {106.0, 196.0}}, label: 'Kalocsa, 2026'
+                                                StaticText, 0x1154efc50, {{555.3, 355.2}, {54.3, 17.0}}, label: 'Kalocsa'
+                                                StaticText, 0x1154ef830, {{567.5, 376.2}, {30.0, 14.3}}, label: '2026'
+                                                StaticText, 0x1154eef60, {{530.0, 457.5}, {49.7, 15.7}}, label: 'Kalocsa'
+                                                StaticText, 0x1154eeb40, {{530.0, 475.2}, {70.0, 14.3}}, label: '2026 · ★ 7.1'
+                                              Button, 0x1154ee720, {{653.5, 293.5}, {106.0, 196.0}}, label: 'The Beast, 2026'
+                                                StaticText, 0x1154ece30, {{672.0, 355.2}, {69.0, 17.0}}, label: 'The Beast'
+                                                StaticText, 0x115473070, {{691.5, 376.2}, {30.0, 14.3}}, label: '2026'
+                                                StaticText, 0x115473490, {{654.0, 457.5}, {63.3, 15.7}}, label: 'The Beast'
+                                                StaticText, 0x1154edd10, {{654.0, 475.2}, {70.0, 14.3}}, label: '2026 · ★ 7.1'
+                                        StaticText, 0x1154ede30, {{34.0, 521.5}, {99.7, 23.0}}, label: 'New series'
+                                        ScrollView, 0x1154ed6f0, {{0.0, 552.7}, {402.0, 221.3}}
+                                          Other, 0x1154ed810, {{0.0, 552.7}, {421.0, 221.3}}
+                                            Other, 0x1154ed930, {{33.5, 565.2}, {354.0, 196.0}}
+                                              Button, 0x1154f0ad0, {{33.5, 565.2}, {106.0, 196.0}}, label: 'The Witch Farm, 2026'
+                                                StaticText, 0x1154f0bf0, {{49.8, 618.5}, {73.3, 33.7}}, label: 'The Witch Farm'
+                                                StaticText, 0x1154f0d10, {{71.5, 656.2}, {30.0, 14.3}}, label: '2026'
+                                                StaticText, 0x1154f0e30, {{34.0, 729.2}, {99.3, 15.7}}, label: 'The Witch Farm'
+                                                StaticText, 0x1154f0f50, {{34.0, 746.8}, {70.0, 14.3}}, label: '2026 · ★ 7.1'
+                                              Button, 0x1154f1070, {{157.5, 565.2}, {106.0, 196.0}}, label: 'Slow Horses, 2022'
+                                                StaticText, 0x1154f1190, {{167.7, 626.8}, {85.7, 17.0}}, label: 'Slow Horses'
+                                                StaticText, 0x1154f12b0, {{195.8, 647.8}, {29.3, 14.3}}, label: '2022'
+                                                StaticText, 0x1154f13d0, {{158.0, 729.2}, {78.3, 15.7}}, label: 'Slow Horses'
+                                                StaticText, 0x1154f14f0, {{158.0, 746.8}, {69.7, 14.3}}, label: '2022 · ★ 7.1'
+                                              Button, 0x1154f1610, {{281.5, 565.2}, {106.0, 196.0}}, label: 'Severance, 2022'
+                                                StaticText, 0x1154f1730, {{298.3, 626.8}, {72.3, 17.0}}, label: 'Severance'
+                                                StaticText, 0x1154f1850, {{319.8, 647.8}, {29.3, 14.3}}, label: '2022'
+                                                StaticText, 0x1154f1970, {{282.0, 729.2}, {66.3, 15.7}}, label: 'Severance'
+                                                StaticText, 0x1154f1a90, {{282.0, 746.8}, {69.7, 14.3}}, label: '2022 · ★ 7.1'
+                                        StaticText, 0x1154f1bb0, {{34.0, 793.0}, {126.0, 23.0}}, label: 'IMDb Top 250'
+                                        ScrollView, 0x1154f1cd0, {{0.0, 824.0}, {402.0, 221.7}}
+                                          Other, 0x1154f1df0, {{0.0, 824.0}, {793.0, 221.7}}
+                                            Other, 0x1154f1f10, {{33.5, 836.5}, {726.0, 196.0}}
+                                              Button, 0x1154f2030, {{33.5, 836.5}, {106.0, 196.0}}, label: 'The Beast, 2026'
+                                                StaticText, 0x1154f2150, {{52.0, 898.2}, {69.0, 17.0}}, label: 'The Beast'
+                                                StaticText, 0x1154f2270, {{71.5, 919.2}, {30.0, 14.3}}, label: '2026'
+                                                StaticText, 0x1154f2390, {{34.0, 1000.5}, {63.3, 15.7}}, label: 'The Beast'
+                                                StaticText, 0x1154f24b0, {{34.0, 1018.2}, {70.0, 14.3}}, label: '2026 · ★ 7.1'
+                                              Button, 0x1154f25d0, {{157.5, 836.5}, {106.0, 196.0}}, label: 'Kalocsa, 2026'
+                                                StaticText, 0x1154f26f0, {{183.3, 898.2}, {54.3, 17.0}}, label: 'Kalocsa'
+                                                StaticText, 0x1154f2810, {{195.5, 919.2}, {30.0, 14.3}}, label: '2026'
+                                                StaticText, 0x1154f2930, {{158.0, 1000.5}, {49.7, 15.7}}, label: 'Kalocsa'
+                                                StaticText, 0x1154f2a50, {{158.0, 1018.2}, {70.0, 14.3}}, label: '2026 · ★ 7.1'
+                                              Button, 0x1154f2b70, {{281.5, 836.5}, {106.0, 196.0}}, label: 'Heartland, 2026'
+                                                StaticText, 0x1154f2c90, {{300.2, 898.2}, {68.7, 17.0}}, label: 'Heartland'
+                                                StaticText, 0x1154f2db0, {{319.5, 919.2}, {30.0, 14.3}}, label: '2026'
+                                                StaticText, 0x1154f2ed0, {{282.0, 1000.5}, {62.7, 15.7}}, label: 'Heartland'
+                                                StaticText, 0x1154f2ff0, {{282.0, 1018.2}, {70.0, 14.3}}, label: '2026 · ★ 7.1'
+                                              Button, 0x1154f3110, {{405.5, 836.5}, {106.0, 196.0}}, label: 'The Fix, 2026'
+                                                StaticText, 0x1154f3230, {{433.7, 898.2}, {49.7, 17.0}}, label: 'The Fix'
+                                                StaticText, 0x1154f3350, {{443.5, 919.2}, {30.0, 14.3}}, label: '2026'
+                                                StaticText, 0x1154f3470, {{406.0, 1000.5}, {45.7, 15.7}}, label: 'The Fix'
+                                                StaticText, 0x1154f3590, {{406.0, 1018.2}, {70.0, 14.3}}, label: '2026 · ★ 7.1'
+                                              Button, 0x1154f36b0, {{529.5, 836.5}, {106.0, 196.0}}, label: 'Nimrods, 2026'
+                                                StaticText, 0x1154f37d0, {{553.2, 898.2}, {58.7, 17.0}}, label: 'Nimrods'
+                                                StaticText, 0x1154f38f0, {{567.5, 919.2}, {30.0, 14.3}}, label: '2026'
+                                                StaticText, 0x1154f3a10, {{530.0, 1000.5}, {53.3, 15.7}}, label: 'Nimrods'
+                                                StaticText, 0x1154f3b30, {{530.0, 1018.2}, {70.0, 14.3}}, label: '2026 · ★ 7.1'
+                                              Button, 0x1154f3c50, {{653.5, 836.5}, {106.0, 196.0}}, label: 'The Odyssey, 2026'
+                                                StaticText, 0x1154f3d70, {{676.7, 889.8}, {59.7, 33.7}}, label: 'The Odyssey'
+                                                StaticText, 0x1154f3e90, {{691.5, 927.5}, {30.0, 14.3}}, label: '2026'
+                                                StaticText, 0x1154f3fb0, {{654.0, 1000.5}, {82.0, 15.7}}, label: 'The Odyssey'
+                                                StaticText, 0x1154f40d0, {{654.0, 1018.2}, {70.0, 14.3}}, label: '2026 · ★ 7.1'
+                                        Button, 0x1154f41f0, {{34.0, 1064.7}, {139.0, 18.0}}, label: 'Film categories'
+                                          Image, 0x1154f4310, {{36.0, 1066.7}, {17.7, 14.0}}, identifier: 'film', label: 'Movie'
+                                          StaticText, 0x1154f4430, {{34.0, 1064.7}, {139.0, 18.0}}, label: 'Film categories'
+                                        Button, 0x1154f4550, {{34.0, 1095.7}, {155.3, 18.3}}, label: 'Series categories'
+                                          Image, 0x1154f4670, {{36.0, 1097.0}, {19.0, 15.7}}, identifier: 'tv', label: 'Tv'
+                                          StaticText, 0x1154f4790, {{34.0, 1095.7}, {155.3, 18.3}}, label: 'Series categories'
+                                      Other, 0x1154f48b0, {{369.0, 62.0}, {30.0, 729.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                                        Other, 0x1154f49d0, {{396.0, 463.0}, {3.0, 325.0}}
+                                      Other, 0x1154f4af0, {{369.0, 62.0}, {30.0, 729.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                                        Other, 0x1154f4c10, {{396.0, 463.0}, {3.0, 325.0}}
+                            Other, 0x1154f4d30, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x1154f4e50, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1154f4f70, {{0.0, 791.0}, {402.0, 83.0}}
+                  Other, 0x1154f5090, {{0.0, 0.0}, {402.0, 874.0}}
+                    TabBar, 0x1154f51b0, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                      Other, 0x1154f52d0, {{21.0, 791.0}, {360.0, 62.0}}
+                        Other, 0x1154f53f0, {{21.0, 791.0}, {74.0, 54.0}}
+                        Other, 0x1154f5510, {{21.0, 791.0}, {360.0, 62.0}}
+                          Button, 0x1154f5630, {{25.0, 795.0}, {74.0, 54.0}}, label: 'Home'
+                            Image, 0x1154f5750, {{45.0, 801.0}, {33.3, 28.0}}, identifier: 'house.fill', label: 'home'
+                          Button, 0x1154f5870, {{92.8, 795.0}, {74.0, 54.0}}, label: 'Live', Selected
+                            Image, 0x1154f5990, {{112.8, 802.7}, {33.7, 24.7}}, identifier: 'dot.radiowaves.left.and.right', label: 'radio'
+                          Button, 0x1154f5ab0, {{160.7, 795.0}, {80.7, 54.0}}, label: 'TV Shows'
+                            Image, 0x1154f5bd0, {{183.7, 801.3}, {34.3, 27.0}}, identifier: 'tv.fill', label: 'tv'
+                          Button, 0x1154f5cf0, {{235.2, 795.0}, {74.0, 54.0}}, label: 'Movies'
+                            Image, 0x1154f5e10, {{256.2, 802.3}, {33.0, 25.0}}, identifier: 'film.fill', label: 'movie'
+                          Button, 0x1154f5f30, {{303.0, 795.0}, {74.0, 54.0}}, label: 'Sports'
+                            Image, 0x1154f6050, {{322.0, 802.3}, {36.3, 25.0}}, identifier: 'sportscourt.fill', label: 'sportscourt.fill'
+                        Other, 0x1154f6170, {{92.8, 795.0}, {74.0, 54.0}}
+                          Other, 0x1154f6290, {{92.8, 795.0}, {74.0, 54.0}}
+                            Other, 0x1154f63b0, {{92.8, 795.0}, {74.0, 54.0}}
+                            Other, 0x1154f64d0, {{92.8, 795.0}, {74.0, 54.0}}
+                              Other, 0x1154f65f0, {{92.8, 795.0}, {74.0, 54.0}}
+                                Other, 0x1154f6710, {{92.8, 795.0}, {74.0, 54.0}}
+                                  Other, 0x1154f6830, {{92.8, 795.0}, {74.0, 54.0}}
+                                Other, 0x1154f6950, {{92.8, 795.0}, {74.0, 54.0}}
+                              Other, 0x1154f6a70, {{92.8, 795.0}, {74.0, 54.0}}
+                  Other, 0x1154f6b90, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x1154f6cb0, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x1154f6dd0, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x1154f6ef0, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x1154f7010, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x1154f7130, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x1154f7250, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x1154f7370, {{0.0, 791.0}, {402.0, 83.0}}
+Path to element:
+ →Application, 0x11592e960, pid: 32679, label: 'Afterglow'
+Query chain:
+ →Find: Target Application 'com.lasmith1689.slot03'
+  Output: {
+    Application, 0x115932fc0, pid: 32679, label: 'Afterglow'
+  }
+)

@@ -1,0 +1,159 @@
+Optional(Attributes: Application, 0x1154cb3d0, pid: 34438, label: 'Afterglow'
+Element subtree:
+ →Application, 0x1154cb3d0, pid: 34438, label: 'Afterglow'
+    Window (Main), 0x1154cbbe0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1154ccca0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1154cd0c0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1154cc880, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1154cd4e0, {{0.0, 0.0}, {402.0, 874.0}}
+              Image, 0x1154cdb20, {{82.0, -71.0}, {320.0, 269.0}}, label: 'Rays'
+              Other, 0x1154cdc40, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1154cdd60, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x1154cde80, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x1154cdfa0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x1154ce0c0, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x1154ce1e0, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x1154ce300, {{0.0, 0.0}, {402.0, 874.0}}
+                            NavigationBar, 0x1154ce420, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
+                              Button, 0x1154ce540, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
+                            Other, 0x1154ce660, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x1154ce780, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x1154ce8a0, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x1154ce9c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Image, 0x1154ceae0, {{32.0, 138.7}, {16.3, 16.7}}, identifier: 'magnifyingglass', label: 'Search'
+                                    TextField, 0x1154cec00, {{60.3, 136.0}, {311.7, 22.0}}, identifier: 'searchBox', placeholderValue: 'Movies, shows, people, artists', Keyboard Focused
+                                    ScrollView, 0x1154ced20, {{14.7, 170.0}, {372.7, 704.0}}
+                                      Other, 0x1154cee40, {{14.7, 170.0}, {372.7, 108.0}}
+                                        StaticText, 0x1154cef60, {{48.7, 187.0}, {304.7, 74.0}}, label: 'Type a name, or describe it: "80s horror movies", "shows with Pedro Pascal".'
+                                      Other, 0x1154cf080, {{14.7, 170.0}, {372.7, 704.0}}
+                                        Other, 0x1154cf1a0, {{14.7, 726.2}, {372.7, 147.8}}
+                                      Other, 0x1154cf2c0, {{14.7, 170.0}, {372.7, 704.0}}
+                                      Other, 0x1154cf3e0, {{354.3, 170.0}, {30.0, 369.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                        Other, 0x1154cf500, {{381.3, 434.0}, {3.0, 102.0}}
+                                      Other, 0x1154cf620, {{354.3, 170.0}, {30.0, 369.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                        Other, 0x1154cf740, {{381.3, 434.0}, {3.0, 102.0}}
+                            Other, 0x1154cf860, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x1154cf980, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1154cfaa0, {{0.0, 791.0}, {402.0, 83.0}}
+                  Other, 0x1154cfbc0, {{0.0, 0.0}, {402.0, 874.0}}
+                    TabBar, 0x1154cfce0, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                      Other, 0x1154cfe00, {{21.0, 791.0}, {360.0, 62.0}}
+                        Other, 0x1154cff20, {{21.0, 791.0}, {74.0, 54.0}}
+                        Other, 0x1154d0040, {{21.0, 791.0}, {360.0, 62.0}}
+                          Button, 0x1154d0160, {{25.0, 795.0}, {74.0, 54.0}}, label: 'Home', Selected
+                            Image, 0x1154d0280, {{45.0, 801.0}, {33.3, 28.0}}, identifier: 'house.fill', label: 'home'
+                          Button, 0x1154d03a0, {{92.8, 795.0}, {74.0, 54.0}}, label: 'Live'
+                            Image, 0x1154d04c0, {{112.8, 802.7}, {33.7, 24.7}}, identifier: 'dot.radiowaves.left.and.right', label: 'radio'
+                          Button, 0x1154d05e0, {{160.7, 795.0}, {80.7, 54.0}}, label: 'TV Shows'
+                            Image, 0x1154d0700, {{183.7, 801.3}, {34.3, 27.0}}, identifier: 'tv.fill', label: 'tv'
+                          Button, 0x1154d0820, {{235.2, 795.0}, {74.0, 54.0}}, label: 'Movies'
+                            Image, 0x1154d0940, {{256.2, 802.3}, {33.0, 25.0}}, identifier: 'film.fill', label: 'movie'
+                          Button, 0x1154d0a60, {{303.0, 795.0}, {74.0, 54.0}}, label: 'Sports'
+                            Image, 0x1154d0b80, {{322.0, 802.3}, {36.3, 25.0}}, identifier: 'sportscourt.fill', label: 'sportscourt.fill'
+                        Other, 0x1154d0ca0, {{25.0, 795.0}, {74.0, 54.0}}
+                          Other, 0x1154d0dc0, {{25.0, 795.0}, {74.0, 54.0}}
+                            Other, 0x1154d0ee0, {{25.0, 795.0}, {74.0, 54.0}}
+                            Other, 0x1154d1000, {{25.0, 795.0}, {74.0, 54.0}}
+                              Other, 0x1154d1120, {{25.0, 795.0}, {74.0, 54.0}}
+                                Other, 0x1154d1240, {{25.0, 795.0}, {74.0, 54.0}}
+                                  Other, 0x1154d1360, {{25.0, 795.0}, {74.0, 54.0}}
+                                Other, 0x1154d1480, {{25.0, 795.0}, {74.0, 54.0}}
+                              Other, 0x1154d15a0, {{25.0, 795.0}, {74.0, 54.0}}
+                  Other, 0x1154d16c0, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x1154d17e0, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x1154d1900, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x1154d1a20, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x1154d1b40, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x1154d1c60, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x1154d1d80, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x1154d1ea0, {{0.0, 791.0}, {402.0, 83.0}}
+    Window, 0x1154d1fc0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1154d20e0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1154d2200, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1154d2320, {{0.0, 539.0}, {402.0, 335.0}}
+          Other, 0x1154d2440, {{0.0, 539.0}, {402.0, 335.0}}, identifier: 'inputView'
+    Window, 0x1154d2560, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1154d2680, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1154d27a0, {{0.0, 539.0}, {402.0, 335.0}}
+          Other, 0x1154d28c0, {{0.0, 539.0}, {402.0, 44.0}}, identifier: 'SystemInputAssistantView'
+            Other, 0x1154d29e0, {{0.0, 539.0}, {402.0, 44.0}}
+              Other, 0x1154d2b00, {{0.0, 539.0}, {402.0, 44.0}}, identifier: 'CenterPageView'
+                Other, 0x1154d2c20, {{0.0, -61.0}, {402.0, 1244.0}}
+                  ScrollView, 0x1154d2d40, {{0.0, 539.0}, {402.0, 44.0}}
+                Other, 0x1154d2e60, {{0.0, 539.0}, {402.0, 44.0}}
+                  Other, 0x1154d2f80, {{0.0, 539.0}, {402.0, 44.0}}, label: 'Typing Predictions'
+                    Other, 0x1154d30a0, {{0.0, 539.0}, {402.0, 44.0}}
+                      Other, 0x1154d31c0, {{0.0, 539.0}, {402.0, 44.0}}
+                        Other, 0x1154d32e0, {{0.0, 539.0}, {134.0, 44.0}}
+                        Other, 0x1154d3400, {{134.0, 539.0}, {134.0, 44.0}}
+                        Other, 0x1154d3520, {{268.0, 539.0}, {134.0, 44.0}}
+          Other, 0x1154d3640, {{0.0, 539.0}, {402.0, 335.0}}
+            Other, 0x1154d3760, {{0.0, 539.0}, {402.0, 335.0}}
+              Other, 0x1154d3880, {{0.0, 539.0}, {402.0, 335.0}}
+          Other, 0x1154d39a0, {{0.0, 539.0}, {402.0, 335.0}}, identifier: 'UIContinuousPathIntroductionView'
+            Other, 0x1154d3ac0, {{0.0, 539.0}, {402.0, 335.0}}
+            Other, 0x1154d3be0, {{41.0, 539.0}, {320.0, 301.0}}
+              Other, 0x1154d3d00, {{41.0, 539.0}, {320.0, 253.0}}
+                ScrollView, 0x1154d3e20, {{41.0, 539.0}, {320.0, 253.0}}
+                  Other, 0x1154d3f40, {{41.0, 539.0}, {320.0, 250.7}}
+                    Other, 0x1152fbb90, {{97.7, 559.0}, {207.0, 158.3}}
+                      Other, 0x1152a4e70, {{97.7, 593.0}, {207.0, 124.3}}
+                    StaticText, 0x1152f3e30, {{41.0, 737.3}, {320.0, 46.3}}, label: 'Speed up your typing by sliding your finger across the letters to compose a word.'
+              Button, 0x1152fd870, {{89.0, 819.0}, {224.0, 21.0}}, label: 'Continue'
+                StaticText, 0x1152a5c30, {{163.0, 818.3}, {76.0, 22.0}}, label: 'Continue'
+          Other, 0x1152f9550, {{0.0, 583.0}, {402.0, 233.0}}
+            Keyboard, 0x1152f4250, {{0.0, 583.0}, {402.0, 233.0}}
+              Other, 0x1152fa470, {{0.0, 583.0}, {402.0, 233.0}}
+                Other, 0x1152cd210, {{0.0, 583.0}, {402.0, 233.0}}, identifier: 'UIKeyboardLayoutStar Preview'
+                  Key, 0x1152ccdf0, {{0.0, 583.0}, {0.0, 0.0}}, label: 'Padding-Left'
+                  Key, 0x1152fa890, {{4.7, 590.0}, {39.3, 54.0}}, label: 'q'
+                  Key, 0x1152a8ff0, {{44.0, 590.0}, {39.7, 54.0}}, label: 'w'
+                  Key, 0x1152a9110, {{83.7, 590.0}, {39.3, 54.0}}, label: 'e'
+                  Key, 0x1152a9230, {{123.0, 590.0}, {39.7, 54.0}}, label: 'r'
+                  Key, 0x1152a9350, {{162.7, 590.0}, {39.3, 54.0}}, label: 't'
+                  Key, 0x1152a9470, {{202.0, 590.0}, {39.7, 54.0}}, label: 'y'
+                  Key, 0x1152a9590, {{241.7, 590.0}, {39.3, 54.0}}, label: 'u'
+                  Key, 0x1152a96b0, {{281.0, 590.0}, {39.7, 54.0}}, label: 'i'
+                  Key, 0x1152a97d0, {{320.7, 590.0}, {39.3, 54.0}}, label: 'o'
+                  Key, 0x1152a98f0, {{360.0, 590.0}, {39.7, 54.0}}, label: 'p'
+                  Key, 0x1152a9a10, {{0.0, 583.0}, {0.0, 0.0}}, label: 'Padding-Right'
+                  Key, 0x1152a9b30, {{0.0, 583.0}, {0.0, 0.0}}, label: 'Padding-Left'
+                  Key, 0x1152a9c50, {{24.3, 644.0}, {39.3, 54.0}}, label: 'a'
+                  Key, 0x1152a9d70, {{63.7, 644.0}, {39.7, 54.0}}, label: 's'
+                  Key, 0x1152a9e90, {{103.3, 644.0}, {39.3, 54.0}}, label: 'd'
+                  Key, 0x1152a9fb0, {{142.7, 644.0}, {39.7, 54.0}}, label: 'f'
+                  Key, 0x1152aa0d0, {{182.3, 644.0}, {39.3, 54.0}}, label: 'g'
+                  Key, 0x1152aa1f0, {{221.7, 644.0}, {39.7, 54.0}}, label: 'h'
+                  Key, 0x1152aa310, {{261.3, 644.0}, {39.3, 54.0}}, label: 'j'
+                  Key, 0x1152aa430, {{300.7, 644.0}, {39.7, 54.0}}, label: 'k'
+                  Key, 0x1152aa550, {{340.3, 644.0}, {39.3, 54.0}}, label: 'l'
+                  Key, 0x1152aa670, {{0.0, 583.0}, {0.0, 0.0}}, label: 'Padding-Right'
+                  Button, 0x1152aa790, {{4.7, 698.0}, {51.3, 54.0}}, identifier: 'shift', label: 'shift'
+                  Key, 0x1152aa8b0, {{0.0, 583.0}, {0.0, 0.0}}, label: 'Padding-Left'
+                  Key, 0x1152aa9d0, {{63.7, 698.0}, {39.7, 54.0}}, label: 'z'
+                  Key, 0x1152aaaf0, {{103.3, 698.0}, {39.3, 54.0}}, label: 'x'
+                  Key, 0x1152aac10, {{142.7, 698.0}, {39.7, 54.0}}, label: 'c'
+                  Key, 0x1152ac1e0, {{182.3, 698.0}, {39.3, 54.0}}, label: 'v'
+                  Key, 0x1152ac300, {{221.7, 698.0}, {39.7, 54.0}}, label: 'b'
+                  Key, 0x1152ac420, {{261.3, 698.0}, {39.3, 54.0}}, label: 'n'
+                  Key, 0x1152ac540, {{300.7, 698.0}, {39.7, 54.0}}, label: 'm'
+                  Key, 0x1152ac660, {{0.0, 583.0}, {0.0, 0.0}}, label: 'Padding-Right'
+                  Key, 0x1152ac780, {{348.0, 698.0}, {51.7, 54.0}}, identifier: 'delete', label: 'delete'
+                  Key, 0x1152ac8a0, {{4.7, 752.0}, {98.7, 54.0}}, identifier: 'more', label: 'numbers'
+                  Key, 0x1152ac9c0, {{103.3, 752.0}, {197.3, 54.0}}, identifier: 'space', label: ' '
+                  Button, 0x1152acae0, {{300.7, 752.0}, {99.0, 54.0}}, identifier: 'Search', label: 'search'
+          Other, 0x1152ace00, {{0.0, 583.0}, {402.0, 291.0}}
+            Button, 0x1152acf20, {{8.5, 805.7}, {68.1, 68.7}}, label: 'Emoji'
+              StaticText, 0x1152ad040, {{8.5, 805.7}, {0.0, 0.0}}
+            Button, 0x1152ad160, {{325.4, 805.4}, {68.1, 68.7}}, identifier: 'dictation', label: 'Dictate'
+              StaticText, 0x1152ad280, {{325.4, 805.4}, {0.0, 0.0}}
+            Button, 0x1152ad3a0, {{325.4, 805.4}, {68.1, 68.7}}, identifier: 'dictation', label: 'Dictate'
+              StaticText, 0x1152ad4c0, {{325.4, 805.4}, {0.0, 0.0}}
+Path to element:
+ →Application, 0x1154cb3d0, pid: 34438, label: 'Afterglow'
+Query chain:
+ →Find: Target Application 'com.lasmith1689.slot03'
+  Output: {
+    Application, 0x115977e20, pid: 34438, label: 'Afterglow'
+  }
+)
