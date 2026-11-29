@@ -250,12 +250,45 @@ struct RootView: View {
     }
 }
 
+/// Pages Home opens itself: Search (iPhone top bar, Hero) and Downloads (shortcut, top bar, a saved tab). Pushed by
+/// value like every page they open. With navigationDestination(isPresented:), opening a result by value rebuilt the
+/// page empty and the result never opened (Search -> a person, Screen check run 46271331970; Requests -> a poster had
+/// the same mix). Settings stays on isPresented: it opens no pages by value, and stays open across text-size redraws.
+enum HomePage: Hashable { case search, downloads }
+
+struct OpenHomePage {
+    var open: (HomePage) -> Void = { _ in }
+    func callAsFunction(_ page: HomePage) { open(page) }
+}
+
+private struct OpenHomePageKey: EnvironmentKey { static let defaultValue = OpenHomePage() }
+
+extension EnvironmentValues {
+    var openHomePage: OpenHomePage {
+        get { self[OpenHomePageKey.self] }
+        set { self[OpenHomePageKey.self] = newValue }
+    }
+}
+
+private struct HomePageView: View {
+    let page: HomePage
+    @EnvironmentObject private var api: HolyArrs
+
+    var body: some View {
+        switch page {
+        case .search: SearchView()
+        case .downloads: RequestsHub(canManage: api.me?.canManage ?? false)
+        }
+    }
+}
+
 /// Each tab keeps its own navigation, with every kind of page it can open.
 struct Stack<Content: View>: View {
     @ViewBuilder let content: Content
+    @State private var path = NavigationPath()
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             ZStack {
                 Backdrop()
                 content
@@ -273,6 +306,8 @@ struct Stack<Content: View>: View {
                 }
             }
             .navigationDestination(for: ODRoute.self) { route in route.page }  // On Demand pages, from TV or Search
+            .navigationDestination(for: HomePage.self) { HomePageView(page: $0) }
         }
+        .environment(\.openHomePage, OpenHomePage { path.append($0) })
     }
 }

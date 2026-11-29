@@ -452,6 +452,10 @@ final class PhoneTour: XCTestCase {
             // Search has a Back button of its own (it opens from Home): only tap Back once the person's page is up,
             // or Back leaves Search (run 46268757935).
             // Keyboard put away first (the keyboard's Search key), so a keyboard after Back can only be the re-pop.
+            // A fresh simulator shows iOS's one-time keyboard tip (slide to type) over the keys, with a Continue
+            // button below them: it took the Search key's tap (run 46271331970, tree p32).
+            let tip = app.buttons.matching(NSPredicate(format: "label == 'Continue'")).firstMatch
+            if tip.exists { tip.tap(); sleep(1) }
             let searchKey = app.keyboards.buttons.matching(NSPredicate(format: "label ==[c] 'search'")).firstMatch
             if searchKey.exists { searchKey.tap() }
             check(app.keyboards.firstMatch.waitForNonExistence(timeout: 5), "the keyboard's Search key puts the keyboard away")

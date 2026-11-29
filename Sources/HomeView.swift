@@ -240,8 +240,7 @@ struct HomeView: View {
     @AppStorage("homeSettings") private var settingsOpen = false
     @EnvironmentObject private var rtx: RTXServer
     /// Release 6: Search (iPhone) and Downloads open from Home (the tabs are the media).
-    @State private var searchOpen = false
-    @State private var downloadsOpen = false
+    @Environment(\.openHomePage) private var openPage  // Search and Downloads (App.swift HomePage)
     /// A saved tab from the old layout (search, downloads): opened from Home once.
     @AppStorage("homeOpen") private var homeOpen = ""
     @State private var hero: [Card] = []
@@ -259,12 +258,12 @@ struct HomeView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: S(50)) {
-                Hero(items: hero, find: { if Device.isTV { tab = "search" } else { searchOpen = true } }, height: Device.isTV ? 600 : 700)
+                Hero(items: hero, find: { if Device.isTV { tab = "search" } else { openPage(.search) } }, height: Device.isTV ? 600 : 700)
                 // No hero (HolyArrs not answering, or still loading): keep the rest clear of the tab bar.
                 if hero.isEmpty { Color.clear.frame(height: Device.isTV ? 150 : S(260)) }
                 ConnectionLine()
                 ContinueRow(focus: $homeFocus)
-                HomeShortcuts(liveTV: rtx.liveTV, open: { tab = $0 }, downloads: { downloadsOpen = true })
+                HomeShortcuts(liveTV: rtx.liveTV, open: { tab = $0 }, downloads: { openPage(.downloads) })
                 HealthWarning()
                 SubscriptionWarning()
                 if approvals > 0 || stuck > 0 {
@@ -310,24 +309,22 @@ struct HomeView: View {
         #if os(iOS)
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {
-                Button { searchOpen = true } label: { Image(systemName: "magnifyingglass") }
+                Button { openPage(.search) } label: { Image(systemName: "magnifyingglass") }
                     .accessibilityLabel("Search")
-                Button { downloadsOpen = true } label: { Image(systemName: "arrow.down.circle") }
+                Button { openPage(.downloads) } label: { Image(systemName: "arrow.down.circle") }
                     .accessibilityLabel("Downloads")
                 Button { settingsOpen = true } label: { Image(systemName: "gearshape") }
                     .accessibilityLabel("Settings")
             }
         }
         .navigationDestination(isPresented: $settingsOpen) { SettingsView() }
-        .navigationDestination(isPresented: $searchOpen) { SearchView() }
         #endif
         // Downloads (with Requests and Calendar) opens from Home on both: the shortcut, the iPhone top bar, or a
         // saved tab from the old layout. Apple TV's tab bar holds at most seven tabs, so Downloads isn't one.
         .onAppear {
-            if homeOpen == "search", !Device.isTV { searchOpen = true } else if homeOpen == "downloads" { downloadsOpen = true }
+            if homeOpen == "search", !Device.isTV { openPage(.search) } else if homeOpen == "downloads" { openPage(.downloads) }
             homeOpen = ""
         }
-        .navigationDestination(isPresented: $downloadsOpen) { RequestsHub(canManage: api.me?.canManage ?? false) }
     }
 
     private func load() async {
