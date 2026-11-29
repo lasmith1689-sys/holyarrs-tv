@@ -172,9 +172,9 @@ struct GuideView: View {
                     .accessibilityAddTraits(group == g ? .isSelected : [])
                 }
                 Spacer(minLength: S(20))
-                Button { shift = max(0, shift - 1) } label: { Label("Earlier", systemImage: "chevron.left") }
+                Button { shift = max(0, shift - 1) } label: { Label("Earlier", systemImage: "chevron.left").fixedSize() }
                     .disabled(shift == 0)
-                Button { shift = min(9, shift + 1) } label: { Label("Later", systemImage: "chevron.right") }
+                Button { shift = min(9, shift + 1) } label: { Label("Later", systemImage: "chevron.right").fixedSize() }
             }
             .glassButton()
             .font(.system(size: F(24), weight: .semibold))
