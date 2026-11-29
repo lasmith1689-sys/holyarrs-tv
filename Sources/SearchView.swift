@@ -14,11 +14,67 @@ struct SearchView: View {
     @State private var understood: String?
     @State private var searching = false
     @State private var error: String?
+    #if os(iOS)
+    /// iPhone: the search box is part of the screen, focused on open. `.searchable` put its field in the navigation
+    /// bar of a screen pushed from Home, and iOS showed none there: the screen had only the hint (Luke, 28 Nov 2026;
+    /// the Screen check's tree for p31-search had no search field).
+    @FocusState private var boxFocused: Bool
+    #endif
 
     var body: some View {
+        #if os(iOS)
+        VStack(spacing: 0) {
+            searchBox
+            results
+        }
+        .onAppear { DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { boxFocused = true } }
+        .task(id: text) { await searchAfterPause() }
+        #else
+        results
+            .searchable(text: $text, prompt: "Movies, shows, people, artists")
+            .task(id: text) { await searchAfterPause() }
+        #endif
+    }
+
+    #if os(iOS)
+    private var searchBox: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "magnifyingglass").foregroundStyle(Theme.dim)
+            TextField("Movies, shows, people, artists", text: $text)
+                .focused($boxFocused)
+                .submitLabel(.search)
+                .autocorrectionDisabled()
+                .textInputAutocapitalization(.never)
+                .accessibilityIdentifier("searchBox")
+            if !text.isEmpty {
+                Button { text = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Theme.dim) }
+                    .accessibilityLabel("Clear search")
+            }
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
+        .background(Color.white.opacity(0.12), in: RoundedRectangle(cornerRadius: 12))
+        .padding(.horizontal, 16)
+        .padding(.top, 8)
+    }
+    #endif
+
+    /// Waits for a pause in typing, like HolyArrs' own search field.
+    private func searchAfterPause() async {
+        try? await Task.sleep(nanoseconds: 350_000_000)
+        guard !Task.isCancelled else { return }
+        await search(text.trimmingCharacters(in: .whitespaces))
+    }
+
+    private var results: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: S(50)) {
                 if let understood { Text("Understood as: \(understood)").font(.title3).foregroundStyle(Theme.accent).padding(.horizontal, Theme.sidePadding) }
+                // HolyArrs' search failed but On Demand found something: say so, instead of looking like nothing exists.
+                if let error, text.count >= 2, !(titles.isEmpty && people.isEmpty && music.isEmpty && onDemand.isEmpty) {
+                    Text("HolyArrs search didn't answer (\(error)). Showing On Demand only.")
+                        .font(.callout).foregroundStyle(.orange).padding(.horizontal, Theme.sidePadding)
+                }
                 if !titles.isEmpty {
                     PosterGrid(cards: titles).padding(.horizontal, Theme.sidePadding)
                 }
@@ -50,14 +106,7 @@ struct SearchView: View {
             }
             .padding(.vertical, S(40))
         }
-        .searchable(text: $text, prompt: "Movies, shows, people, artists")
         // Every result says what one tap does: In library (play), Get it (download), or Watch now On Demand.
-        .task(id: text) {
-            // Waits for a pause in typing, like HolyArrs' own search field.
-            try? await Task.sleep(nanoseconds: 350_000_000)
-            guard !Task.isCancelled else { return }
-            await search(text.trimmingCharacters(in: .whitespaces))
-        }
     }
 
     private func search(_ q: String) async {

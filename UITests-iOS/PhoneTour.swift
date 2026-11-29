@@ -427,7 +427,20 @@ final class PhoneTour: XCTestCase {
             XCTFail("The Witch Farm not in On Demand")
         }
         launch(tab: "search")
+        // Search must have a box to type in, open with the keyboard up, and show results (Luke, 28 Nov 2026: the
+        // screen had only its hint, no field).
+        let box = app.textFields["searchBox"]
+        check(box.waitForExistence(timeout: 10) && box.isHittable, "Search has a search box on screen")
+        check(app.keyboards.firstMatch.waitForExistence(timeout: 5), "Search opens with the keyboard up")
         shot("search")
+        if box.exists {
+            box.tap()
+            box.typeText("dune")
+            check(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Dune'")).firstMatch.waitForExistence(timeout: 10)
+                  || app.buttons.matching(NSPredicate(format: "label CONTAINS 'Dune'")).firstMatch.waitForExistence(timeout: 5),
+                  "typing in Search shows results (Dune)")
+            shot("search-results")
+        }
         // Downloads opens on the downloads list (nothing saved yet); saved Requests and Calendar tabs open their page in it.
         launch(tab: "downloads")
         check(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'The Last of Us'")).firstMatch
