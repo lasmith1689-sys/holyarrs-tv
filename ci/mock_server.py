@@ -250,6 +250,13 @@ def tv_playlist():
     return ("\n".join(lines + ["#EXT-X-ENDLIST"]) + "\n").encode()
 
 
+def episode_playlist():
+    """Two segments (4 s), then the end: an episode that ends while the screen check watches."""
+    lines = ["#EXTM3U", "#EXT-X-VERSION:3", "#EXT-X-TARGETDURATION:2", "#EXT-X-MEDIA-SEQUENCE:0", "#EXT-X-PLAYLIST-TYPE:VOD",
+             "#EXTINF:2.0,", "seg0.ts", "#EXT-X-DISCONTINUITY", "#EXTINF:2.0,", "seg1.ts", "#EXT-X-ENDLIST"]
+    return ("\n".join(lines) + "\n").encode()
+
+
 def on_demand_item(i, title, year, kind="movie"):
     return {"id": str(70000 + i), "kind": kind, "title": title, "year": year, "rating": 7.1,
             "poster": f"https://image.tmdb.org/t/p/w600_and_h900_bestv2/od{i}.jpg", "ext": "mkv"}
@@ -317,6 +324,9 @@ def ep_id(season, episode):
     return hashlib.sha1(f"e:tmdb1396:s{season:02d}e{episode:02d}".encode()).hexdigest()[:12]
 
 
+EPISODE_IDS = {ep_id(5, n) for n in range(1, 9)}  # Breaking Bad S5 E1-E8 (/show)
+
+
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
     plex_checks = 0
@@ -328,7 +338,8 @@ class Handler(BaseHTTPRequestHandler):
                  "od:movie-70001": {"t": 1800.0, "duration": 6000.0, "at": 1795299000.0, "where": "apple-tv",
                                     "title": "Sicario", "ext": "mp4", "kind": "od", "key": "od:movie-70001"},
                  # Breaking Bad S5 E3, 20 minutes in, so its page offers Resume S5 E3
-                 ep_id(5, 3): {"t": 1200.0, "duration": 2820.0, "at": 1795300200.0, "where": "apple-tv"}}
+                 # (older than The Matrix, which stays the first Continue Watching card)
+                 ep_id(5, 3): {"t": 1200.0, "duration": 2820.0, "at": 1795299500.0, "where": "apple-tv"}}
     cleared = {}
     cast = {"state": "idle", "film": None, "stalls": 0}
     played_here = False
@@ -386,6 +397,24 @@ class Handler(BaseHTTPRequestHandler):
             want = q.get("title", "").lower()
             film = next((f for f in fixture("rtx_library")["films"] if f["title"].lower() == want), None)
             return self._send(200, {"film": film}) if film else self._send(404, {"error": "no match"})
+        if path == "/play" and q.get("id") in EPISODE_IDS:
+            # An episode plays a 4 s stream that ends (episode_playlist), so the screen check sees the Up next card
+            # (Sources/UpNext.swift). The PC's busy question is told with films (below), as the PC never asks it of
+            # the same screen moving on to its next episode.
+            Handler.plays.append(dict(q))
+            return self._send(200, {"session": "film-" + q["id"], "url": f"/ep/{q['id']}/index.m3u8", "ready": True})
+        if path.startswith("/ep/") and path.endswith("/index.m3u8"):
+            return self._send(200, episode_playlist(), "application/vnd.apple.mpegurl")
+        if path.startswith("/ep/") and path.endswith(".ts"):
+            return self._send(200, SEGMENT, "video/mp2t")
+        if path == "/continue":
+            # The PC's own Continue Watching (rtx-upscale-stream src/continuerow.py): episodes with their show.
+            items = [{"kind": "episode", "title": "Breaking Bad", "subtitle": f"S5 E{n} \u00b7 Episode {n}",
+                      "image": "https://image.tmdb.org/t/p/w1280/b1396.jpg", "t": Handler.positions[ep_id(5, n)].get("t", 0),
+                      "duration": 2820.0, "at": Handler.positions[ep_id(5, n)].get("at", 0), "where": "apple-tv",
+                      "id": ep_id(5, n), "play": {"film": ep_id(5, n)}}
+                     for n in range(1, 9) if ep_id(5, n) in Handler.positions]
+            return self._send(200, {"items": items})
         if path == "/play":
             # Release 3: an app that asks (ask=1) hears another screen has the PC's one 4K film; "Play here"
             # (force=1) starts it. Its stream is missing on purpose, so the player's drop recovery runs: three

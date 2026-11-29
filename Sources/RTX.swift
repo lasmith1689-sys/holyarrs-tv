@@ -128,6 +128,27 @@ final class RTXServer: ObservableObject {
         }
         continueList = RTXServer.entries(merged)
         odList = ODContinue.list(j["positions"])
+        // Episodes: the film list (/library) has none, so an episode left part-way was dropped from the row. The
+        // PC's own Continue Watching (/continue) names each with its show and picture (2026-11-29).
+        if let c = try? await RTXAPI(base: base, quick: true).get("continue") {
+            continueEpisodes = RTXServer.continueEpisodes(c)
+        }
+    }
+
+    /// Episodes on the PC's Continue Watching, by file id: what a card needs and the show, for Up next.
+    @Published private(set) var continueEpisodes: [String: ContinueEpisode] = [:]
+
+    nonisolated static func continueEpisodes(_ j: JSON) -> [String: ContinueEpisode] {
+        var out: [String: ContinueEpisode] = [:]
+        for item in j["items"].array where item["kind"].string == "episode" {
+            guard let id = item["play"]["film"].string, let show = item["title"].string else { continue }
+            let line = item["subtitle"].string ?? ""  // "S1 E1 \u{00B7} Pilot"
+            let code = line.components(separatedBy: " \u{00B7} ").first ?? line
+            let j = JSON.object(["id": .string(id), "title": .string(code.isEmpty ? show : "\(show) \(code)"),
+                                 "duration_s": .number(item["duration"].double ?? 0)])
+            if let film = RTXFilm(j) { out[id] = ContinueEpisode(film: film, show: show, line: line, image: item["image"].string) }
+        }
+        return out
     }
 
     /// On Demand left part-way on any screen, with what a card needs (Release 3; newest first).
@@ -186,7 +207,7 @@ final class RTXServer: ObservableObject {
     }
 
     func film(id: String) -> RTXFilm? {
-        films.first { $0.id == id } ?? sports.values.first { $0.id == id }
+        films.first { $0.id == id } ?? sports.values.first { $0.id == id } ?? continueEpisodes[id]?.film
     }
 
     /// Takes a film off Continue Watching here and on the PC (a position under a minute clears it everywhere).
@@ -336,6 +357,14 @@ struct RTXFilm: Identifiable, Hashable {
     var label: String { upscale ? "4K UPSCALE" : "4K" }
 }
 
+/// An episode left part-way on some screen (GET /continue): its show, "S1 E1 · Pilot" and the show's picture.
+struct ContinueEpisode: Hashable {
+    let film: RTXFilm
+    let show: String
+    let line: String
+    let image: String?
+}
+
 /// One TV episode on the PC: played like a film (same player, same positions), known by show, season and episode.
 struct RTXEpisode: Identifiable, Hashable {
     let film: RTXFilm
@@ -428,6 +457,10 @@ struct PlayRequest: Identifiable {
     var backdrop: String? = nil
     /// A copy downloaded to this iPhone (plays with no connection).
     var localFile: URL? = nil
+    /// The show an episode belongs to: when it ends, the next episode the PC has plays (UpNext).
+    var show: ShowRef? = nil
+    /// The episode's own name, for the Up next card.
+    var episodeName: String? = nil
 }
 
 extension PlayRequest {
@@ -439,8 +472,23 @@ extension PlayRequest {
 
 /// Full-screen playback in the system player. For an RTX film it asks the PC for the stream (answered once the
 /// first seconds are upscaled), saves the position every 10 s, and stops the PC's encoder on leaving.
+/// Plays a request, and when an episode ends, the next one in the same screen (UpNext). Each episode gets a fresh
+/// player (PlayerCore keyed by its request), so its stream on the PC is stopped and its position saved first.
 struct PlayerScreen: View {
     let request: PlayRequest
+    @State private var current: PlayRequest?
+
+    var body: some View {
+        let r = current ?? request
+        PlayerCore(request: r, playNext: { current = $0 }).id(r.id)
+    }
+}
+
+struct PlayerCore: View {
+    let request: PlayRequest
+    var playNext: (PlayRequest) -> Void = { _ in }
+    @State private var upNext: PlayRequest?
+    @State private var showUpNext = false
     @EnvironmentObject private var rtx: RTXServer
     @EnvironmentObject private var api: HolyArrs
     @Environment(\.dismiss) private var dismiss
@@ -461,7 +509,10 @@ struct PlayerScreen: View {
     var body: some View {
         ZStack {
             Color.black.ignoresSafeArea()
-            if let player = model.player {
+            if showUpNext, let next = upNext {
+                // The episode has ended: the player is gone, so the card has the focus (Apple TV).
+                UpNextCard(next: next, backdrop: request.backdrop, play: { playNext(next) }, back: { dismiss() })
+            } else if let player = model.player {
                 SystemPlayer(player: player, model: model, outside: request.film == nil || !outsideOn ? nil : { continueOutside() })
                     .ignoresSafeArea()
                 #if os(iOS)
@@ -514,8 +565,12 @@ struct PlayerScreen: View {
         .task {
             await model.load(request: request, rtx: rtx.base, cookies: api.cookies)
             await model.describe(title: request.label, art: api.image(request.backdrop, width: 780))
+            upNext = await UpNext.request(after: request, rtx: rtx, api: api)  // found while it plays, ready at the end
         }
-        .onChange(of: model.finished) { _, finished in if finished { dismiss() } }
+        .onChange(of: model.finished) { _, finished in
+            guard finished else { return }
+            if upNext != nil { showUpNext = true } else { dismiss() }
+        }
         .onDisappear { model.close() }
         .fullScreenPlayer()  // background trailers wait while this plays
     }

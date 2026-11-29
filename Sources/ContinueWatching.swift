@@ -74,13 +74,16 @@ final class ContinueArt: ObservableObject {
     @Published private(set) var cards: [String: Card] = [:]
     private var asked: Set<String> = []
 
-    func card(for film: RTXFilm, api: HolyArrs) async {
+    /// `show`: the film is an episode of this show (the card is the show's).
+    func card(for film: RTXFilm, show: String? = nil, api: HolyArrs) async {
         guard !asked.contains(film.id) else { return }
         asked.insert(film.id)
-        guard let s = try? await api.get("search/suggest", ["q": film.title]) else { asked.remove(film.id); return }
-        let key = RTXServer.key(film.title)
+        let name = show ?? film.title
+        guard let s = try? await api.get("search/suggest", ["q": name]) else { asked.remove(film.id); return }
+        let key = RTXServer.key(name)
         let hit = s["items"].array.first { j in
-            j["kind"].string == "movie" && RTXServer.key(j["name"].string ?? "") == key
+            if show != nil { return Card.kind(j["kind"].string) == .show && RTXServer.key(j["name"].string ?? "") == key }
+            return j["kind"].string == "movie" && RTXServer.key(j["name"].string ?? "") == key
                 && (film.year == nil || j["year"].int == nil || abs((j["year"].int ?? 0) - (film.year ?? 0)) <= 1)
         }
         guard let hit else { return }
@@ -130,6 +133,17 @@ struct ContinueRow: View {
         (entries.map { Item.film($0.0, $0.1) } + rtx.odList.map { Item.od($0) }).sorted { $0.at > $1.at }
     }
 
+    /// A film, or an episode with its show (so the next episode follows it: UpNext).
+    private func request(_ film: RTXFilm, card: Card?, episode ep: ContinueEpisode?, from t: Double) -> PlayRequest {
+        guard let ep else {
+            return PlayRequest(label: card?.name ?? film.title, film: film, seconds: t, backdrop: card?.backdrop)
+        }
+        let code = ep.line.components(separatedBy: " \u{00B7} ").first ?? ""
+        return PlayRequest(label: code.isEmpty ? ep.show : "\(ep.show) \u{00B7} \(code)", film: film, seconds: t,
+                           backdrop: card?.backdrop ?? ep.image, show: ShowRef(titleId: card?.titleId, name: ep.show),
+                           episodeName: ep.line.components(separatedBy: " \u{00B7} ").dropFirst().first)
+    }
+
     private func play(_ od: ODContinue) {
         Task {
             if let other = await rtx.otherStream() {
@@ -167,11 +181,11 @@ struct ContinueRow: View {
                                     }
                             case let .film(entry, film):
                             let card = art.cards[film.id]
+                            let ep = rtx.continueEpisodes[film.id]
                             Button {
-                                playing = PlayRequest(label: card?.name ?? film.title, film: film, seconds: entry.seconds,
-                                                      backdrop: card?.backdrop)
+                                playing = request(film, card: card, episode: ep, from: entry.seconds)
                             } label: {
-                                ContinueCell(entry: entry, film: film, card: card)
+                                ContinueCell(entry: entry, film: film, card: card, episode: ep)
                             }
                             .buttonStyle(QuietButtonStyle())
                             .focused(focus, equals: i == 0 ? ContinueRow.firstFocus : "continue-\(entry.id)")
@@ -180,13 +194,13 @@ struct ContinueRow: View {
                                     NavigationLink(value: card.route) { Label("Details", systemImage: "info.circle") }
                                 }
                                 Button {
-                                    playing = PlayRequest(label: card?.name ?? film.title, film: film, seconds: 0, backdrop: card?.backdrop)
+                                    playing = request(film, card: card, episode: ep, from: 0)
                                 } label: { Label("Start from the beginning", systemImage: "backward.end") }
                                 Button(role: .destructive) { rtx.forget(entry.id, duration: entry.duration) } label: {
                                     Label("Remove from Continue Watching", systemImage: "xmark")
                                 }
                             }
-                            .task { await art.card(for: film, api: api) }
+                            .task { await art.card(for: film, show: ep?.show, api: api) }
                             }
                         }
                     }
@@ -252,19 +266,21 @@ struct ContinueCell: View {
     let entry: ContinueEntry
     let film: RTXFilm
     let card: Card?
+    /// An episode: its show's picture from the PC when HolyArrs has none, and "S1 E1 · Pilot" under the card.
+    var episode: ContinueEpisode? = nil
     @Environment(\.isFocused) private var focused
 
     var body: some View {
         VStack(alignment: .leading, spacing: S(12)) {
             ZStack(alignment: .bottomLeading) {
-                Artwork(raw: card?.backdrop ?? card?.poster, width: 780,
-                        title: card?.backdrop == nil && card?.poster == nil ? film.title : "")
+                Artwork(raw: card?.backdrop ?? card?.poster ?? episode?.image, width: 780,
+                        title: card?.backdrop == nil && card?.poster == nil && episode?.image == nil ? film.title : "")
                 LinearGradient(colors: [.clear, .black.opacity(0.8)], startPoint: .center, endPoint: .bottom)
                 VStack(alignment: .leading, spacing: S(12)) {
                     if let logo = card?.logo {
                         Artwork(raw: logo, width: 500, plain: true, fit: true).frame(width: W(240), height: S(80), alignment: .bottomLeading)
                     } else {
-                        Text(card?.name ?? film.title).font(.system(size: F(28), weight: .heavy)).lineLimit(2).shadow(radius: S(6))
+                        Text(card?.name ?? episode?.show ?? film.title).font(.system(size: F(28), weight: .heavy)).lineLimit(2).shadow(radius: S(6))
                     }
                     // How far in: a thin amber bar across the bottom of the picture.
                     GeometryReader { g in
@@ -290,14 +306,17 @@ struct ContinueCell: View {
                 .stroke(Color.white.opacity(focused ? 0.9 : 0.08), lineWidth: focused ? 4 : 1))
             .shadow(color: .black.opacity(focused ? 0.7 : 0.35), radius: focused ? 30 : 10, y: focused ? 20 : 6)
             .scaleEffect(focused ? 1.06 : 1.0)
-            Text([entry.left, entry.placeLabel].compactMap { $0 }.joined(separator: " · "))
+            Text([episode?.line.components(separatedBy: " \u{00B7} ").first, entry.left, entry.placeLabel]
+                    .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · "))
                 .font(.system(size: F(21))).foregroundStyle(Theme.dim).lineLimit(1)
                 .frame(width: W(480), alignment: .leading)
                 .offset(y: focused ? S(12) : 0)
         }
         .animation(.easeOut(duration: 0.18), value: focused)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Resume \(card?.name ?? film.title), \(entry.left)")
+        .accessibilityLabel("Resume \(card?.name ?? episode?.show ?? film.title)"
+                            + (episode.map { ", " + ($0.line.components(separatedBy: " \u{00B7} ").first ?? "") } ?? "")
+                            + ", \(entry.left)")
     }
 }
 
