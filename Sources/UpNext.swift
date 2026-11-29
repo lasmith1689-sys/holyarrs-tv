@@ -56,7 +56,7 @@ struct UpNextCard: View {
 
     var body: some View {
         ZStack {
-            Color.black.ignoresSafeArea()
+            Theme.background.ignoresSafeArea()
             Color.clear.overlay { Artwork(raw: backdrop, width: 780).blur(radius: S(70)).opacity(0.35) }.clipped().ignoresSafeArea()
             VStack(spacing: S(30)) {
                 Text("UP NEXT").font(.system(size: F(26), weight: .heavy)).foregroundStyle(Theme.accent)
@@ -68,8 +68,8 @@ struct UpNextCard: View {
                     .font(.system(size: F(30))).foregroundStyle(Color.white.opacity(0.7)).monospacedDigit()
                     .accessibilityIdentifier("upnext-countdown")
                 HStack(spacing: S(30)) {
-                    Button("Play now", action: play).focused($playFocused).accessibilityIdentifier("upnext-play")
-                    Button("Back", action: back).accessibilityIdentifier("upnext-back")
+                    Button("Play now", action: play).prominentButton().focused($playFocused).accessibilityIdentifier("upnext-play")
+                    Button("Back", action: back).glassButton().accessibilityIdentifier("upnext-back")
                 }
                 if let keep {
                     Button(kept ? "Kept on this iPhone" : "Keep the last episode on this iPhone") { keep(); kept = true }
