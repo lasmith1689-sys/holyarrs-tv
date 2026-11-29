@@ -117,6 +117,12 @@ final class PhoneTour: XCTestCase {
     private func shot(_ name: String) {
         step += 1
         let label = String(format: "p%02d-%@", step, name)
+        // No screen wider than the phone: an overflowing row once made the film page 439 pt wide on a 402 pt
+        // iPhone, clipping the left edge of its buttons ("Play outside not hittable", runs 46174493281, 46212119008).
+        let window = app.windows.firstMatch.frame.width
+        let wide = app.scrollViews.allElementsBoundByIndex.map(\.frame).filter { $0.width > window + 1 }
+        check(wide.isEmpty, "\(label): nothing wider than the screen (\(Int(window)) pt)"
+              + (wide.isEmpty ? "" : ": scroll view \(Int(wide[0].width)) pt at x \(Int(wide[0].minX))"))
         let screenshot = XCUIScreen.main.screenshot()
         let a = XCTAttachment(screenshot: screenshot)
         a.name = label
@@ -436,10 +442,25 @@ final class PhoneTour: XCTestCase {
         if box.exists {
             box.tap()
             box.typeText("dune")
-            check(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Dune'")).firstMatch.waitForExistence(timeout: 10)
-                  || app.buttons.matching(NSPredicate(format: "label CONTAINS 'Dune'")).firstMatch.waitForExistence(timeout: 5),
-                  "typing in Search shows results (Dune)")
+            // The stand-in's answer for "dune" (ci/fixtures/suggest.json): only a real result has the director.
+            let director = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Denis Villeneuve'")).firstMatch
+            check(director.waitForExistence(timeout: 10)
+                  && app.buttons.matching(NSPredicate(format: "label CONTAINS 'Dune: Part Two'")).firstMatch.exists,
+                  "typing in Search shows its results (Dune: Part Two, and Denis Villeneuve under People)")
             shot("search-results")
+            // Back from a result: the results stay and the keyboard stays down (it re-popped over them, audit 28 Nov).
+            if scrollTo(director) {
+                director.tap()
+                let back = app.buttons["BackButton"]
+                if back.waitForExistence(timeout: 10) {
+                    back.tap()
+                    check(director.waitForExistence(timeout: 10), "back from a result returns to the results")
+                    sleep(1)
+                    check(!app.keyboards.firstMatch.exists, "back from a result: the keyboard stays down over the results")
+                } else {
+                    check(false, "a person result opens their page")
+                }
+            }
         }
         // Downloads opens on the downloads list (nothing saved yet); saved Requests and Calendar tabs open their page in it.
         launch(tab: "downloads")

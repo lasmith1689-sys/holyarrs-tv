@@ -183,18 +183,26 @@ struct AskRow: View {
             }
             Spacer()
           }
-          HStack(spacing: S(34)) {
-            Badge(text: ask.stateLabel.uppercased())
-            if ask.waiting && canApprove {
-                Button("Approve", action: approve).buttonStyle(.borderedProminent).lineLimit(1).fixedSize()
-                Button("Turn down", role: .destructive, action: turnDown).lineLimit(1).fixedSize()
-            } else if ask.waiting && ask.mine {
-                Button("Take back", role: .destructive, action: takeBack)
-            }
+          // iPhone: the badge and both buttons were 17 pt wider than the phone together (Screen check tree
+          // p33-requests-waiting): the badge goes above the buttons when they don't fit beside it.
+          ViewThatFits(in: .horizontal) {
+            HStack(spacing: S(34)) { stateBadge; askButtons }
+            VStack(alignment: .leading, spacing: S(20)) { stateBadge; HStack(spacing: S(34)) { askButtons } }
           }
         }
         .padding(.vertical, S(14))
         .tvFocusSection()
+    }
+
+    private var stateBadge: some View { Badge(text: ask.stateLabel.uppercased()) }
+
+    @ViewBuilder private var askButtons: some View {
+        if ask.waiting && canApprove {
+            Button("Approve", action: approve).buttonStyle(.borderedProminent).lineLimit(1).fixedSize()
+            Button("Turn down", role: .destructive, action: turnDown).lineLimit(1).fixedSize()
+        } else if ask.waiting && ask.mine {
+            Button("Take back", role: .destructive, action: takeBack)
+        }
     }
 }
 

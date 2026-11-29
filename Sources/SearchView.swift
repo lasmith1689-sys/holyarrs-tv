@@ -27,7 +27,10 @@ struct SearchView: View {
             searchBox
             results
         }
-        .onAppear { DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { boxFocused = true } }
+        // Keyboard up on open, but not again when coming back from a result with the results still showing (audit
+        // 2026-11-28: it re-popped over the results on every return from a title page). Scrolling puts it away.
+        .onAppear { if text.isEmpty { DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { boxFocused = true } } }
+        .scrollDismissesKeyboard(.immediately)
         .task(id: text) { await searchAfterPause() }
         #else
         results

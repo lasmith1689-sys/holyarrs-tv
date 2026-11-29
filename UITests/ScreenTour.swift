@@ -84,6 +84,11 @@ final class ScreenTour: XCTestCase {
         let screenshot = appScreenshot()
         let share = blackShare(screenshot)
         check(share <= 0.95, "screenshot \(label) shows the app, not a boot or black screen (black share \(String(format: "%.2f", share)))")
+        // No screen wider than the TV (the iPhone film page once was: UITests-iOS/PhoneTour.swift shot()).
+        let window = app.windows.firstMatch.frame.width
+        let wide = app.scrollViews.allElementsBoundByIndex.map(\.frame).filter { $0.width > window + 1 }
+        check(wide.isEmpty, "\(label): nothing wider than the screen (\(Int(window)) pt)"
+              + (wide.isEmpty ? "" : ": scroll view \(Int(wide[0].width)) pt at x \(Int(wide[0].minX))"))
         let attachment = XCTAttachment(screenshot: screenshot)
         attachment.name = label
         attachment.lifetime = .keepAlways

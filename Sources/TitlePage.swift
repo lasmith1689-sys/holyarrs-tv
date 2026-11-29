@@ -188,20 +188,28 @@ struct TitlePage: View {
 
     /// Year, length, network and badges, on one line.
     private func facts(_ info: TitleInfo) -> some View {
-        HStack(spacing: S(24)) {
-            if let y = info.year { Text(String(y)) }
-            if let r = info.runtime, r > 0 { Text(r >= 60 ? "\(r / 60)h \(r % 60)m" : "\(r)m") }
-            if let n = info.network { Text(n) }
-            if let r = info.rating { Badge(text: r) }
-            if let i = imdbInfo { IMDbBadge(info: i) }
-            if let q = info.quality { Badge(text: q) }
-            if let f = rtxFilm { Badge(text: f.label) }
-            if let hdr = rtxFilm?.range, hdr != "SDR" { Badge(text: hdr) }
+        Group {
+            if Device.isTV {
+                HStack(spacing: S(24)) { factItems(info) }
+            } else {
+                WrapRow(spacing: 10, lineSpacing: 6) { factItems(info) }  // never wider than the phone (WrapRow)
+            }
         }
         .font(Device.isTV ? .title3 : .system(size: F(26)))
         .lineLimit(1)
         .minimumScaleFactor(0.6)
         .foregroundStyle(Color.white.opacity(0.8))
+    }
+
+    @ViewBuilder private func factItems(_ info: TitleInfo) -> some View {
+        if let y = info.year { Text(String(y)) }
+        if let r = info.runtime, r > 0 { Text(r >= 60 ? "\(r / 60)h \(r % 60)m" : "\(r)m") }
+        if let n = info.network { Text(n) }
+        if let r = info.rating { Badge(text: r) }
+        if let i = imdbInfo { IMDbBadge(info: i) }
+        if let q = info.quality { Badge(text: q) }
+        if let f = rtxFilm { Badge(text: f.label) }
+        if let hdr = rtxFilm?.range, hdr != "SDR" { Badge(text: hdr) }
     }
 
     /// iPhone (Release 4): Play within reach. A short backdrop band, a small poster beside the title, year and
