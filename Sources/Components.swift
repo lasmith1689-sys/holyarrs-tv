@@ -32,12 +32,12 @@ extension View {
         }
     }
 
-    /// A secondary action.
+    /// A secondary action: clear glass with cream text (the app's gold tint made it muddy amber glass).
     @ViewBuilder func glassButton() -> some View {
         if #available(iOS 26.0, tvOS 26.0, *) {
-            self.buttonStyle(.glass)
+            self.buttonStyle(.glass).tint(Theme.cream)
         } else {
-            self.buttonStyle(.bordered)
+            self.buttonStyle(.bordered).tint(Theme.cream)
         }
     }
 
