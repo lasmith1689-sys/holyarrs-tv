@@ -366,7 +366,7 @@ struct TitlePage: View {
                 }
             }
         }
-        .glassButton()
+        .glassButtonOnTV()
     }
 
     // MARK: Rows

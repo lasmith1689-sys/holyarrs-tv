@@ -42,6 +42,15 @@ extension View {
         }
     }
 
+    /// glassButton() on Apple TV only: on iPhone the taller glass buttons pushed a show's Seasons row under the tab bar.
+    @ViewBuilder func glassButtonOnTV() -> some View {
+        if Device.isTV {
+            self.glassButton()
+        } else {
+            self
+        }
+    }
+
     /// A pill or panel floating over content or the picture.
     @ViewBuilder func glassPanel<Outline: Shape>(_ shape: Outline) -> some View {
         if #available(iOS 26.0, tvOS 26.0, *) {
@@ -50,37 +59,6 @@ extension View {
             self.background(.ultraThinMaterial, in: shape)
         }
     }
-}
-
-/// The icon's six rays (teal, aqua, cream, gold, orange, petrol) fanning out from the left, blurred and faint: sits
-/// behind the top of each page so the glass above it has colour to bend.
-struct Rays: View {
-    var body: some View {
-        AngularGradient(stops: Self.stops, center: .leading, startAngle: .degrees(-180), endAngle: .degrees(180))
-            .mask(LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: .black, location: 0.3)],
-                                 startPoint: .leading, endPoint: .trailing))
-            .blur(radius: S(26))
-            .opacity(0.34)
-            .allowsHitTesting(false)
-            .accessibilityHidden(true)
-    }
-
-    /// Hard-edged bands between these angles (0 points right, clockwise), clear everywhere else.
-    private static let stops: [Gradient.Stop] = {
-        let teal = Color(red: 0.004, green: 0.314, blue: 0.302), aqua = Color(red: 0.192, green: 0.620, blue: 0.573)
-        let cream = Color(red: 0.957, green: 0.827, blue: 0.600), gold = Color(red: 0.965, green: 0.620, blue: 0.008)
-        let bands: [(Color, Double, Double)] = [(teal, -28, -18), (aqua, -18, -10), (cream, -10, -3), (gold, -3, 6),
-                                                (Theme.live, 6, 15), (Theme.petrol, 15, 26)]
-        var stops: [Gradient.Stop] = [Gradient.Stop(color: .clear, location: 0),
-                                      Gradient.Stop(color: .clear, location: (-28 + 180) / 360)]
-        for band in bands {
-            stops.append(Gradient.Stop(color: band.0, location: (band.1 + 180) / 360))
-            stops.append(Gradient.Stop(color: band.0, location: (band.2 + 180) / 360))
-        }
-        stops.append(Gradient.Stop(color: .clear, location: (26 + 180) / 360))
-        stops.append(Gradient.Stop(color: .clear, location: 1))
-        return stops
-    }()
 }
 
 /// Buttons draw their own focus look (PosterCell, WideCell, ListRow), so the system highlight is turned off.
@@ -366,7 +344,10 @@ struct Backdrop: View {
     var body: some View {
         ZStack(alignment: .topTrailing) {
             Theme.background
-            Rays().frame(width: W(940), height: S(640)).offset(y: S(-170))
+            // The icon's ray fan, faint and already blurred (art/make_rays.py): a picture, because a live blur slowed
+            // every page on the screen check's simulators and would cost the Apple TV HD the same.
+            Image("Rays").resizable().frame(width: W(940), height: S(640)).offset(y: S(-170))
+                .allowsHitTesting(false).accessibilityHidden(true)
         }
         .ignoresSafeArea()
     }
