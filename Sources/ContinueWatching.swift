@@ -268,6 +268,26 @@ struct ContinueCell: View {
     let card: Card?
     /// An episode: its show's picture from the PC when HolyArrs has none, and "S1 E1 · Pilot" under the card.
     var episode: ContinueEpisode? = nil
+
+    /// "S5 E3" for an episode, else empty.
+    private var code: String {
+        guard let line = episode?.line else { return "" }
+        return line.components(separatedBy: " \u{00B7} ").first ?? ""
+    }
+
+    /// Under the card: "S5 E3 · 23m left · on Apple TV".
+    private var footLine: String {
+        var parts: [String] = []
+        if !code.isEmpty { parts.append(code) }
+        parts.append(entry.left)
+        if let place = entry.placeLabel { parts.append(place) }
+        return parts.joined(separator: " · ")
+    }
+
+    private var spokenLabel: String {
+        let name: String = card?.name ?? episode?.show ?? film.title
+        return code.isEmpty ? "Resume \(name), \(entry.left)" : "Resume \(name), \(code), \(entry.left)"
+    }
     @Environment(\.isFocused) private var focused
 
     var body: some View {
@@ -306,17 +326,14 @@ struct ContinueCell: View {
                 .stroke(Color.white.opacity(focused ? 0.9 : 0.08), lineWidth: focused ? 4 : 1))
             .shadow(color: .black.opacity(focused ? 0.7 : 0.35), radius: focused ? 30 : 10, y: focused ? 20 : 6)
             .scaleEffect(focused ? 1.06 : 1.0)
-            Text([episode?.line.components(separatedBy: " \u{00B7} ").first, entry.left, entry.placeLabel]
-                    .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · "))
+            Text(footLine)
                 .font(.system(size: F(21))).foregroundStyle(Theme.dim).lineLimit(1)
                 .frame(width: W(480), alignment: .leading)
                 .offset(y: focused ? S(12) : 0)
         }
         .animation(.easeOut(duration: 0.18), value: focused)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Resume \(card?.name ?? episode?.show ?? film.title)"
-                            + (episode.map { ", " + ($0.line.components(separatedBy: " \u{00B7} ").first ?? "") } ?? "")
-                            + ", \(entry.left)")
+        .accessibilityLabel(spokenLabel)
     }
 }
 

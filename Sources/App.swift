@@ -216,6 +216,7 @@ struct RootView: View {
             await rtx.refresh()
             #if os(iOS)
             await OfflineStore.shared.resumeWanted(rtx: rtx.error == nil ? rtx.base : nil)  // downloads asked for earlier carry on
+            OfflineStore.shared.sweep()  // episodes finished a day ago leave this iPhone
             #endif
             while !Task.isCancelled {
                 try? await Task.sleep(nanoseconds: 180_000_000_000)
@@ -233,6 +234,7 @@ struct RootView: View {
                     await PCHealth.shared.refresh(base: rtx.base)
                     #if os(iOS)
                     await OfflineStore.shared.resumeWanted(rtx: rtx.error == nil ? rtx.base : nil)
+                    OfflineStore.shared.sweep()
                     #endif
                 }
             }

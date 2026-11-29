@@ -490,6 +490,16 @@ struct PlayerCore: View {
     @State private var upNext: PlayRequest?
     @State private var showUpNext = false
     @EnvironmentObject private var rtx: RTXServer
+
+    /// A finished episode downloaded to this iPhone can be kept (it is otherwise removed in a day).
+    private var keepAction: (() -> Void)? {
+        #if os(iOS)
+        if request.localFile != nil, let id = request.film?.id, OfflineStore.shared.item(id)?.episodeOf != nil {
+            return { OfflineStore.shared.keep(id) }
+        }
+        #endif
+        return nil
+    }
     @EnvironmentObject private var api: HolyArrs
     @Environment(\.dismiss) private var dismiss
     @StateObject private var model = PlaybackModel()
@@ -511,7 +521,8 @@ struct PlayerCore: View {
             Color.black.ignoresSafeArea()
             if showUpNext, let next = upNext {
                 // The episode has ended: the player is gone, so the card has the focus (Apple TV).
-                UpNextCard(next: next, backdrop: request.backdrop, play: { playNext(next) }, back: { dismiss() })
+                UpNextCard(next: next, backdrop: request.backdrop, play: { playNext(next) }, back: { dismiss() },
+                           keep: keepAction)
             } else if let player = model.player {
                 SystemPlayer(player: player, model: model, outside: request.film == nil || !outsideOn ? nil : { continueOutside() })
                     .ignoresSafeArea()
@@ -565,10 +576,28 @@ struct PlayerCore: View {
         .task {
             await model.load(request: request, rtx: rtx.base, cookies: api.cookies)
             await model.describe(title: request.label, art: api.image(request.backdrop, width: 780))
+            #if os(iOS)
+            if request.localFile != nil, let film = request.film {
+                // A copy on this iPhone: the next episode is the next one downloaded here (plays with no connection).
+                OfflineStore.shared.started(film.id)
+                if let next = OfflineStore.shared.nextLocal(after: film.id) {
+                    var r = PlayRequest(local: OfflineStore.shared.file(next.id), item: next)
+                    r.episodeName = next.subtitle
+                    upNext = r
+                }
+                return
+            }
+            #endif
             upNext = await UpNext.request(after: request, rtx: rtx, api: api)  // found while it plays, ready at the end
         }
         .onChange(of: model.finished) { _, finished in
             guard finished else { return }
+            #if os(iOS)
+            if request.localFile != nil, let film = request.film, let ep = OfflineStore.shared.item(film.id)?.episodeOf {
+                OfflineStore.shared.finished(film.id)  // off this iPhone in a day, unless kept or played again
+                Task { await OfflineStore.shared.downloadAhead(after: film, of: ep, rtx: rtx) }
+            }
+            #endif
             if upNext != nil { showUpNext = true } else { dismiss() }
         }
         .onDisappear { model.close() }

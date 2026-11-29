@@ -13,6 +13,20 @@ struct OfflineItem: Codable, Identifiable, Hashable {
     var bytes: Int64
     let savedAt: Date
     var hasPoster: Bool
+    /// A TV episode: its show and number (downloads from 2026-11-29), for Up next and the next downloads.
+    var episodeOf: OfflineEpisode? = nil
+    /// Played to its end on this iPhone: removed a day later (OfflineStore.sweep) unless kept or played again.
+    var finishedAt: Date? = nil
+    var keep: Bool? = nil
+}
+
+/// Which show and episode a download is (HolyArrs' title id when known).
+struct OfflineEpisode: Codable, Hashable {
+    let show: String
+    let titleId: Int?
+    let season: Int
+    let episode: Int
+    var code: String { "S\(season) E\(episode)" }
 }
 
 @MainActor
@@ -31,6 +45,7 @@ final class OfflineStore: NSObject, ObservableObject, URLSessionDownloadDelegate
         let subtitle: String?
         let duration: Double
         var poster: String? = nil
+        var episodeOf: OfflineEpisode? = nil
     }
 
     @Published private(set) var items: [OfflineItem] = []
@@ -97,8 +112,9 @@ final class OfflineStore: NSObject, ObservableObject, URLSessionDownloadDelegate
     private func forget(_ id: String) { wanted = wanted.filter { $0.id != id } }
 
     /// Asks the PC for the copy, waits while it is made, then downloads it.
-    func download(_ film: RTXFilm, title: String, subtitle: String?, rtx: URL?) async {
-        let job = Job(id: film.id, title: title, subtitle: subtitle, duration: film.duration, poster: film.poster)
+    func download(_ film: RTXFilm, title: String, subtitle: String?, rtx: URL?, episodeOf: OfflineEpisode? = nil) async {
+        let job = Job(id: film.id, title: title, subtitle: subtitle, duration: film.duration, poster: film.poster,
+                      episodeOf: episodeOf)
         wanted = wanted.filter { $0.id != job.id } + [job]
         await fetch(job, rtx: rtx)
     }
@@ -166,6 +182,62 @@ final class OfflineStore: NSObject, ObservableObject, URLSessionDownloadDelegate
 
     var totalBytes: Int64 { items.reduce(0) { $0 + $1.bytes } }
 
+    // Episodes roll forward on the iPhone (Luke, 2026-11-29): one played to its end is removed a day later (unless
+    // kept, or played again), and the next two of the show come down while at home.
+    static let ahead = 2
+
+    func item(_ id: String) -> OfflineItem? { items.first { $0.id == id } }
+
+    private func update(_ id: String, _ change: (inout OfflineItem) -> Void) {
+        guard let i = items.firstIndex(where: { $0.id == id }) else { return }
+        change(&items[i])
+        save()
+    }
+
+    /// A downloaded episode played to its end here.
+    func finished(_ id: String) {
+        update(id) { if $0.episodeOf != nil && $0.keep != true { $0.finishedAt = Date() } }
+    }
+
+    /// Playing it again keeps it (the day's countdown stops).
+    func started(_ id: String) { if item(id)?.finishedAt != nil { update(id) { $0.finishedAt = nil } } }
+
+    func keep(_ id: String) { update(id) { $0.keep = true; $0.finishedAt = nil } }
+
+    /// Removes episodes finished more than a day ago (not kept). Returns what it removed.
+    @discardableResult func sweep(now: Date = Date()) -> [String] {
+        let old = items.filter { EpisodeOrder.expired(finishedAt: $0.finishedAt, keep: $0.keep, now: now) }
+        for i in old { remove(i.id) }
+        return old.map(\.id)
+    }
+
+    /// The downloaded episode straight after `id` on this iPhone (same show), for Up next with no connection.
+    func nextLocal(after id: String) -> OfflineItem? {
+        guard let cur = item(id)?.episodeOf else { return nil }
+        return items.first { i in
+            guard let e = i.episodeOf, e.show == cur.show else { return false }
+            return UpNext.follows((cur.season, cur.episode), (e.season, e.episode))
+        }
+    }
+
+    /// The next `ahead` episodes after `film` (the PC's list), asked for here if not yet on the iPhone. At home
+    /// only: a multi-GB download over the phone's data plan is never started by itself.
+    func downloadAhead(after film: RTXFilm, of ep: OfflineEpisode, rtx: RTXServer) async {
+        guard !Away.shared.active, let titleId = ep.titleId, rtx.base != nil else { return }
+        let eps = await rtx.show(titleId: titleId)
+        var cur = film.id
+        var queued = 0
+        while queued < Self.ahead, let next = UpNext.after(cur, in: eps) {
+            cur = next.id
+            queued += 1
+            if has(next.id) { continue }
+            if case .downloading = phases[next.id] { continue }
+            if case .preparing = phases[next.id] { continue }
+            await download(next.film, title: "\(ep.show) \(next.code)", subtitle: next.name, rtx: rtx.base,
+                           episodeOf: OfflineEpisode(show: ep.show, titleId: titleId, season: next.season, episode: next.episode))
+        }
+    }
+
     nonisolated private static func describe(_ job: Job) -> String {
         String(data: (try? JSONEncoder().encode(job)) ?? Data(), encoding: .utf8) ?? ""
     }
@@ -202,7 +274,8 @@ final class OfflineStore: NSObject, ObservableObject, URLSessionDownloadDelegate
                 let size = (try? FileManager.default.attributesOfItem(atPath: dest.path)[.size] as? Int64) ?? 0
                 items.removeAll { $0.id == job.id }
                 items.insert(OfflineItem(id: job.id, title: job.title, subtitle: job.subtitle, duration: job.duration, bytes: size,
-                                         savedAt: Date(), hasPoster: FileManager.default.fileExists(atPath: poster(job.id).path)), at: 0)
+                                         savedAt: Date(), hasPoster: FileManager.default.fileExists(atPath: poster(job.id).path),
+                                         episodeOf: job.episodeOf), at: 0)
                 phases[job.id] = nil
                 forget(job.id)
                 save()
@@ -249,6 +322,8 @@ struct OfflineButton: View {
     let film: RTXFilm
     let title: String
     var subtitle: String? = nil
+    /// A TV episode (rolls forward on the iPhone: OfflineStore.finished / downloadAhead).
+    var episodeOf: OfflineEpisode? = nil
     @EnvironmentObject private var rtx: RTXServer
     @ObservedObject private var store = OfflineStore.shared
     @State private var confirmRemove = false
@@ -268,12 +343,12 @@ struct OfflineButton: View {
                     case let .downloading(p):
                         Label("Downloading, \(Int(p * 100))%", systemImage: "arrow.down.circle")
                     case let .failed(why):
-                        Button { Task { await store.download(film, title: title, subtitle: subtitle, rtx: rtx.base) } } label: {
+                        Button { Task { await store.download(film, title: title, subtitle: subtitle, rtx: rtx.base, episodeOf: episodeOf) } } label: {
                             Label("Download again", systemImage: "arrow.down.circle")
                         }
                         Text(why).font(.caption).foregroundStyle(Theme.dim)
                     case nil:
-                        Button { Task { await store.download(film, title: title, subtitle: subtitle, rtx: rtx.base) } } label: {
+                        Button { Task { await store.download(film, title: title, subtitle: subtitle, rtx: rtx.base, episodeOf: episodeOf) } } label: {
                             Label("Download", systemImage: "arrow.down.circle")
                         }
                         Text("For watching with no connection: about \(estimate) on this iPhone.").font(.caption).foregroundStyle(Theme.dim)
@@ -305,6 +380,8 @@ struct OfflineIcon: View {
     let film: RTXFilm
     let title: String
     var subtitle: String? = nil
+    /// A TV episode (rolls forward on the iPhone: OfflineStore.finished / downloadAhead).
+    var episodeOf: OfflineEpisode? = nil
     @EnvironmentObject private var rtx: RTXServer
     @ObservedObject private var store = OfflineStore.shared
     @State private var confirmRemove = false
@@ -328,7 +405,7 @@ struct OfflineIcon: View {
                         .frame(width: 22, height: 22)
                         .accessibilityLabel("Downloading \(title), \(Int(p * 100))%")
                     default:
-                        Button { Task { await store.download(film, title: title, subtitle: subtitle, rtx: rtx.base) } } label: {
+                        Button { Task { await store.download(film, title: title, subtitle: subtitle, rtx: rtx.base, episodeOf: episodeOf) } } label: {
                             Image(systemName: "arrow.down.circle")
                         }
                         .accessibilityLabel("Download \(title)")
@@ -378,10 +455,16 @@ struct OfflineView: View {
                             Text([item.subtitle, sizeLabel(item.bytes), Resume.position(item.id).map { "left at \(Resume.label($0))" }]
                                     .compactMap { $0 }.joined(separator: " · "))
                                 .font(.caption).foregroundStyle(.secondary)
+                            if item.finishedAt != nil {
+                                Text("Watched: leaves this iPhone tomorrow. Swipe left to keep it.").font(.caption).foregroundStyle(Theme.accent)
+                            }
                         }
                     }
                 }
-                .swipeActions { Button("Remove", role: .destructive) { store.remove(item.id) } }
+                .swipeActions {
+                    Button("Remove", role: .destructive) { store.remove(item.id) }
+                    if item.finishedAt != nil { Button("Keep") { store.keep(item.id) }.tint(Theme.accent) }
+                }
             }
             if !store.items.isEmpty {
                 Text("\(sizeLabel(store.totalBytes)) on this iPhone. Swipe left to remove one.").font(.footnote).foregroundStyle(.secondary)
