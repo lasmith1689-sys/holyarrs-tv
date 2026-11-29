@@ -1,0 +1,165 @@
+Optional(Attributes: Application, 0x101c7d7e0, pid: 9720, label: 'Afterglow'
+Element subtree:
+ →Application, 0x101c7d7e0, pid: 9720, label: 'Afterglow'
+    Window (Main), 0x101c7e020, {{0.0, 0.0}, {1920.0, 1080.0}}
+      Other, 0x101c63b50, {{0.0, 0.0}, {1920.0, 1080.0}}
+        Other, 0x101c6b960, {{0.0, 0.0}, {1920.0, 1080.0}}
+          Other, 0x101c7cfa0, {{0.0, 0.0}, {1920.0, 1080.0}}
+            Other, 0x101c04190, {{0.0, 0.0}, {1920.0, 1080.0}}
+              Image, 0x101c3bf30, {{980.0, -170.0}, {940.0, 640.0}}, label: 'Rays'
+              Other, 0x101c67520, {{0.0, 0.0}, {1920.0, 1080.0}}
+                Other, 0x101c80620, {{0.0, 0.0}, {1920.0, 1080.0}}
+                  Other, 0x101c80740, {{0.0, 0.0}, {1920.0, 1080.0}}
+                    Other, 0x101c80860, {{0.0, 0.0}, {1920.0, 1080.0}}
+                      Other, 0x101c80980, {{0.0, 0.0}, {1920.0, 1080.0}}
+                        Other, 0x101c80aa0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                          Other, 0x101c80bc0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                            Other, 0x101c80ce0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                              Other, 0x101c80e00, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                Other, 0x101c80f20, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                  Other, 0x101c81040, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                    Image, 0x101c81160, {{980.0, -170.0}, {940.0, 640.0}}, label: 'Rays'
+                                    StaticText, 0x101c81280, {{160.0, 112.0}, {174.0, 77.0}}, label: 'Guide'
+                                    SegmentedControl, 0x101c813a0, {{364.0, 116.0}, {720.0, 69.0}}
+                                      Button, 0x101c814c0, {{362.0, 115.4}, {244.0, 71.2}}, label: 'Live'
+                                      Button, 0x101c815e0, {{602.0, 115.4}, {244.0, 71.2}}, label: 'Guide', Selected
+                                      Button, 0x101c81700, {{842.0, 115.4}, {244.0, 71.2}}, label: 'On Demand'
+                                    Button, 0x101c81820, {{1474.0, 120.0}, {286.0, 60.0}}, label: 'All channels'
+                                      Image, 0x101c81940, {{1516.0, 136.0}, {28.0, 28.0}}, identifier: 'magnifyingglass', label: 'Search'
+                                      StaticText, 0x101c81a60, {{1474.0, 120.0}, {286.0, 60.0}}, label: 'All channels'
+                                    StaticText, 0x101c81b80, {{160.0, 213.0}, {564.0, 29.0}}, label: 'Move around the grid to see what's on; select to watch.'
+                                    ScrollView, 0x101c81ca0, {{160.0, 387.0}, {1600.0, 55.0}}
+                                      Other, 0x101c81dc0, {{160.0, 387.0}, {1323.0, 55.0}}
+                                        Button, 0x101c81ee0, {{160.0, 388.0}, {80.0, 53.0}}, label: 'All', Selected
+                                        Button, 0x101c82000, {{256.0, 388.0}, {125.0, 53.0}}, label: 'Sports'
+                                        Button, 0x101c82120, {{397.0, 388.0}, {98.0, 53.0}}, label: 'Golf'
+                                        Button, 0x101c82240, {{511.0, 388.0}, {127.0, 53.0}}, label: 'Racing'
+                                        Button, 0x101c82360, {{654.0, 388.0}, {114.0, 53.0}}, label: 'News'
+                                        Button, 0x101c82480, {{784.0, 388.0}, {100.0, 53.0}}, label: 'Kids'
+                                        Button, 0x101c825a0, {{900.0, 388.0}, {155.0, 53.0}}, label: 'New York'
+                                        Button, 0x101c826c0, {{1107.0, 387.0}, {186.0, 55.0}}, label: 'Earlier', Disabled
+                                          Image, 0x101c827e0, {{1147.0, 403.0}, {13.0, 22.0}}, identifier: 'chevron.left', label: 'Back', Disabled
+                                          StaticText, 0x101c82900, {{1107.0, 387.0}, {186.0, 55.0}}, label: 'Earlier', Disabled
+                                        Button, 0x101c82a20, {{1309.0, 387.0}, {174.0, 55.0}}, label: 'Later'
+                                          Image, 0x101c82b40, {{1353.0, 403.0}, {13.0, 22.0}}, identifier: 'chevron.right', label: 'Forward'
+                                          StaticText, 0x101c82c60, {{1309.0, 387.0}, {174.0, 55.0}}, label: 'Later'
+                                    StaticText, 0x101c82d80, {{160.0, 466.0}, {61.0, 27.0}}, label: 'Today'
+                                    StaticText, 0x101c82ea0, {{460.0, 466.0}, {85.0, 27.0}}, label: '6:30 PM'
+                                    StaticText, 0x101c82fc0, {{677.0, 466.0}, {84.0, 27.0}}, label: '7:00 PM'
+                                    StaticText, 0x101c830e0, {{893.0, 466.0}, {84.0, 27.0}}, label: '7:30 PM'
+                                    StaticText, 0x101c83200, {{1110.0, 466.0}, {86.0, 27.0}}, label: '8:00 PM'
+                                    StaticText, 0x101c83320, {{1327.0, 466.0}, {85.0, 27.0}}, label: '8:30 PM'
+                                    StaticText, 0x101c83440, {{1543.0, 466.0}, {86.0, 27.0}}, label: '9:00 PM'
+                                    ScrollView, 0x101c83560, {{160.0, 503.0}, {1600.0, 603.0}}
+                                      Other, 0x101c83680, {{160.0, 503.0}, {1600.0, 1190.0}}
+                                        Other, 0x101c837a0, {{161.0, 503.0}, {1485.0, 674.0}}
+                                          Image, 0x101c838c0, {{161.0, 530.0}, {88.0, 50.0}}, label: 'ESPN'
+                                          StaticText, 0x101c839e0, {{161.0, 530.0}, {157.0, 50.0}}, label: 'ESPN'
+                                          Button, 0x101c83b00, {{460.0, 503.0}, {102.0, 104.0}}, label: 'ESPN: SportsCenter, 6:15 - 6:45 PM'
+                                          Button, 0x101c83c20, {{568.0, 503.0}, {427.0, 104.0}}, label: 'ESPN: Evening News, 6:45 - 7:45 PM'
+                                            StaticText, 0x101c83d40, {{582.0, 530.0}, {141.0, 27.0}}, label: 'Evening News'
+                                            StaticText, 0x101c83e60, {{582.0, 559.0}, {122.0, 22.0}}, label: '6:45 - 7:45 PM'
+                                          Button, 0x101c83f80, {{1002.0, 503.0}, {211.0, 104.0}}, label: 'ESPN: Late Movie, 7:45 - 8:15 PM'
+                                            StaticText, 0x101c840a0, {{1016.0, 530.0}, {109.0, 27.0}}, label: 'Late Movie'
+                                            StaticText, 0x101c841c0, {{1016.0, 559.0}, {119.0, 22.0}}, label: '7:45 - 8:15 PM'
+                                          Button, 0x101c842e0, {{1218.0, 503.0}, {427.0, 104.0}}, label: 'ESPN: Overnight, 8:15 - 9:15 PM'
+                                            StaticText, 0x101c84400, {{1232.0, 530.0}, {100.0, 27.0}}, label: 'Overnight'
+                                            StaticText, 0x101c84520, {{1232.0, 559.0}, {117.0, 22.0}}, label: '8:15 - 9:15 PM'
+                                          Image, 0x101c84640, {{161.0, 644.0}, {88.0, 50.0}}, label: 'NFL RedZone'
+                                          StaticText, 0x101c84760, {{161.0, 644.0}, {236.0, 50.0}}, label: 'NFL RedZone'
+                                          Button, 0x101c84880, {{460.0, 617.0}, {319.0, 104.0}}, label: 'NFL RedZone: RedZone, 6:15 - 7:15 PM'
+                                            StaticText, 0x101c849a0, {{474.0, 644.0}, {91.0, 27.0}}, label: 'RedZone'
+                                            StaticText, 0x101c84ac0, {{474.0, 673.0}, {116.0, 22.0}}, label: '6:15 - 7:15 PM'
+                                          Button, 0x101c84be0, {{785.0, 617.0}, {211.0, 104.0}}, label: 'NFL RedZone: Evening News, 7:15 - 7:45 PM'
+                                            StaticText, 0x101c84d00, {{799.0, 644.0}, {141.0, 27.0}}, label: 'Evening News'
+                                            StaticText, 0x101c84e20, {{799.0, 673.0}, {118.0, 22.0}}, label: '7:15 - 7:45 PM'
+                                          Button, 0x101c84f40, {{1002.0, 617.0}, {427.0, 104.0}}, label: 'NFL RedZone: Late Movie, 7:45 - 8:45 PM'
+                                            StaticText, 0x101c85060, {{1016.0, 644.0}, {109.0, 27.0}}, label: 'Late Movie'
+                                            StaticText, 0x101c85180, {{1016.0, 673.0}, {122.0, 22.0}}, label: '7:45 - 8:45 PM'
+                                          Button, 0x101c852a0, {{1435.0, 617.0}, {211.0, 104.0}}, label: 'NFL RedZone: Overnight, 8:45 - 9:15 PM'
+                                            StaticText, 0x101c853c0, {{1449.0, 644.0}, {100.0, 27.0}}, label: 'Overnight'
+                                            StaticText, 0x101c854e0, {{1449.0, 673.0}, {120.0, 22.0}}, label: '8:45 - 9:15 PM'
+                                          Image, 0x101c85600, {{161.0, 758.0}, {88.0, 50.0}}, label: 'Sky Sports Premier League'
+                                          StaticText, 0x101c85720, {{161.0, 757.0}, {258.0, 53.0}}, label: 'Sky Sports Premier League'
+                                          Button, 0x101c85840, {{460.0, 731.0}, {102.0, 104.0}}, label: 'Sky Sports Premier League: Super Sunday, 6:15 - 6:45 PM'
+                                          Button, 0x101c85960, {{568.0, 731.0}, {427.0, 104.0}}, label: 'Sky Sports Premier League: Evening News, 6:45 - 7:45 PM'
+                                            StaticText, 0x101c85a80, {{582.0, 758.0}, {141.0, 27.0}}, label: 'Evening News'
+                                            StaticText, 0x101c85ba0, {{582.0, 787.0}, {122.0, 22.0}}, label: '6:45 - 7:45 PM'
+                                          Button, 0x101c85cc0, {{1002.0, 731.0}, {211.0, 104.0}}, label: 'Sky Sports Premier League: Late Movie, 7:45 - 8:15 PM'
+                                            StaticText, 0x101c85de0, {{1016.0, 758.0}, {109.0, 27.0}}, label: 'Late Movie'
+                                            StaticText, 0x101c85f00, {{1016.0, 787.0}, {119.0, 22.0}}, label: '7:45 - 8:15 PM'
+                                          Button, 0x101c86020, {{1218.0, 731.0}, {427.0, 104.0}}, label: 'Sky Sports Premier League: Overnight, 8:15 - 9:15 PM'
+                                            StaticText, 0x101c86140, {{1232.0, 758.0}, {100.0, 27.0}}, label: 'Overnight'
+                                            StaticText, 0x101c86260, {{1232.0, 787.0}, {117.0, 22.0}}, label: '8:15 - 9:15 PM'
+                                          Image, 0x101c86380, {{161.0, 872.0}, {88.0, 50.0}}, label: 'Golf Channel'
+                                          StaticText, 0x101c864a0, {{161.0, 872.0}, {231.0, 50.0}}, label: 'Golf Channel'
+                                          Button, 0x101c865c0, {{460.0, 845.0}, {102.0, 104.0}}, label: 'Golf Channel: Golf Central, 6:15 - 6:45 PM'
+                                          Button, 0x101c866e0, {{568.0, 845.0}, {427.0, 104.0}}, label: 'Golf Channel: Evening News, 6:45 - 7:45 PM'
+                                            StaticText, 0x101c86800, {{582.0, 872.0}, {141.0, 27.0}}, label: 'Evening News'
+                                            StaticText, 0x101c86920, {{582.0, 901.0}, {122.0, 22.0}}, label: '6:45 - 7:45 PM'
+                                          Button, 0x101c86a40, {{1002.0, 845.0}, {211.0, 104.0}}, label: 'Golf Channel: Late Movie, 7:45 - 8:15 PM'
+                                            StaticText, 0x101c86b60, {{1016.0, 872.0}, {109.0, 27.0}}, label: 'Late Movie'
+                                            StaticText, 0x101c86c80, {{1016.0, 901.0}, {119.0, 22.0}}, label: '7:45 - 8:15 PM'
+                                          Button, 0x101c86da0, {{1218.0, 845.0}, {427.0, 104.0}}, label: 'Golf Channel: Overnight, 8:15 - 9:15 PM'
+                                            StaticText, 0x101c86ec0, {{1232.0, 872.0}, {100.0, 27.0}}, label: 'Overnight'
+                                            StaticText, 0x101c86fe0, {{1232.0, 901.0}, {117.0, 22.0}}, label: '8:15 - 9:15 PM'
+                                          Image, 0x101c87100, {{161.0, 986.0}, {88.0, 50.0}}, label: 'F1 TV'
+                                          StaticText, 0x101d2b060, {{161.0, 986.0}, {157.0, 50.0}}, label: 'F1 TV'
+                                          Button, 0x101d2b3b0, {{460.0, 959.0}, {102.0, 104.0}}, label: 'F1 TV: Qatar Grand Prix build-up, 6:15 - 6:45 PM'
+                                          Button, 0x101d2c880, {{568.0, 959.0}, {427.0, 104.0}}, label: 'F1 TV: Evening News, 6:45 - 7:45 PM'
+                                            StaticText, 0x101d2cf60, {{582.0, 986.0}, {141.0, 27.0}}, label: 'Evening News'
+                                            StaticText, 0x101d08b20, {{582.0, 1015.0}, {122.0, 22.0}}, label: '6:45 - 7:45 PM'
+                                          Button, 0x101d2cc00, {{1002.0, 959.0}, {211.0, 104.0}}, label: 'F1 TV: Late Movie, 7:45 - 8:15 PM'
+                                            StaticText, 0x101d29e90, {{1016.0, 986.0}, {109.0, 27.0}}, label: 'Late Movie'
+                                            StaticText, 0x101d2acb0, {{1016.0, 1015.0}, {119.0, 22.0}}, label: '7:45 - 8:15 PM'
+                                          Button, 0x101c87220, {{1218.0, 959.0}, {427.0, 104.0}}, label: 'F1 TV: Overnight, 8:15 - 9:15 PM'
+                                            StaticText, 0x101c87340, {{1232.0, 986.0}, {100.0, 27.0}}, label: 'Overnight'
+                                            StaticText, 0x101c87460, {{1232.0, 1015.0}, {117.0, 22.0}}, label: '8:15 - 9:15 PM'
+                                          Image, 0x101c87580, {{161.0, 1100.0}, {88.0, 50.0}}, label: 'CNN'
+                                          StaticText, 0x101c876a0, {{161.0, 1100.0}, {149.0, 50.0}}, label: 'CNN'
+                                          Button, 0x101c877c0, {{460.0, 1073.0}, {102.0, 104.0}}, label: 'CNN: State of the Union, 6:15 - 6:45 PM'
+                                          Button, 0x101c878e0, {{568.0, 1073.0}, {427.0, 104.0}}, label: 'CNN: Evening News, 6:45 - 7:45 PM'
+                                            StaticText, 0x101c87a00, {{582.0, 1100.0}, {141.0, 27.0}}, label: 'Evening News'
+                                            StaticText, 0x101c87b20, {{582.0, 1129.0}, {122.0, 22.0}}, label: '6:45 - 7:45 PM'
+                                          Button, 0x101c87c40, {{1002.0, 1073.0}, {211.0, 104.0}}, label: 'CNN: Late Movie, 7:45 - 8:15 PM'
+                                            StaticText, 0x101c87d60, {{1016.0, 1100.0}, {109.0, 27.0}}, label: 'Late Movie'
+                                            StaticText, 0x101d2d2b0, {{1016.0, 1129.0}, {119.0, 22.0}}, label: '7:45 - 8:15 PM'
+                                          Button, 0x101d2e3f0, {{1218.0, 1073.0}, {427.0, 104.0}}, label: 'CNN: Overnight, 8:15 - 9:15 PM'
+                                            StaticText, 0x101c87e80, {{1232.0, 1100.0}, {100.0, 27.0}}, label: 'Overnight'
+                                            StaticText, 0x101d2e060, {{1232.0, 1129.0}, {117.0, 22.0}}, label: '8:15 - 9:15 PM'
+                                      Other, 0x101d2d620, {{0.0, 0.0}, {0.0, 0.0}}, label: '0 pages', value: 0%
+                                        Other, 0x101d2dcf0, {{1754.0, 1078.0}, {3.0, 25.0}}
+                                      Other, 0x101d2a580, {{0.0, 0.0}, {0.0, 0.0}}, label: '0 pages', value: 0%
+                                        Other, 0x101d2ead0, {{1754.0, 1078.0}, {3.0, 25.0}}
+                Other, 0x101d2ee60, {{0.0, 46.0}, {1920.0, 68.0}}
+                  TabBar, 0x101d2e750, {{0.0, 46.0}, {1920.0, 68.0}}, label: 'Menu'
+                    Other, 0x101d2f560, {{80.0, 46.0}, {200.0, 68.0}}
+                      Other, 0x101d2f8b0, {{80.0, 46.0}, {200.0, 68.0}}
+                    Other, 0x101d2f1d0, {{280.0, 46.0}, {1360.0, 68.0}}
+                      Other, 0x101d2fc00, {{529.0, 43.0}, {198.0, 74.0}}
+                    Other, 0x101d30510, {{330.0, 46.0}, {1260.0, 68.0}}
+                      ScrollView, 0x101d30890, {{330.0, 46.0}, {1260.0, 68.0}}
+                        Button, 0x101d30c10, {{371.0, 61.5}, {136.0, 37.0}}, identifier: 'house', label: 'Home'
+                          Image, 0x101d30f70, {{371.0, 61.5}, {43.0, 37.0}}, identifier: 'house', label: 'home'
+                        Button, 0x101d312f0, {{567.1, 61.0}, {121.9, 38.1}}, identifier: 'dot.radiowaves.left.and.right', label: 'Live', Focused
+                          Image, 0x101d31e10, {{567.1, 62.0}, {47.9, 34.8}}, identifier: 'dot.radiowaves.left.and.right', label: 'radio'
+                        Button, 0x101d32170, {{749.0, 62.0}, {192.0, 36.0}}, identifier: 'tv', label: 'TV Shows'
+                          Image, 0x101d32500, {{749.0, 62.0}, {44.0, 36.0}}, identifier: 'tv', label: 'tv'
+                        Button, 0x101d32860, {{1006.0, 62.5}, {151.0, 35.0}}, identifier: 'film', label: 'Movies'
+                          Image, 0x101d32c00, {{1006.0, 63.5}, {42.0, 33.0}}, identifier: 'film', label: 'movie'
+                        Button, 0x101d32f60, {{1222.0, 62.5}, {150.0, 35.0}}, identifier: 'sportscourt', label: 'Sports'
+                          Image, 0x101d332d0, {{1222.0, 63.5}, {47.0, 33.0}}, identifier: 'sportscourt', label: 'sportscourt'
+                        Button, 0x101d33810, {{1437.0, 62.5}, {38.0, 35.0}}, identifier: 'magnifyingglass', label: 'Search'
+                          Image, 0x101d33b60, {{1437.0, 62.5}, {34.0, 35.0}}, identifier: 'magnifyingglass', label: 'Search'
+                        Button, 0x101d33ed0, {{1540.0, 61.5}, {41.0, 37.0}}, identifier: 'gearshape', label: 'Settings'
+                          Image, 0x101d34230, {{1540.0, 61.5}, {37.0, 37.0}}, identifier: 'gearshape', label: 'gearshape'
+                    Other, 0x101d345a0, {{1640.0, 46.0}, {200.0, 68.0}}
+                      Other, 0x101d34900, {{1640.0, 46.0}, {200.0, 68.0}}
+Path to element:
+ →Application, 0x101c7d7e0, pid: 9720, label: 'Afterglow'
+Query chain:
+ →Find: Target Application 'com.lasmith1689.slot03'
+  Output: {
+    Application, 0x101e6c8a0, pid: 9720, label: 'Afterglow'
+  }
+)

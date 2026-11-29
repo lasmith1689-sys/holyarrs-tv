@@ -1,0 +1,78 @@
+Optional(Attributes: Application, 0x106a9dda0, pid: 21799, label: 'Afterglow'
+Element subtree:
+ →Application, 0x106a9dda0, pid: 21799, label: 'Afterglow'
+    Window (Main), 0x106a9d930, {{0.0, 0.0}, {1920.0, 1080.0}}
+      Other, 0x106a93f60, {{0.0, 0.0}, {1920.0, 1080.0}}
+        Other, 0x106a93b40, {{0.0, 0.0}, {1920.0, 1080.0}}
+          Other, 0x106a9e540, {{0.0, 0.0}, {1920.0, 1080.0}}
+            Other, 0x106a93720, {{0.0, 0.0}, {1920.0, 1080.0}}
+              Image, 0x106a83c60, {{980.0, -170.0}, {940.0, 640.0}}, label: 'Rays'
+              Other, 0x106a949e0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                Other, 0x106a94b00, {{0.0, 0.0}, {1920.0, 1080.0}}
+                  Other, 0x106a94c20, {{0.0, 0.0}, {1920.0, 1080.0}}
+                    Other, 0x106a94d40, {{0.0, 0.0}, {1920.0, 1080.0}}
+                      Other, 0x106a94e60, {{0.0, 0.0}, {1920.0, 1080.0}}
+                        Other, 0x106a94f80, {{0.0, 0.0}, {1920.0, 1080.0}}
+                          Other, 0x106a950a0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                            Other, 0x106a951c0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                              Other, 0x106a952e0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                Other, 0x106a95400, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                  Other, 0x106a95520, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                    ScrollView, 0x106a95640, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                      Other, 0x106a95760, {{0.0, 157.0}, {1760.0, 1576.0}}
+                                        StaticText, 0x106a95880, {{470.0, 237.0}, {431.0, 72.0}}, label: 'The Witch Farm'
+                                        StaticText, 0x106a959a0, {{470.0, 327.0}, {130.0, 29.0}}, label: '2026 · ★ 7.1'
+                                        StaticText, 0x106a95ac0, {{469.0, 373.0}, {112.0, 34.0}}, label: 'IMDb rating 8.7'
+                                        StaticText, 0x106a95be0, {{195.0, 416.0}, {190.0, 32.0}}, label: 'The Witch Farm'
+                                        StaticText, 0x106a95d00, {{470.0, 424.0}, {467.0, 29.0}}, label: 'A family moves to a remote Welsh farmhouse.'
+                                        ScrollView, 0x106a95e20, {{160.0, 663.0}, {1600.0, 92.0}}
+                                          Other, 0x106a95f40, {{160.0, 663.0}, {486.0, 92.0}}
+                                            Button, 0x106a96060, {{145.0, 668.4}, {266.0, 81.2}}, label: 'Season 1', Focused
+                                            Button, 0x106a96180, {{416.0, 673.0}, {230.0, 72.0}}, label: 'Season 2'
+                                        Other, 0x106a962a0, {{160.0, 669.0}, {1600.0, 669.0}}
+                                          Button, 0x106a963c0, {{160.0, 669.0}, {1600.0, 450.0}}, label: 'Episode 1, Chapter 1'
+                                            Image, 0x106a964e0, {{178.0, 669.0}, {300.0, 450.0}}
+                                            StaticText, 0x106a96600, {{506.0, 809.0}, {147.0, 34.0}}, label: '1. Chapter 1'
+                                            StaticText, 0x106a96720, {{506.0, 851.0}, {45.0, 27.0}}, label: '58m'
+                                            StaticText, 0x106a96840, {{506.0, 886.0}, {258.0, 27.0}}, label: 'A remote farmhouse, 1989.'
+                                          Button, 0x106a96960, {{160.0, 888.0}, {1600.0, 450.0}}, label: 'Episode 2, Chapter 2'
+                                            Image, 0x106a96a80, {{178.0, 888.0}, {300.0, 450.0}}
+                                            StaticText, 0x106a96ba0, {{506.0, 1028.0}, {155.0, 34.0}}, label: '2. Chapter 2'
+                                            StaticText, 0x106a96cc0, {{506.0, 1070.0}, {45.0, 27.0}}, label: '58m'
+                                            StaticText, 0x106a96de0, {{506.0, 1105.0}, {258.0, 27.0}}, label: 'A remote farmhouse, 1989.'
+                                      Other, 0x106a96f00, {{0.0, 0.0}, {0.0, 0.0}}, label: '0 pages', value: 0%
+                                        Other, 0x106a97020, {{1914.0, 160.0}, {3.0, 839.0}}
+                                      Other, 0x106a97140, {{0.0, 0.0}, {0.0, 0.0}}, label: '0 pages', value: 0%
+                                        Other, 0x106a97260, {{1914.0, 160.0}, {3.0, 839.0}}
+                Other, 0x106a97380, {{0.0, 46.0}, {1920.0, 68.0}}
+                  TabBar, 0x106a974a0, {{0.0, 46.0}, {1920.0, 68.0}}, label: 'Menu'
+                    Other, 0x106a975c0, {{80.0, 46.0}, {200.0, 68.0}}
+                      Other, 0x106a976e0, {{80.0, 46.0}, {200.0, 68.0}}
+                    Other, 0x106a97800, {{280.0, 46.0}, {1360.0, 68.0}}
+                      Other, 0x106a97920, {{537.0, 52.0}, {182.0, 56.0}}
+                    Other, 0x106a97a40, {{330.0, 46.0}, {1260.0, 68.0}}
+                      ScrollView, 0x106a97b60, {{330.0, 46.0}, {1260.0, 68.0}}
+                        Button, 0x106a97c80, {{371.0, 61.5}, {136.0, 37.0}}, identifier: 'house', label: 'Home'
+                          Image, 0x106a97da0, {{371.0, 61.5}, {43.0, 37.0}}, identifier: 'house', label: 'home'
+                        Button, 0x106a97ec0, {{572.0, 62.5}, {112.0, 35.0}}, identifier: 'dot.radiowaves.left.and.right', label: 'Live'
+                          Image, 0x106a97fe0, {{572.0, 63.5}, {44.0, 32.0}}, identifier: 'dot.radiowaves.left.and.right', label: 'radio'
+                        Button, 0x106a98100, {{749.0, 62.0}, {192.0, 36.0}}, identifier: 'tv', label: 'TV Shows'
+                          Image, 0x106a98220, {{749.0, 62.0}, {44.0, 36.0}}, identifier: 'tv', label: 'tv'
+                        Button, 0x106a98340, {{1006.0, 62.5}, {151.0, 35.0}}, identifier: 'film', label: 'Movies'
+                          Image, 0x106a98460, {{1006.0, 63.5}, {42.0, 33.0}}, identifier: 'film', label: 'movie'
+                        Button, 0x106a98580, {{1222.0, 62.5}, {150.0, 35.0}}, identifier: 'sportscourt', label: 'Sports'
+                          Image, 0x106a986a0, {{1222.0, 63.5}, {47.0, 33.0}}, identifier: 'sportscourt', label: 'sportscourt'
+                        Button, 0x106a987c0, {{1437.0, 62.5}, {38.0, 35.0}}, identifier: 'magnifyingglass', label: 'Search'
+                          Image, 0x106a988e0, {{1437.0, 62.5}, {34.0, 35.0}}, identifier: 'magnifyingglass', label: 'Search'
+                        Button, 0x106a98a00, {{1540.0, 61.5}, {41.0, 37.0}}, identifier: 'gearshape', label: 'Settings'
+                          Image, 0x106a98b20, {{1540.0, 61.5}, {37.0, 37.0}}, identifier: 'gearshape', label: 'gearshape'
+                    Other, 0x106a98c40, {{1640.0, 46.0}, {200.0, 68.0}}
+                      Other, 0x106a98d60, {{1640.0, 46.0}, {200.0, 68.0}}
+Path to element:
+ →Application, 0x106a9dda0, pid: 21799, label: 'Afterglow'
+Query chain:
+ →Find: Target Application 'com.lasmith1689.slot03'
+  Output: {
+    Application, 0x106b9e260, pid: 21799, label: 'Afterglow'
+  }
+)

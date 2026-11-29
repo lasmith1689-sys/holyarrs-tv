@@ -1,0 +1,131 @@
+Optional(Attributes: Application, 0x106c9fe60, pid: 19722, label: 'Afterglow'
+Element subtree:
+ →Application, 0x106c9fe60, pid: 19722, label: 'Afterglow'
+    Window (Main), 0x106ca0ff0, {{0.0, 0.0}, {1920.0, 1080.0}}
+      Other, 0x106c96de0, {{0.0, 0.0}, {1920.0, 1080.0}}
+        Other, 0x106c96f00, {{0.0, 0.0}, {1920.0, 1080.0}}
+          Other, 0x106c96c90, {{0.0, 0.0}, {1920.0, 1080.0}}
+            Other, 0x106ca8e00, {{0.0, 0.0}, {1920.0, 1080.0}}
+              Image, 0x106c97020, {{980.0, -170.0}, {940.0, 640.0}}, label: 'Rays'
+              Other, 0x106c97140, {{0.0, 0.0}, {1920.0, 1080.0}}
+                Other, 0x106c97260, {{0.0, 0.0}, {1920.0, 1080.0}}
+                  Other, 0x106c97380, {{0.0, 0.0}, {1920.0, 1080.0}}
+                    Other, 0x106c974a0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                      Other, 0x106c975c0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                        Other, 0x106ca1a50, {{0.0, 0.0}, {1920.0, 1080.0}}
+                          Other, 0x106ca1b70, {{0.0, 0.0}, {1920.0, 1080.0}}
+                            Other, 0x106ca1c90, {{0.0, 0.0}, {1920.0, 1080.0}}
+                              Other, 0x106ca1db0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                Other, 0x106ca1ed0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                  Other, 0x106ca1ff0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                    Image, 0x106ca2110, {{980.0, -170.0}, {940.0, 640.0}}, label: 'Rays'
+                                    ScrollView, 0x106ca2230, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                      Other, 0x106ca2350, {{0.0, -551.0}, {1760.0, 2887.0}}
+                                        StaticText, 0x106ca2470, {{160.0, -511.0}, {215.0, 77.0}}, label: 'Live TV'
+                                        SegmentedControl, 0x106ca2590, {{405.0, -507.0}, {720.0, 69.0}}
+                                          Button, 0x106ca26b0, {{403.0, -507.6}, {244.0, 71.2}}, label: 'Live', Selected
+                                          Button, 0x106ca27d0, {{643.0, -507.6}, {244.0, 71.2}}, label: 'Guide'
+                                          Button, 0x106ca28f0, {{883.0, -507.6}, {244.0, 71.2}}, label: 'On Demand'
+                                        Button, 0x106ca2a10, {{1474.0, -502.0}, {286.0, 60.0}}, label: 'All channels'
+                                          Image, 0x106ca2b30, {{1516.0, -486.0}, {28.0, 28.0}}, identifier: 'magnifyingglass', label: 'Search'
+                                          StaticText, 0x106ca2c50, {{1474.0, -502.0}, {286.0, 60.0}}, label: 'All channels'
+                                        StaticText, 0x106ca2d70, {{160.0, -388.0}, {107.0, 41.0}}, label: 'Sports'
+                                        ScrollView, 0x106ca2e90, {{0.0, -329.0}, {1920.0, 350.0}}
+                                          Other, 0x106ca2fb0, {{80.0, -329.0}, {1440.0, 350.0}}
+                                            Other, 0x106ca30d0, {{159.5, -299.5}, {1281.0, 290.5}}
+                                              Button, 0x106ca31f0, {{159.5, -299.5}, {401.0, 290.5}}, label: 'ESPN, SportsCenter'
+                                                Image, 0x106ca3310, {{231.0, -259.0}, {258.0, 145.0}}
+                                                StaticText, 0x106ca3430, {{160.0, -64.0}, {56.0, 27.0}}, label: 'ESPN'
+                                                StaticText, 0x106ca3550, {{160.0, -33.0}, {118.0, 24.0}}, label: 'SportsCenter'
+                                              Button, 0x106ca3670, {{599.5, -299.5}, {401.0, 290.5}}, label: 'NFL RedZone, RedZone'
+                                                Image, 0x106ca3790, {{671.0, -259.0}, {258.0, 145.0}}
+                                                StaticText, 0x106ca38b0, {{600.0, -64.0}, {135.0, 27.0}}, label: 'NFL RedZone'
+                                                StaticText, 0x106ca39d0, {{600.0, -33.0}, {80.0, 24.0}}, label: 'RedZone'
+                                              Button, 0x106ca3af0, {{1039.5, -299.5}, {401.0, 290.5}}, label: 'Sky Sports Premier League, Super Sunday'
+                                                Image, 0x106ca3c10, {{1111.0, -259.0}, {258.0, 145.0}}
+                                                StaticText, 0x106ca3d30, {{1040.0, -64.0}, {270.0, 27.0}}, label: 'Sky Sports Premier League'
+                                                StaticText, 0x106ca3e50, {{1040.0, -33.0}, {123.0, 24.0}}, label: 'Super Sunday'
+                                        StaticText, 0x106ca3f70, {{160.0, 67.0}, {67.0, 41.0}}, label: 'Golf'
+                                        ScrollView, 0x106ca4090, {{0.0, 126.0}, {1920.0, 350.0}}
+                                          Other, 0x106ca41b0, {{80.0, 126.0}, {560.0, 350.0}}
+                                            Other, 0x106ca42d0, {{159.5, 155.5}, {401.0, 290.5}}
+                                              Button, 0x106ca43f0, {{159.5, 155.5}, {401.0, 290.5}}, label: 'Golf Channel, Golf Central'
+                                                Image, 0x106ca4510, {{231.0, 196.0}, {258.0, 145.0}}
+                                                StaticText, 0x106ca4630, {{160.0, 391.0}, {130.0, 27.0}}, label: 'Golf Channel'
+                                                StaticText, 0x106ca4750, {{160.0, 422.0}, {105.0, 24.0}}, label: 'Golf Central'
+                                        StaticText, 0x106ca4870, {{160.0, 522.0}, {109.0, 41.0}}, label: 'Racing'
+                                        ScrollView, 0x106ca4990, {{0.0, 581.0}, {1920.0, 350.0}}
+                                          Other, 0x106ca4ab0, {{80.0, 581.0}, {560.0, 350.0}}
+                                            Other, 0x106ca4bd0, {{145.9, 602.1}, {428.2, 310.9}}
+                                              Button, 0x106ca4cf0, {{145.9, 602.1}, {428.2, 310.9}}, label: 'F1 TV, Qatar Grand Prix build-up', Focused
+                                                Image, 0x106ca4e10, {{223.3, 646.7}, {273.5, 153.7}}
+                                                StaticText, 0x106ca4f30, {{160.0, 858.0}, {56.0, 27.0}}, label: 'F1 TV'
+                                                StaticText, 0x106ca5050, {{160.0, 889.0}, {224.0, 24.0}}, label: 'Qatar Grand Prix build-up'
+                                        StaticText, 0x106ca5170, {{160.0, 977.0}, {89.0, 41.0}}, label: 'News'
+                                        ScrollView, 0x106ca5290, {{0.0, 1036.0}, {1920.0, 350.0}}
+                                          Other, 0x106ca53b0, {{80.0, 1036.0}, {1000.0, 350.0}}
+                                            Other, 0x106ca54d0, {{159.5, 1065.5}, {841.0, 290.5}}
+                                              Button, 0x106ca55f0, {{159.5, 1065.5}, {401.0, 290.5}}, label: 'CNN, State of the Union'
+                                                Image, 0x106ca5710, {{231.0, 1106.0}, {258.0, 145.0}}
+                                                StaticText, 0x106ca5830, {{160.0, 1301.0}, {48.0, 27.0}}, label: 'CNN'
+                                                StaticText, 0x106ca5950, {{160.0, 1332.0}, {158.0, 24.0}}, label: 'State of the Union'
+                                              Button, 0x106ca5a70, {{599.5, 1065.5}, {401.0, 290.5}}, label: 'BBC News, BBC News'
+                                                Image, 0x106ca5b90, {{671.0, 1106.0}, {258.0, 145.0}}
+                                                StaticText, 0x106ca5cb0, {{600.0, 1301.0}, {105.0, 27.0}}, label: 'BBC News'
+                                                StaticText, 0x106ca5dd0, {{600.0, 1332.0}, {93.0, 24.0}}, label: 'BBC News'
+                                        StaticText, 0x106ca5ef0, {{160.0, 1432.0}, {70.0, 41.0}}, label: 'Kids'
+                                        ScrollView, 0x106ca6010, {{0.0, 1491.0}, {1920.0, 350.0}}
+                                          Other, 0x106ca6130, {{80.0, 1491.0}, {1000.0, 350.0}}
+                                            Other, 0x106ca6250, {{159.5, 1520.5}, {841.0, 290.5}}
+                                              Button, 0x106ca6370, {{159.5, 1520.5}, {401.0, 290.5}}, label: 'Nick Jr., PAW Patrol'
+                                                Image, 0x106ca6490, {{231.0, 1561.0}, {258.0, 145.0}}
+                                                StaticText, 0x106ca65b0, {{160.0, 1756.0}, {75.0, 27.0}}, label: 'Nick Jr.'
+                                                StaticText, 0x106ca66d0, {{160.0, 1787.0}, {97.0, 24.0}}, label: 'PAW Patrol'
+                                              Button, 0x106ca67f0, {{599.5, 1520.5}, {401.0, 290.5}}, label: 'Disney Channel, Bluey'
+                                                Image, 0x106ca6910, {{671.0, 1561.0}, {258.0, 145.0}}
+                                                StaticText, 0x106ca6a30, {{600.0, 1756.0}, {156.0, 27.0}}, label: 'Disney Channel'
+                                                StaticText, 0x106ca6b50, {{600.0, 1787.0}, {49.0, 24.0}}, label: 'Bluey'
+                                        StaticText, 0x106ca6c70, {{160.0, 1887.0}, {149.0, 41.0}}, label: 'New York'
+                                        ScrollView, 0x106cc90a0, {{0.0, 1946.0}, {1920.0, 350.0}}
+                                          Other, 0x106cc91c0, {{80.0, 1946.0}, {560.0, 350.0}}
+                                            Other, 0x106cc92e0, {{159.5, 1975.5}, {401.0, 290.5}}
+                                              Button, 0x106cc9400, {{159.5, 1975.5}, {401.0, 290.5}}, label: 'FOX 5 New York, FOX NFL Sunday'
+                                                Image, 0x106cc9520, {{231.0, 2016.0}, {258.0, 145.0}}
+                                                StaticText, 0x106cc9640, {{160.0, 2211.0}, {161.0, 27.0}}, label: 'FOX 5 New York'
+                                                StaticText, 0x106cc9760, {{160.0, 2242.0}, {149.0, 24.0}}, label: 'FOX NFL Sunday'
+                                      Other, 0x106cc9880, {{0.0, 0.0}, {0.0, 0.0}}, label: '0 pages', value: 0%
+                                        Other, 0x106cc99a0, {{1914.0, 356.0}, {3.0, 298.0}}
+                                      Other, 0x106cc9ac0, {{0.0, 0.0}, {0.0, 0.0}}, label: '0 pages', value: 0%
+                                        Other, 0x106cc9be0, {{1914.0, 356.0}, {3.0, 298.0}}
+                Other, 0x106cc9d00, {{0.0, -662.0}, {1920.0, 68.0}}
+                  TabBar, 0x106cc9e20, {{0.0, -662.0}, {1920.0, 68.0}}, label: 'Menu'
+                    Other, 0x106cc9f40, {{80.0, -662.0}, {200.0, 68.0}}
+                      Other, 0x106cca060, {{80.0, -662.0}, {200.0, 68.0}}
+                    Other, 0x106cca180, {{280.0, -662.0}, {1360.0, 68.0}}
+                      Other, 0x106cca2a0, {{537.0, -656.0}, {182.0, 56.0}}
+                    Other, 0x106cca3c0, {{330.0, -662.0}, {1260.0, 68.0}}
+                      ScrollView, 0x106ccafc0, {{330.0, -662.0}, {1260.0, 68.0}}
+                        Button, 0x106ccb0e0, {{371.0, -646.5}, {136.0, 37.0}}, identifier: 'house', label: 'Home'
+                          Image, 0x106ccb200, {{371.0, -646.5}, {43.0, 37.0}}, identifier: 'house', label: 'home'
+                        Button, 0x106ccb320, {{572.0, -645.5}, {112.0, 35.0}}, identifier: 'dot.radiowaves.left.and.right', label: 'Live'
+                          Image, 0x106ccb440, {{572.0, -644.5}, {44.0, 32.0}}, identifier: 'dot.radiowaves.left.and.right', label: 'radio'
+                        Button, 0x106ccb560, {{749.0, -646.0}, {192.0, 36.0}}, identifier: 'tv', label: 'TV Shows'
+                          Image, 0x106ccb680, {{749.0, -646.0}, {44.0, 36.0}}, identifier: 'tv', label: 'tv'
+                        Button, 0x106ccb7a0, {{1006.0, -645.5}, {151.0, 35.0}}, identifier: 'film', label: 'Movies'
+                          Image, 0x106ccb8c0, {{1006.0, -644.5}, {42.0, 33.0}}, identifier: 'film', label: 'movie'
+                        Button, 0x106ccb9e0, {{1222.0, -645.5}, {150.0, 35.0}}, identifier: 'sportscourt', label: 'Sports'
+                          Image, 0x106ccbb00, {{1222.0, -644.5}, {47.0, 33.0}}, identifier: 'sportscourt', label: 'sportscourt'
+                        Button, 0x106ccbc20, {{1437.0, -645.5}, {38.0, 35.0}}, identifier: 'magnifyingglass', label: 'Search'
+                          Image, 0x106ccbd40, {{1437.0, -645.5}, {34.0, 35.0}}, identifier: 'magnifyingglass', label: 'Search'
+                        Button, 0x106ccbe60, {{1540.0, -646.5}, {41.0, 37.0}}, identifier: 'gearshape', label: 'Settings'
+                          Image, 0x106ccbf80, {{1540.0, -646.5}, {37.0, 37.0}}, identifier: 'gearshape', label: 'gearshape'
+                    Other, 0x106ccc0a0, {{1640.0, -662.0}, {200.0, 68.0}}
+                      Other, 0x106ccc1c0, {{1640.0, -662.0}, {200.0, 68.0}}
+Path to element:
+ →Application, 0x106c9fe60, pid: 19722, label: 'Afterglow'
+Query chain:
+ →Find: Target Application 'com.lasmith1689.slot03'
+  Output: {
+    Application, 0x106a75fc0, pid: 19722, label: 'Afterglow'
+  }
+)

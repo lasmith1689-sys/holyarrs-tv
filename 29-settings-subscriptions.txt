@@ -1,0 +1,288 @@
+Optional(Attributes: Application, 0x106befc50, pid: 24881, label: 'Afterglow'
+Element subtree:
+ →Application, 0x106befc50, pid: 24881, label: 'Afterglow'
+    Window (Main), 0x106befd70, {{0.0, 0.0}, {1920.0, 1080.0}}
+      Other, 0x106bf0130, {{0.0, 0.0}, {1920.0, 1080.0}}
+        Other, 0x106bf0250, {{0.0, 0.0}, {1920.0, 1080.0}}
+          Other, 0x106befe90, {{0.0, 0.0}, {1920.0, 1080.0}}
+            Other, 0x106beffb0, {{0.0, 0.0}, {1920.0, 1080.0}}
+              Image, 0x106bf0370, {{980.0, -170.0}, {940.0, 640.0}}, label: 'Rays'
+              Other, 0x106bf0490, {{0.0, 0.0}, {1920.0, 1080.0}}
+                Other, 0x106bf05b0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                  Other, 0x106bf06d0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                    Other, 0x106bf07f0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                      Other, 0x106bf0910, {{0.0, 0.0}, {1920.0, 1080.0}}
+                        Other, 0x106bf0a30, {{0.0, 0.0}, {1920.0, 1080.0}}
+                          Other, 0x106bf0b50, {{0.0, 0.0}, {1920.0, 1080.0}}
+                            NavigationBar, 0x106bf0c70, {{0.0, 157.0}, {1920.0, 145.0}}, identifier: 'Settings'
+                              StaticText, 0x106bf0d90, {{850.0, 221.0}, {221.0, 67.0}}, label: 'Settings'
+                            Other, 0x106bf0eb0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                              Other, 0x106bf0fd0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                Other, 0x106bf10f0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                  Other, 0x106bf1210, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                    Image, 0x106bf1330, {{980.0, -170.0}, {940.0, 640.0}}, label: 'Rays'
+                                    Table, 0x106bf1450, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                      Other, 0x106bf1570, {{0.0, -399.0}, {1920.0, 47.0}}
+                                        Other, 0x106bf1690, {{80.0, 735.0}, {1760.0, 47.0}}
+                                          Other, 0x106bf17b0, {{80.0, 735.0}, {1760.0, 47.0}}
+                                            StaticText, 0x106bf18d0, {{100.0, 741.0}, {1674.0, 35.0}}, label: 'Home warns 14 days before one runs out. The IPTV date comes from the provider; Newshosting and NZBgeek dates are kept on the PC.'
+                                      Cell, 0x106bf19f0, {{80.0, -610.0}, {1760.0, 66.0}}, label: 'Signed in as, luke (owner)'
+                                        Other, 0x106bf1b10, {{0.0, -657.0}, {1760.0, 66.0}}
+                                          Other, 0x106bf1c30, {{0.0, -657.0}, {1760.0, 66.0}}
+                                            Image, 0x106bf1d50, {{0.0, -657.0}, {1780.0, 86.0}}
+                                          Other, 0x106bf1e70, {{0.0, -657.0}, {1760.0, 66.0}}
+                                        Other, 0x106bf1f90, {{0.0, -657.0}, {1760.0, 66.0}}
+                                          Other, 0x106bf20b0, {{0.0, -657.0}, {1760.0, 66.0}}
+                                            StaticText, 0x106bf21d0, {{0.0, 0.0}, {0.0, 0.0}}, label: 'Films on the PC'
+                                            StaticText, 0x106bf22f0, {{0.0, 0.0}, {0.0, 0.0}}, label: 'Films on the PC, 2'
+                                      Cell, 0x106bf2410, {{80.0, -530.0}, {1760.0, 84.0}}
+                                        Other, 0x106bf2530, {{0.0, -657.0}, {1760.0, 84.0}}
+                                          Other, 0x106bf2650, {{0.0, -657.0}, {1760.0, 84.0}}
+                                            Image, 0x106bf2770, {{0.0, -657.0}, {1780.0, 104.0}}
+                                          Other, 0x106bf2890, {{0.0, -657.0}, {1760.0, 84.0}}
+                                        Other, 0x106bf29b0, {{0.0, -657.0}, {1760.0, 84.0}}
+                                          Other, 0x106bf2ad0, {{0.0, -657.0}, {1760.0, 84.0}}
+                                            TextField, 0x106bf2bf0, {{-15.0, -657.6}, {1750.0, 73.3}}, placeholderValue: 'http://192.168.68.100:8787', value: http://127.0.0.1:8...
+                                      Cell, 0x106bf2d10, {{80.0, -432.0}, {1760.0, 66.0}}, label: 'Sign out'
+                                        Other, 0x106bf2e30, {{0.0, -657.0}, {1760.0, 66.0}}
+                                          Other, 0x106bf2f50, {{0.0, -657.0}, {1760.0, 66.0}}
+                                            Image, 0x106bf3070, {{0.0, -657.0}, {1780.0, 86.0}}
+                                          Other, 0x106bf3190, {{0.0, -657.0}, {1760.0, 66.0}}
+                                        Other, 0x106bf32b0, {{0.0, -657.0}, {1760.0, 66.0}}
+                                          Other, 0x106bf33d0, {{0.0, -657.0}, {1760.0, 66.0}}
+                                            Button, 0x106bf34f0, {{0.0, 0.0}, {0.0, 0.0}}, label: 'Sign out'
+                                      Other, 0x106bf3610, {{0.0, -87.0}, {1920.0, 47.0}}
+                                        Other, 0x106bf3730, {{80.0, 796.0}, {1760.0, 47.0}}
+                                          Other, 0x106bf3850, {{80.0, 796.0}, {1760.0, 47.0}}
+                                            StaticText, 0x106bf3970, {{100.0, 802.0}, {104.0, 35.0}}, label: 'ROOMS'
+                                      Cell, 0x106bf3a90, {{80.0, -298.0}, {1760.0, 84.0}}
+                                        Other, 0x106bf3bb0, {{0.0, -657.0}, {1760.0, 84.0}}
+                                          Other, 0x106bf3cd0, {{0.0, -657.0}, {1760.0, 84.0}}
+                                            Image, 0x106bf3df0, {{0.0, -657.0}, {1780.0, 104.0}}
+                                          Other, 0x106bf3f10, {{0.0, -657.0}, {1760.0, 84.0}}
+                                        Other, 0x106bf4030, {{0.0, -657.0}, {1760.0, 84.0}}
+                                          Other, 0x106bf4150, {{0.0, -657.0}, {1760.0, 84.0}}
+                                            TextField, 0x106bf4270, {{-15.0, -657.6}, {1750.0, 73.3}}, placeholderValue: 'http://192.168.68.100:8787', value: http://127.0.0.1:8...
+                                      Cell, 0x106bf4390, {{80.0, -200.0}, {1760.0, 66.0}}, label: 'Films on the PC, 2'
+                                        Other, 0x106bf44b0, {{0.0, -657.0}, {1760.0, 66.0}}
+                                          Other, 0x106cce400, {{0.0, -657.0}, {1760.0, 66.0}}
+                                            Image, 0x111d12530, {{0.0, -657.0}, {1780.0, 86.0}}
+                                          Other, 0x106c68050, {{0.0, -657.0}, {1760.0, 66.0}}
+                                        Other, 0x106c68170, {{0.0, -657.0}, {1760.0, 66.0}}
+                                          Other, 0x106c68290, {{0.0, -657.0}, {1760.0, 66.0}}
+                                            StaticText, 0x106c683b0, {{0.0, 0.0}, {0.0, 0.0}}, label: 'Films on the PC'
+                                            StaticText, 0x106c684d0, {{0.0, 0.0}, {0.0, 0.0}}, label: 'Films on the PC, 2'
+                                      Cell, 0x106c685f0, {{80.0, -120.0}, {1760.0, 66.0}}, label: 'Check again'
+                                        Other, 0x106c68710, {{80.0, -120.0}, {1760.0, 66.0}}
+                                          Other, 0x106c68830, {{80.0, -120.0}, {1760.0, 66.0}}
+                                            Button, 0x106c68950, {{100.0, -104.0}, {160.0, 35.0}}, label: 'Check again'
+                                        Other, 0x106c68a70, {{80.0, -120.0}, {1760.0, 66.0}}
+                                          Other, 0x106c68b90, {{80.0, -120.0}, {1760.0, 66.0}}
+                                            Button, 0x106c68cb0, {{100.0, -104.0}, {160.0, 35.0}}, label: 'Check again'
+                                      Other, 0x106c68dd0, {{0.0, -40.0}, {1920.0, 47.0}}
+                                        Other, 0x106c68ef0, {{80.0, -40.0}, {1760.0, 47.0}}
+                                          Other, 0x106c69010, {{80.0, -40.0}, {1760.0, 47.0}}
+                                            StaticText, 0x106c69130, {{100.0, -34.0}, {1315.0, 35.0}}, label: 'Movies on the PC play through it: Play in 4K upscales them to 4K with its GPU (4K films play at full quality).'
+                                      Other, 0x106c69250, {{0.0, 181.0}, {1920.0, 47.0}}
+                                        Other, 0x106c69370, {{80.0, 21.0}, {1760.0, 47.0}}
+                                          Other, 0x106c69490, {{80.0, 21.0}, {1760.0, 47.0}}
+                                            StaticText, 0x106c695b0, {{100.0, 27.0}, {150.0, 35.0}}, label: 'PC HEALTH'
+                                      Cell, 0x106c696d0, {{80.0, 68.0}, {1760.0, 66.0}}, label: 'Everything is working'
+                                        Other, 0x106c697f0, {{80.0, 68.0}, {1760.0, 66.0}}
+                                          Other, 0x106c69910, {{80.0, 68.0}, {1760.0, 66.0}}
+                                            StaticText, 0x106c69a30, {{100.0, 84.0}, {275.0, 35.0}}, label: 'Everything is working'
+                                        Other, 0x106c69b50, {{80.0, 68.0}, {1760.0, 66.0}}
+                                          Other, 0x106c69c70, {{80.0, 68.0}, {1760.0, 66.0}}
+                                          Other, 0x106c69d90, {{80.0, 68.0}, {1760.0, 66.0}}
+                                            Image, 0x106c69eb0, {{70.0, 58.0}, {1780.0, 86.0}}
+                                      Cell, 0x106c69fd0, {{80.0, 148.0}, {1760.0, 66.0}}, label: 'Check again'
+                                        Other, 0x106c6a0f0, {{80.0, 148.0}, {1760.0, 66.0}}
+                                          Other, 0x106c6a210, {{80.0, 148.0}, {1760.0, 66.0}}
+                                            Button, 0x106c6a330, {{100.0, 164.0}, {160.0, 35.0}}, label: 'Check again'
+                                        Other, 0x106c6a450, {{80.0, 148.0}, {1760.0, 66.0}}
+                                          Other, 0x106c6a570, {{80.0, 148.0}, {1760.0, 66.0}}
+                                            Button, 0x106c6a690, {{100.0, 164.0}, {160.0, 35.0}}, label: 'Check again'
+                                      Other, 0x106cd0940, {{0.0, 228.0}, {1920.0, 83.0}}
+                                        Other, 0x106cd0a60, {{0.0, 228.0}, {1920.0, 83.0}}
+                                      Other, 0x106cd0b80, {{0.0, 325.0}, {1920.0, 47.0}}
+                                        Other, 0x106cd0ca0, {{0.0, 325.0}, {1920.0, 47.0}}
+                                      Cell, 0x106cd0dc0, {{80.0, 372.0}, {1760.0, 107.0}}, label: 'IPTV, Runs out in 9 days (Dec 8, 2026), Live TV, live sports and On Demand'
+                                        Other, 0x106cd0ee0, {{80.0, 372.0}, {1760.0, 107.0}}
+                                          Other, 0x106cd1000, {{80.0, 372.0}, {1760.0, 107.0}}
+                                            Image, 0x106cd1120, {{70.0, 362.0}, {1780.0, 127.0}}
+                                          Other, 0x106cd1240, {{80.0, 372.0}, {1760.0, 107.0}}
+                                        Other, 0x106cd1360, {{80.0, 372.0}, {1760.0, 107.0}}
+                                          Other, 0x106cd1480, {{80.0, 372.0}, {1760.0, 107.0}}
+                                            StaticText, 0x106cd15a0, {{100.0, 382.0}, {1720.0, 87.0}}, label: 'IPTV, Runs out in 9 days (Dec 8, 2026), Live TV, live sports and On Demand'
+                                              StaticText, 0x106cd16c0, {{100.0, 382.0}, {81.0, 46.0}}, label: 'IPTV'
+                                              StaticText, 0x106cd17e0, {{1399.0, 388.0}, {421.0, 35.0}}, label: 'Runs out in 9 days (Dec 8, 2026)'
+                                              StaticText, 0x106cd1900, {{100.0, 434.0}, {451.0, 35.0}}, label: 'Live TV, live sports and On Demand'
+                                      Cell, 0x106cd1a20, {{80.0, 493.0}, {1760.0, 107.0}}, label: 'Newshosting, Until Jun 7, 2027 · 190 days left, Usenet downloads (SABnzbd)'
+                                        Other, 0x106cd1b40, {{80.0, 493.0}, {1760.0, 107.0}}
+                                          Other, 0x106cd1c60, {{80.0, 493.0}, {1760.0, 107.0}}
+                                            Image, 0x106cd1d80, {{70.0, 483.0}, {1780.0, 127.0}}
+                                          Other, 0x106cd1ea0, {{80.0, 493.0}, {1760.0, 107.0}}
+                                        Other, 0x106cd1fc0, {{80.0, 493.0}, {1760.0, 107.0}}
+                                          Other, 0x106cd20e0, {{80.0, 493.0}, {1760.0, 107.0}}
+                                            StaticText, 0x106ae9750, {{100.0, 503.0}, {1720.0, 87.0}}, label: 'Newshosting, Until Jun 7, 2027 · 190 days left, Usenet downloads (SABnzbd)'
+                                              StaticText, 0x106ae7e20, {{100.0, 503.0}, {221.0, 46.0}}, label: 'Newshosting'
+                                              StaticText, 0x106ae9b70, {{1418.0, 509.0}, {402.0, 35.0}}, label: 'Until Jun 7, 2027 · 190 days left'
+                                              StaticText, 0x106aeb090, {{100.0, 555.0}, {386.0, 35.0}}, label: 'Usenet downloads (SABnzbd)'
+                                      Cell, 0x106aeb1b0, {{80.0, 614.0}, {1760.0, 107.0}}, label: 'NZBgeek, Date not set yet, Usenet search for HolyArrs and Sportarr'
+                                        Other, 0x106aeb2d0, {{80.0, 614.0}, {1760.0, 107.0}}
+                                          Other, 0x106aeb3f0, {{80.0, 614.0}, {1760.0, 107.0}}
+                                          Other, 0x106aeb510, {{80.0, 614.0}, {1760.0, 107.0}}
+                                            Image, 0x106aeb630, {{70.0, 604.0}, {1780.0, 127.0}}
+                                        Other, 0x106aeb750, {{80.0, 614.0}, {1760.0, 107.0}}
+                                          Other, 0x106aeb870, {{80.0, 614.0}, {1760.0, 107.0}}
+                                            StaticText, 0x106aeb990, {{100.0, 624.0}, {1720.0, 87.0}}, label: 'NZBgeek, Date not set yet, Usenet search for HolyArrs and Sportarr'
+                                              StaticText, 0x106aebab0, {{100.0, 624.0}, {158.0, 46.0}}, label: 'NZBgeek'
+                                              StaticText, 0x106aebbd0, {{1618.0, 630.0}, {202.0, 35.0}}, label: 'Date not set yet'
+                                              StaticText, 0x106aebcf0, {{100.0, 676.0}, {511.0, 35.0}}, label: 'Usenet search for HolyArrs and Sportarr'
+                                      Other, 0x106aebe10, {{0.0, 735.0}, {1920.0, 47.0}}
+                                        Other, 0x106aebf30, {{0.0, 735.0}, {1920.0, 47.0}}
+                                      Other, 0x106aec050, {{0.0, 796.0}, {1920.0, 47.0}}
+                                        Other, 0x106aec170, {{0.0, 796.0}, {1920.0, 47.0}}
+                                      Cell, 0x106aec290, {{80.0, 843.0}, {1760.0, 66.0}}, label: 'Play outside buttons', Focused
+                                        Other, 0x106aec3b0, {{65.0, 842.4}, {1790.0, 67.1}}
+                                          Other, 0x106aec4d0, {{65.0, 842.4}, {1790.0, 67.1}}
+                                            Switch, 0x106aec5f0, {{85.3, 858.7}, {1749.3, 35.6}}, label: 'Play outside buttons', value: 1
+                                              StaticText, 0x106aec710, {{85.3, 858.7}, {266.5, 35.6}}, label: 'Play outside buttons'
+                                              StaticText, 0x106aec830, {{85.3, 858.7}, {1749.3, 35.6}}, label: 'Play outside buttons'
+                                        Other, 0x106aec950, {{65.0, 842.4}, {1790.0, 67.1}}
+                                          Other, 0x106aeca70, {{65.0, 842.4}, {1790.0, 67.1}}
+                                            Switch, 0x106aecb90, {{85.3, 858.7}, {1749.3, 35.6}}, label: 'Play outside buttons', value: 1
+                                              StaticText, 0x106aeccb0, {{85.3, 858.7}, {266.5, 35.6}}, label: 'Play outside buttons'
+                                              StaticText, 0x106aecdd0, {{85.3, 858.7}, {1749.3, 35.6}}, label: 'Play outside buttons'
+                                      Cell, 0x106aecef0, {{80.0, 923.0}, {1760.0, 66.0}}, label: 'Outside TV, idle'
+                                        Other, 0x106aed010, {{80.0, 923.0}, {1760.0, 66.0}}
+                                          Other, 0x106aed130, {{80.0, 923.0}, {1760.0, 66.0}}
+                                            StaticText, 0x106aed250, {{100.0, 939.0}, {145.0, 35.0}}, label: 'Outside TV'
+                                            StaticText, 0x106aed370, {{100.0, 939.0}, {1720.0, 35.0}}, label: 'Outside TV, idle'
+                                        Other, 0x106aed490, {{80.0, 923.0}, {1760.0, 66.0}}
+                                          Other, 0x106aed5b0, {{80.0, 923.0}, {1760.0, 66.0}}
+                                            StaticText, 0x106aed6d0, {{100.0, 939.0}, {145.0, 35.0}}, label: 'Outside TV'
+                                            StaticText, 0x106aed7f0, {{100.0, 939.0}, {1720.0, 35.0}}, label: 'Outside TV, idle'
+                                      Cell, 0x106aed910, {{80.0, 1003.0}, {1760.0, 66.0}}, label: 'Find the outside TV'
+                                        Other, 0x106aeda30, {{80.0, 1003.0}, {1760.0, 66.0}}
+                                          Other, 0x106aedb50, {{80.0, 1003.0}, {1760.0, 66.0}}
+                                          Other, 0x106aedc70, {{80.0, 1003.0}, {1760.0, 66.0}}
+                                            Image, 0x106aedd90, {{70.0, 993.0}, {1780.0, 86.0}}
+                                        Other, 0x106aedeb0, {{80.0, 1003.0}, {1760.0, 66.0}}
+                                          Other, 0x106aedfd0, {{80.0, 1003.0}, {1760.0, 66.0}}
+                                            Button, 0x106aee0f0, {{100.0, 1019.0}, {249.0, 35.0}}, label: 'Find the outside TV'
+                                      Cell, 0x106aee210, {{80.0, 1083.0}, {1760.0, 66.0}}, label: 'Picture setup guide'
+                                        Other, 0x106aee330, {{0.0, -657.0}, {1760.0, 66.0}}
+                                          Other, 0x106aee450, {{0.0, -657.0}, {1760.0, 66.0}}
+                                          Other, 0x106aee570, {{0.0, -657.0}, {1760.0, 66.0}}
+                                            Image, 0x106aee690, {{0.0, -657.0}, {1780.0, 86.0}}
+                                        Other, 0x106aee7b0, {{0.0, -657.0}, {1760.0, 66.0}}
+                                          Other, 0x106aee8d0, {{0.0, -657.0}, {1760.0, 66.0}}
+                                            Button, 0x106aee9f0, {{0.0, 0.0}, {0.0, 0.0}}, label: 'Picture setup guide'
+                                      Other, 0x106aeeb10, {{0.0, 937.0}, {1920.0, 83.0}}
+                                        Other, 0x106aeec30, {{0.0, 937.0}, {1920.0, 83.0}}
+                                      Cell, 0x106aeed50, {{80.0, 1267.0}, {1760.0, 66.0}}, label: 'Watch now, 4K when ready'
+                                        Other, 0x106aeee70, {{0.0, -657.0}, {1760.0, 66.0}}
+                                          Other, 0x106aeef90, {{0.0, -657.0}, {1760.0, 66.0}}
+                                            Image, 0x106aef0b0, {{0.0, -657.0}, {1780.0, 86.0}}
+                                          Other, 0x106aef1d0, {{0.0, -657.0}, {1760.0, 66.0}}
+                                        Other, 0x106aef2f0, {{0.0, -657.0}, {1760.0, 66.0}}
+                                          Other, 0x106aef410, {{0.0, -657.0}, {1760.0, 66.0}}
+                                            Switch, 0x106aef530, {{0.0, 0.0}, {0.0, 0.0}}, label: 'Record my teams' games', value: 1, Disabled
+                                              StaticText, 0x106aef650, {{0.0, 0.0}, {0.0, 0.0}}, label: 'Record my teams' games', Disabled
+                                              StaticText, 0x106aef770, {{0.0, 0.0}, {0.0, 0.0}}, label: 'Record my teams' games', Disabled
+                                      Other, 0x106aef890, {{0.0, 1267.0}, {1920.0, 83.0}}
+                                        Other, 0x106aef9b0, {{0.0, 1267.0}, {1920.0, 83.0}}
+                                      Cell, 0x106aefad0, {{80.0, 1451.0}, {1760.0, 66.0}}, label: 'Record my teams' games'
+                                        Other, 0x106aefbf0, {{0.0, -657.0}, {1760.0, 66.0}}
+                                          Other, 0x106aefd10, {{0.0, -657.0}, {1760.0, 66.0}}
+                                            Image, 0x106aefe30, {{0.0, -657.0}, {1780.0, 86.0}}
+                                          Other, 0x106aeff50, {{0.0, -657.0}, {1760.0, 66.0}}
+                                        Other, 0x106af0070, {{0.0, -657.0}, {1760.0, 66.0}}
+                                          Other, 0x106af0190, {{0.0, -657.0}, {1760.0, 66.0}}
+                                            Switch, 0x106af02b0, {{0.0, 0.0}, {0.0, 0.0}}, label: 'Record my teams' games', value: 1, Disabled
+                                              StaticText, 0x106af03d0, {{0.0, 0.0}, {0.0, 0.0}}, label: 'Record my teams' games', Disabled
+                                              StaticText, 0x106af04f0, {{0.0, 0.0}, {0.0, 0.0}}, label: 'Record my teams' games', Disabled
+                                      Other, 0x106af0760, {{0.0, 1451.0}, {1920.0, 83.0}}
+                                        Other, 0x106af0880, {{0.0, 1451.0}, {1920.0, 83.0}}
+                                      Other, 0x106af09a0, {{0.0, 1628.0}, {1920.0, 47.0}}
+                                        Other, 0x106af0ac0, {{0.0, 1628.0}, {1920.0, 47.0}}
+                                      Cell, 0x106af0be0, {{80.0, 1675.0}, {1760.0, 66.0}}, label: 'Show the Sports tab'
+                                        Other, 0x106af0d00, {{0.0, -657.0}, {1760.0, 66.0}}
+                                          Other, 0x106af0e20, {{0.0, -657.0}, {1760.0, 66.0}}
+                                            Image, 0x106af0f40, {{0.0, -657.0}, {1780.0, 86.0}}
+                                          Other, 0x106af1060, {{0.0, -657.0}, {1760.0, 66.0}}
+                                        Other, 0x106af1180, {{0.0, -657.0}, {1760.0, 66.0}}
+                                          Other, 0x106af12a0, {{0.0, -657.0}, {1760.0, 66.0}}
+                                            Switch, 0x106af13c0, {{0.0, 0.0}, {0.0, 0.0}}, label: 'Show the Sports tab', value: 1
+                                              StaticText, 0x106af14e0, {{0.0, 0.0}, {0.0, 0.0}}, label: 'Show the Sports tab'
+                                              StaticText, 0x106af1600, {{0.0, 0.0}, {0.0, 0.0}}, label: 'Show the Sports tab'
+                                      Cell, 0x106af1720, {{80.0, 1755.0}, {1760.0, 84.0}}
+                                        Other, 0x106af1840, {{0.0, -657.0}, {1760.0, 84.0}}
+                                          Other, 0x106af1960, {{0.0, -657.0}, {1760.0, 84.0}}
+                                          Other, 0x106af1a80, {{0.0, -657.0}, {1760.0, 84.0}}
+                                            Image, 0x106af1ba0, {{0.0, -657.0}, {1780.0, 104.0}}
+                                        Other, 0x106af1cc0, {{0.0, -657.0}, {1760.0, 84.0}}
+                                          Other, 0x106af1de0, {{0.0, -657.0}, {1760.0, 84.0}}
+                                            TextField, 0x106af1f00, {{-15.0, -657.6}, {1750.0, 73.3}}, placeholderValue: 'http://192.168.68.100:1867', value: http://127.0.0.1:8...
+                                      Cell, 0x106af2020, {{80.0, 1853.0}, {1760.0, 66.0}}, label: 'Status, connected (4.1.12.1122)'
+                                        Other, 0x106af2140, {{0.0, -657.0}, {1760.0, 66.0}}
+                                          Other, 0x106af2260, {{0.0, -657.0}, {1760.0, 66.0}}
+                                          Other, 0x106af2380, {{0.0, -657.0}, {1760.0, 66.0}}
+                                            Image, 0x106af24a0, {{0.0, -657.0}, {1780.0, 86.0}}
+                                        Other, 0x106af25c0, {{0.0, -657.0}, {1760.0, 66.0}}
+                                          Other, 0x106af26e0, {{0.0, -657.0}, {1760.0, 66.0}}
+                                            StaticText, 0x106af2800, {{0.0, 0.0}, {0.0, 0.0}}, label: 'Status'
+                                            StaticText, 0x106af2920, {{0.0, 0.0}, {0.0, 0.0}}, label: 'Status, connected (4.1.12.1122)'
+                                      Cell, 0x106af2a40, {{80.0, 1933.0}, {1760.0, 66.0}}, label: 'Check again'
+                                        Other, 0x106af2b60, {{0.0, -657.0}, {1760.0, 66.0}}
+                                          Other, 0x106af2c80, {{0.0, -657.0}, {1760.0, 66.0}}
+                                          Other, 0x106af2da0, {{0.0, -657.0}, {1760.0, 66.0}}
+                                            Image, 0x106af2ec0, {{0.0, -657.0}, {1780.0, 86.0}}
+                                        Other, 0x106af2fe0, {{0.0, -657.0}, {1760.0, 66.0}}
+                                          Other, 0x106af3100, {{0.0, -657.0}, {1760.0, 66.0}}
+                                            Button, 0x106af3220, {{0.0, 0.0}, {0.0, 0.0}}, label: 'Check again'
+                                      Other, 0x106af3340, {{0.0, 1675.0}, {1920.0, 47.0}}
+                                        Other, 0x106af3460, {{0.0, 1675.0}, {1920.0, 47.0}}
+                                      Cell, 0x106af3580, {{80.0, 2081.0}, {1760.0, 66.0}}, label: 'Indexers, download apps, pick rules, keys and backups are set in HolyArrs' web page on the PC: http://127.0.0.1:8799'
+                                        Other, 0x106af36a0, {{0.0, -657.0}, {1760.0, 66.0}}
+                                          Other, 0x106af37c0, {{0.0, -657.0}, {1760.0, 66.0}}
+                                          Other, 0x106af38e0, {{0.0, -657.0}, {1760.0, 66.0}}
+                                            Image, 0x106af3a00, {{0.0, -657.0}, {1780.0, 86.0}}
+                                        Other, 0x106af3b20, {{0.0, -657.0}, {1760.0, 66.0}}
+                                          Other, 0x106af3c40, {{0.0, -657.0}, {1760.0, 66.0}}
+                                            StaticText, 0x106af3d60, {{0.0, 0.0}, {0.0, 0.0}}, label: 'Indexers, download apps, pick rules, keys and backups are set in HolyArrs' web page on the PC: http://127.0.0.1:8799'
+                                      Other, 0x106af3e80, {{0.0, 0.0}, {0.0, 0.0}}, label: '0 pages', value: 0%
+                                        Other, 0x106af3fa0, {{1834.0, 518.0}, {3.0, 240.0}}
+                Other, 0x106af42c0, {{0.0, -913.0}, {1920.0, 68.0}}
+                  TabBar, 0x106af43e0, {{0.0, -913.0}, {1920.0, 68.0}}, label: 'Menu'
+                    Other, 0x106af4500, {{80.0, -913.0}, {200.0, 68.0}}
+                      Other, 0x106af4620, {{80.0, -913.0}, {200.0, 68.0}}
+                    Other, 0x106af4740, {{280.0, -913.0}, {1360.0, 68.0}}
+                      Other, 0x106af4860, {{1473.0, -907.0}, {111.0, 56.0}}
+                    Other, 0x106af4980, {{330.0, -913.0}, {1260.0, 68.0}}
+                      ScrollView, 0x106af4aa0, {{330.0, -913.0}, {1260.0, 68.0}}
+                        Button, 0x106af4bc0, {{339.0, -897.5}, {136.0, 37.0}}, identifier: 'house', label: 'Home'
+                          Image, 0x106af4ce0, {{339.0, -897.5}, {43.0, 37.0}}, identifier: 'house', label: 'home'
+                        Button, 0x106af4e00, {{540.0, -896.5}, {112.0, 35.0}}, identifier: 'dot.radiowaves.left.and.right', label: 'Live'
+                          Image, 0x106af4f20, {{540.0, -895.5}, {44.0, 32.0}}, identifier: 'dot.radiowaves.left.and.right', label: 'radio'
+                        Button, 0x106af5040, {{717.0, -897.0}, {192.0, 36.0}}, identifier: 'tv', label: 'TV Shows'
+                          Image, 0x106af5160, {{717.0, -897.0}, {44.0, 36.0}}, identifier: 'tv', label: 'tv'
+                        Button, 0x106af5280, {{974.0, -896.5}, {151.0, 35.0}}, identifier: 'film', label: 'Movies'
+                          Image, 0x106af53a0, {{974.0, -895.5}, {42.0, 33.0}}, identifier: 'film', label: 'movie'
+                        Button, 0x106af54c0, {{1190.0, -896.5}, {150.0, 35.0}}, identifier: 'sportscourt', label: 'Sports'
+                          Image, 0x106af55e0, {{1190.0, -895.5}, {47.0, 33.0}}, identifier: 'sportscourt', label: 'sportscourt'
+                        Button, 0x106af5700, {{1405.0, -896.5}, {38.0, 35.0}}, identifier: 'magnifyingglass', label: 'Search'
+                          Image, 0x106af5820, {{1405.0, -896.5}, {34.0, 35.0}}, identifier: 'magnifyingglass', label: 'Search'
+                        Button, 0x106af5940, {{1508.0, -897.5}, {41.0, 37.0}}, identifier: 'gearshape', label: 'Settings'
+                          Image, 0x106af5a60, {{1508.0, -897.5}, {37.0, 37.0}}, identifier: 'gearshape', label: 'gearshape'
+                    Other, 0x106af5b80, {{1640.0, -913.0}, {200.0, 68.0}}
+                      Other, 0x106af5ca0, {{1640.0, -913.0}, {200.0, 68.0}}
+Path to element:
+ →Application, 0x106befc50, pid: 24881, label: 'Afterglow'
+Query chain:
+ →Find: Target Application 'com.lasmith1689.slot03'
+  Output: {
+    Application, 0x106ac7f60, pid: 24881, label: 'Afterglow'
+  }
+)

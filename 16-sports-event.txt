@@ -1,0 +1,74 @@
+Optional(Attributes: Application, 0x106ba91a0, pid: 18316, label: 'Afterglow'
+Element subtree:
+ →Application, 0x106ba91a0, pid: 18316, label: 'Afterglow'
+    Window (Main), 0x106baa290, {{0.0, 0.0}, {1920.0, 1080.0}}
+      Other, 0x106baa650, {{0.0, 0.0}, {1920.0, 1080.0}}
+        Other, 0x106baa770, {{0.0, 0.0}, {1920.0, 1080.0}}
+          Other, 0x106baa3b0, {{0.0, 0.0}, {1920.0, 1080.0}}
+            Other, 0x106baa4d0, {{0.0, 0.0}, {1920.0, 1080.0}}
+              Image, 0x106baa890, {{980.0, -170.0}, {940.0, 640.0}}, label: 'Rays'
+              Other, 0x106baa9b0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                Other, 0x106baaad0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                  Other, 0x106baabf0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                    Other, 0x106baad10, {{0.0, 0.0}, {1920.0, 1080.0}}
+                      Other, 0x106baae30, {{0.0, 0.0}, {1920.0, 1080.0}}
+                        Other, 0x106baaf50, {{0.0, 0.0}, {1920.0, 1080.0}}
+                          Other, 0x106bab070, {{0.0, 0.0}, {1920.0, 1080.0}}
+                            Other, 0x106bab190, {{0.0, 0.0}, {1920.0, 1080.0}}
+                              Other, 0x106bab2b0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                Other, 0x106bab3d0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                  Other, 0x106bab4f0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                    Image, 0x106bab610, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                    ScrollView, 0x106bab730, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                      Other, 0x106bab850, {{0.0, 157.0}, {1760.0, 704.0}}
+                                        StaticText, 0x106bab970, {{1050.0, 231.0}, {138.0, 27.0}}, label: 'FORMULA 1'
+                                        StaticText, 0x106baba90, {{980.0, 291.0}, {693.0, 65.0}}, label: 'Las Vegas Grand Prix - Race'
+                                        StaticText, 0x106babbb0, {{980.0, 376.0}, {234.0, 32.0}}, label: 'Sat Nov 28, 4:00 AM'
+                                        StaticText, 0x106babcd0, {{371.0, 415.0}, {339.0, 32.0}}, label: 'Las Vegas Grand Prix - Race'
+                                        StaticText, 0x106babdf0, {{980.0, 428.0}, {233.0, 29.0}}, label: 'Las Vegas Strip Circuit'
+                                        StaticText, 0x106babf10, {{990.0, 482.0}, {58.0, 18.0}}, label: 'READY'
+                                        Button, 0x106bac030, {{965.0, 521.4}, {328.0, 79.2}}, label: 'Play in 4K', Focused
+                                          Image, 0x106bac150, {{1013.4, 542.3}, {31.9, 36.3}}, identifier: 'play.fill', label: 'Play'
+                                          StaticText, 0x106bac270, {{965.0, 521.4}, {328.0, 79.2}}, label: 'Play in 4K'
+                                        Button, 0x106bac390, {{980.0, 621.0}, {290.0, 62.0}}, label: 'Play outside'
+                                          Image, 0x106bac4b0, {{1021.0, 636.0}, {32.0, 32.0}}, identifier: 'sun.max', label: 'Brightness Higher'
+                                          StaticText, 0x106bac5d0, {{980.0, 621.0}, {290.0, 62.0}}, label: 'Play outside'
+                                        Button, 0x106bac6f0, {{980.0, 707.0}, {528.0, 74.0}}, label: 'Don't get automatically'
+                                          Image, 0x106bac810, {{1020.0, 723.0}, {42.0, 42.0}}, identifier: 'bell.slash', label: 'Notifications Off'
+                                          StaticText, 0x106bac930, {{980.0, 707.0}, {528.0, 74.0}}, label: 'Don't get automatically'
+                                      Other, 0x106baca50, {{0.0, 0.0}, {0.0, 0.0}}, label: '0 pages', value: 0%
+                                        Other, 0x106bacb70, {{1914.0, 319.0}, {3.0, 698.0}}
+                                      Other, 0x106bacc90, {{0.0, 0.0}, {0.0, 0.0}}, label: '0 pages', value: 0%
+                                        Other, 0x106bacdb0, {{1914.0, 319.0}, {3.0, 698.0}}
+                Other, 0x106baced0, {{0.0, 46.0}, {1920.0, 68.0}}
+                  TabBar, 0x106bacff0, {{0.0, 46.0}, {1920.0, 68.0}}, label: 'Menu'
+                    Other, 0x106bad110, {{80.0, 46.0}, {200.0, 68.0}}
+                      Other, 0x106bad230, {{80.0, 46.0}, {200.0, 68.0}}
+                    Other, 0x106bad350, {{280.0, 46.0}, {1360.0, 68.0}}
+                      Other, 0x106bad470, {{1187.0, 52.0}, {220.0, 56.0}}
+                    Other, 0x106bad590, {{330.0, 46.0}, {1260.0, 68.0}}
+                      ScrollView, 0x106bad6b0, {{330.0, 46.0}, {1260.0, 68.0}}
+                        Button, 0x106bad7d0, {{371.0, 61.5}, {136.0, 37.0}}, identifier: 'house', label: 'Home'
+                          Image, 0x106bad8f0, {{371.0, 61.5}, {43.0, 37.0}}, identifier: 'house', label: 'home'
+                        Button, 0x106bada10, {{572.0, 62.5}, {112.0, 35.0}}, identifier: 'dot.radiowaves.left.and.right', label: 'Live'
+                          Image, 0x106badb30, {{572.0, 63.5}, {44.0, 32.0}}, identifier: 'dot.radiowaves.left.and.right', label: 'radio'
+                        Button, 0x106badc50, {{749.0, 62.0}, {192.0, 36.0}}, identifier: 'tv', label: 'TV Shows'
+                          Image, 0x106badd70, {{749.0, 62.0}, {44.0, 36.0}}, identifier: 'tv', label: 'tv'
+                        Button, 0x106bade90, {{1006.0, 62.5}, {151.0, 35.0}}, identifier: 'film', label: 'Movies'
+                          Image, 0x106badfb0, {{1006.0, 63.5}, {42.0, 33.0}}, identifier: 'film', label: 'movie'
+                        Button, 0x106bae0d0, {{1222.0, 62.5}, {150.0, 35.0}}, identifier: 'sportscourt', label: 'Sports'
+                          Image, 0x106bae1f0, {{1222.0, 63.5}, {47.0, 33.0}}, identifier: 'sportscourt', label: 'sportscourt'
+                        Button, 0x106bae310, {{1437.0, 62.5}, {38.0, 35.0}}, identifier: 'magnifyingglass', label: 'Search'
+                          Image, 0x106bae430, {{1437.0, 62.5}, {34.0, 35.0}}, identifier: 'magnifyingglass', label: 'Search'
+                        Button, 0x106bae550, {{1540.0, 61.5}, {41.0, 37.0}}, identifier: 'gearshape', label: 'Settings'
+                          Image, 0x106bae670, {{1540.0, 61.5}, {37.0, 37.0}}, identifier: 'gearshape', label: 'gearshape'
+                    Other, 0x106bae790, {{1640.0, 46.0}, {200.0, 68.0}}
+                      Other, 0x106bae8b0, {{1640.0, 46.0}, {200.0, 68.0}}
+Path to element:
+ →Application, 0x106ba91a0, pid: 18316, label: 'Afterglow'
+Query chain:
+ →Find: Target Application 'com.lasmith1689.slot03'
+  Output: {
+    Application, 0x106bae9d0, pid: 18316, label: 'Afterglow'
+  }
+)
