@@ -45,7 +45,7 @@ struct ArtistView: View {
                                               systemImage: "plus")
                                             .font(.system(size: F(30), weight: .semibold)).padding(.horizontal, S(30))
                                     }
-                                    .buttonStyle(.borderedProminent)
+                                    .prominentButton()
                                     .disabled(busy)
                                 }
                             }

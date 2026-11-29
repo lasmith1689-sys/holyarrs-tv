@@ -46,7 +46,7 @@ struct SignInView: View {
                             Label(needsSetup ? "Set up HolyArrs with Plex" : "Sign in with Plex", systemImage: "person.badge.key")
                                 .font(.system(size: F(30), weight: .semibold)).padding(.horizontal, S(20))
                         }
-                        .buttonStyle(.borderedProminent)
+                        .prominentButton()
                         .disabled(busy)
                     }
                     if !needsSetup && ways.contains("password") {
@@ -92,7 +92,7 @@ struct SignInView: View {
                     .accessibilityLabel("QR code for Plex sign-in")
             }
             if !Device.isTV {
-                Button { PlexWebSignIn.open(url) } label: { Label("Open Plex", systemImage: "safari") }.buttonStyle(.borderedProminent)
+                Button { PlexWebSignIn.open(url) } label: { Label("Open Plex", systemImage: "safari") }.prominentButton()
             }
             HStack(spacing: S(20)) {
                 ProgressView()

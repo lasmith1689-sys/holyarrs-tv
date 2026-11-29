@@ -87,7 +87,7 @@ struct Hero: View {
                 Label("More info", systemImage: "info.circle").font(.system(size: F(28), weight: .semibold))
                     .lineLimit(1).fixedSize().padding(.horizontal, S(20))
             }
-            .buttonStyle(.borderedProminent)
+            .prominentButton()
             .focused($focused, equals: "info")
             if let trailer {
                 Button {
@@ -229,7 +229,7 @@ struct HomeShortcuts: View {
         Button(action: action) {
             Label(title, systemImage: icon).font(.system(size: F(26), weight: .semibold)).padding(.horizontal, S(14)).padding(.vertical, S(8))
         }
-        .buttonStyle(.bordered)
+        .glassButton()
         .accessibilityIdentifier("shortcut-\(title)")
     }
 }

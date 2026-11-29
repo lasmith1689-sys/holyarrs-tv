@@ -35,7 +35,7 @@ struct CastSheet: View {
             List {
                 if let playingOn {
                     Section {
-                        Label("Playing on \(playingOn)", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
+                        Label("Playing on \(playingOn)", systemImage: "checkmark.circle.fill").foregroundStyle(Theme.ready)
                         Button("Stop on \(playingOn)", role: .destructive) {
                             Task {
                                 if let base = rtx.base { _ = try? await RTXAPI(base: base).get("cast/stop") }

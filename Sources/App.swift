@@ -46,6 +46,7 @@ struct HolyArrsTVApp: App {
                 .environmentObject(sportarr)
                 .preferredColorScheme(.dark)
                 .tint(Theme.accent)
+                .foregroundStyle(Theme.cream)
         }
     }
 }

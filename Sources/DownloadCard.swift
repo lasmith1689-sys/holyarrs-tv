@@ -73,7 +73,7 @@ struct TitleDownloadCard: View {
                 } label: {
                     Label("Play now while it downloads", systemImage: "play.fill").font(.system(size: F(28), weight: .semibold))
                 }
-                .buttonStyle(.borderedProminent)
+                .prominentButton()
                 Text("It finishes downloading before the film could catch up, so it plays start to finish.")
                     .font(.system(size: F(20))).foregroundStyle(Theme.dim)
             } else if let wait = g["playable_in_s"].int, wait > 0 {

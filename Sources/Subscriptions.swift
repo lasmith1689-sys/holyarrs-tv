@@ -59,7 +59,7 @@ struct Subscription: Identifiable, Hashable {
         switch state {
         case "expired": return Color(red: 1, green: 0.42, blue: 0.42)
         case "soon": return Theme.accent
-        case "ok", "lifetime": return Color(red: 0.36, green: 0.83, blue: 0.62)
+        case "ok", "lifetime": return Theme.ready
         default: return Theme.dim
         }
     }
