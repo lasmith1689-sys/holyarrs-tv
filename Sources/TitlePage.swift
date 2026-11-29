@@ -296,7 +296,8 @@ struct TitlePage: View {
             if info.kind == .show, let next = nextEpisode {
                 Button {
                     playing = PlayRequest(label: "\(info.name) \u{00B7} \(next.episode.code)", film: next.episode.film,
-                                          seconds: next.resume ?? 0, backdrop: info.backdrop)
+                                          seconds: next.resume ?? 0, backdrop: info.backdrop,
+                                          show: ShowRef(titleId: info.titleId, name: info.name), episodeName: next.episode.name)
                 } label: {
                     Label(next.resume.map { "Resume \(next.episode.code) from \(Resume.label($0))" } ?? "Play \(next.episode.code)",
                           systemImage: "play.fill")
@@ -745,7 +746,8 @@ struct EpisodesSheet: View {
             let resume = Resume.position(ep.id)
             VStack(alignment: .trailing, spacing: S(8)) {
                 Button {
-                    playing = PlayRequest(label: "\(info.name) \u{00B7} \(ep.code)", film: ep.film, seconds: resume ?? 0, backdrop: info.backdrop)
+                    playing = PlayRequest(label: "\(info.name) \u{00B7} \(ep.code)", film: ep.film, seconds: resume ?? 0, backdrop: info.backdrop,
+                                          show: ShowRef(titleId: info.titleId, name: info.name), episodeName: ep.name)
                 } label: {
                     row(e, trailing: resume.map { "Resume \(Resume.label($0))" } ?? "Play", progress: resume.map { $0 / max(1, ep.film.duration) })
                 }

@@ -268,6 +268,26 @@ final class ScreenTour: XCTestCase {
                 check(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Play S5 E4'")).firstMatch.waitForExistence(timeout: 10),
                       "Season 5's episodes open full screen: Play S5 E4")
                 shot("show-episodes")
+                // Up next (2026-11-29): an episode that ends offers the next one, with the focus on Play now; the
+                // next one plays in the same player and offers the one after it; Back returns to the episodes.
+                let e4 = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Play S5 E4'")).firstMatch
+                if focus(e4, .down, limit: 8) {
+                    press(.select)
+                    let playNow = app.buttons["upnext-play"]
+                    check(playNow.waitForExistence(timeout: 60)
+                          && app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'S5 E5'")).firstMatch.exists,
+                          "S5 E4 ended: Up next offers S5 E5")
+                    sleep(1)
+                    check(playNow.hasFocus, "Up next: the focus is on Play now")
+                    shot("up-next")
+                    press(.select)
+                    check(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'S5 E6'")).firstMatch.waitForExistence(timeout: 60),
+                          "Play now played S5 E5 to its end, which offers S5 E6")
+                    if focus(app.buttons["upnext-back"], .right, limit: 3) { press(.select) }
+                    check(e4.waitForExistence(timeout: 15), "Back from Up next returns to the season's episodes")
+                } else {
+                    check(false, "Play S5 E4 can be focused in the season's episodes")
+                }
                 press(.menu)
                 sleep(1)
             } else {

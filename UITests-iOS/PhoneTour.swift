@@ -219,6 +219,8 @@ final class PhoneTour: XCTestCase {
         // Release 3: On Demand left part-way is a card in the same row (the stand-in PC has Sicario 30 minutes in).
         let od = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Resume Sicario' AND label CONTAINS 'On Demand'")).firstMatch
         check(od.waitForExistence(timeout: 5), "an On Demand title left part-way is in Continue Watching")
+        check(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Resume Breaking Bad, S5 E3'")).firstMatch.waitForExistence(timeout: 10),
+              "an episode left part-way is in Continue Watching, with its show and episode (it was dropped before 2026-11-29)")
         shot("home")
         app.swipeUp()
         sleep(1)
@@ -316,6 +318,24 @@ final class PhoneTour: XCTestCase {
                       "the season's episodes play from the PC: Resume S5 E3, Play S5 E4")
                 check(app.buttons["Download Breaking Bad S5 E4"].exists, "each playable episode has its own iPhone download")
                 shot("show-episodes")
+                // Up next (2026-11-29): S5 E4 ends, the card offers S5 E5; Play now plays it to its end (offering
+                // S5 E6); Back returns to the season.
+                let e4 = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Play S5 E4'")).firstMatch
+                if scrollTo(e4) {
+                    e4.tap()
+                    let playNow = app.buttons["upnext-play"]
+                    check(playNow.waitForExistence(timeout: 60)
+                          && app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'S5 E5'")).firstMatch.exists,
+                          "S5 E4 ended: Up next offers S5 E5")
+                    shot("up-next")
+                    playNow.tap()
+                    check(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'S5 E6'")).firstMatch.waitForExistence(timeout: 60),
+                          "Play now played S5 E5 to its end, which offers S5 E6")
+                    app.buttons["upnext-back"].tap()
+                    check(e4.waitForExistence(timeout: 15), "Back from Up next returns to the season's episodes")
+                } else {
+                    check(false, "Play S5 E4 can be reached in the season's episodes")
+                }
             } else {
                 XCTFail("no Season 5 on Breaking Bad's page")
             }
