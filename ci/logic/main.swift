@@ -139,11 +139,11 @@ check(EpisodeOrder.next(after: "e2", in: [(id: "e2", season: 5, episode: 2), (id
 check(EpisodeOrder.next(after: "s1e10", in: [(id: "s1e10", season: 1, episode: 10), (id: "s2e1", season: 2, episode: 1)]) == 1,
       "the last episode of a season leads to episode 1 of the next")
 check(EpisodeOrder.next(after: "x", in: s5) == nil, "an id not in the list: nothing")
-let day = EpisodeOrder.keepFor, t0 = Date(timeIntervalSince1970: 1_800_000_000)
-check(!EpisodeOrder.expired(finishedAt: t0, keep: nil, now: t0.addingTimeInterval(day - 60)), "watched 23:59 ago: still on the iPhone")
-check(EpisodeOrder.expired(finishedAt: t0, keep: nil, now: t0.addingTimeInterval(day)), "watched a day ago: leaves the iPhone")
-check(!EpisodeOrder.expired(finishedAt: t0, keep: true, now: t0.addingTimeInterval(day * 10)), "kept: never leaves by itself")
-check(!EpisodeOrder.expired(finishedAt: nil, keep: nil, now: t0), "not finished: never leaves by itself")
+let keepDay = EpisodeOrder.keepFor, w0 = Date(timeIntervalSince1970: 1_800_000_000)
+check(!EpisodeOrder.expired(finishedAt: w0, keep: nil, now: w0.addingTimeInterval(keepDay - 60)), "watched 23:59 ago: still on the iPhone")
+check(EpisodeOrder.expired(finishedAt: w0, keep: nil, now: w0.addingTimeInterval(keepDay)), "watched a day ago: leaves the iPhone")
+check(!EpisodeOrder.expired(finishedAt: w0, keep: true, now: w0.addingTimeInterval(keepDay * 10)), "kept: never leaves by itself")
+check(!EpisodeOrder.expired(finishedAt: nil, keep: nil, now: w0), "not finished: never leaves by itself")
 
 print(failures == 0 ? "All logic checks passed." : "\(failures) logic check(s) failed.")
 exit(failures == 0 ? 0 : 1)
