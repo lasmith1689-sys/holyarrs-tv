@@ -449,17 +449,28 @@ final class PhoneTour: XCTestCase {
                   "typing in Search shows its results (Dune: Part Two, and Denis Villeneuve under People)")
             shot("search-results")
             // Back from a result: the results stay and the keyboard stays down (it re-popped over them, audit 28 Nov).
+            // Search has a Back button of its own (it opens from Home): only tap Back once the person's page is up,
+            // or Back leaves Search (run 46268757935).
+            // Keyboard put away first (the keyboard's Search key), so a keyboard after Back can only be the re-pop.
+            let searchKey = app.keyboards.buttons.matching(NSPredicate(format: "label ==[c] 'search'")).firstMatch
+            if searchKey.exists { searchKey.tap() }
+            check(app.keyboards.firstMatch.waitForNonExistence(timeout: 5), "the keyboard's Search key puts the keyboard away")
             if scrollTo(director) {
                 director.tap()
+                let opened = box.waitForNonExistence(timeout: 10)
+                check(opened, "a person result opens their page")
+                shot("search-person")
                 let back = app.buttons["BackButton"]
-                if back.waitForExistence(timeout: 10) {
+                if opened && back.waitForExistence(timeout: 10) {
                     back.tap()
-                    check(director.waitForExistence(timeout: 10), "back from a result returns to the results")
+                    check(box.waitForExistence(timeout: 10) && director.waitForExistence(timeout: 10),
+                          "back from a result returns to Search with its results")
                     sleep(1)
                     check(!app.keyboards.firstMatch.exists, "back from a result: the keyboard stays down over the results")
-                } else {
-                    check(false, "a person result opens their page")
+                    shot("search-back")
                 }
+            } else {
+                check(false, "the People result can be reached on the Search page")
             }
         }
         // Downloads opens on the downloads list (nothing saved yet); saved Requests and Calendar tabs open their page in it.
