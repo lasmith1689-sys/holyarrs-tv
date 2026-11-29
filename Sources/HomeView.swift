@@ -118,6 +118,7 @@ struct Hero: View {
                 .accessibilityLabel("Find")
             }
         }
+        .glassButton()
         .fixedSize(horizontal: true, vertical: false)
     }
 

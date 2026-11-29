@@ -26,13 +26,14 @@ extension View {
     /// A page's main action: gold-tinted glass (the app's tint) with petrol text.
     @ViewBuilder func prominentButton() -> some View {
         if #available(iOS 26.0, tvOS 26.0, *) {
-            self.buttonStyle(.glassProminent).foregroundStyle(Theme.petrol)
+            self.buttonStyle(.glassProminent).tint(Theme.accent).foregroundStyle(Theme.petrol)
         } else {
-            self.buttonStyle(.borderedProminent).foregroundStyle(Theme.petrol)
+            self.buttonStyle(.borderedProminent).tint(Theme.accent).foregroundStyle(Theme.petrol)
         }
     }
 
-    /// A secondary action: clear glass with cream text (the app's gold tint made it muddy amber glass).
+    /// A secondary action: clear glass with cream text (the app's gold tint made it muddy amber glass). On a container it
+    /// styles the buttons inside that set no style of their own (tvOS draws those in the gold tint otherwise).
     @ViewBuilder func glassButton() -> some View {
         if #available(iOS 26.0, tvOS 26.0, *) {
             self.buttonStyle(.glass).tint(Theme.cream)

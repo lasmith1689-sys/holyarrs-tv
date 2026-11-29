@@ -366,6 +366,7 @@ struct TitlePage: View {
                 }
             }
         }
+        .glassButton()
     }
 
     // MARK: Rows

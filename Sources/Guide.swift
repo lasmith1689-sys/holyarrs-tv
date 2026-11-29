@@ -176,6 +176,7 @@ struct GuideView: View {
                     .disabled(shift == 0)
                 Button { shift = min(9, shift + 1) } label: { Label("Later", systemImage: "chevron.right") }
             }
+            .glassButton()
             .font(.system(size: F(24), weight: .semibold))
         }
     }

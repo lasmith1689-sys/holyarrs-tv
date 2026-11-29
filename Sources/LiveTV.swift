@@ -631,10 +631,12 @@ struct TVView: View {
                 NavigationLink(value: ODRoute.search) {
                     Label("Search", systemImage: "magnifyingglass").font(.system(size: F(28), weight: .semibold))
                 }
+                .glassButton()
             } else {
                 NavigationLink(value: LiveRoute.all) {
                     Label("All channels", systemImage: "magnifyingglass").font(.system(size: F(28), weight: .semibold))
                 }
+                .glassButton()
             }
         }
         .padding(.horizontal, Theme.sidePadding)
