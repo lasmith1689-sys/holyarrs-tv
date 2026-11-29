@@ -240,7 +240,7 @@ struct LeagueTile: View {
     var body: some View {
         VStack(alignment: .leading, spacing: S(10)) {
             ZStack {
-                Color(white: 0.16)
+                Theme.surface
                 Artwork(raw: league.logo ?? league.poster, width: 342, title: league.logo == nil ? league.name : "", plain: true, fit: true)
                     .padding(S(26))
             }
@@ -265,7 +265,7 @@ struct AddLeagueTile: View {
     var body: some View {
         VStack(alignment: .leading, spacing: S(10)) {
             ZStack {
-                Color(white: 0.12)
+                Theme.surfaceDeep
                 Image(systemName: "plus").font(.system(size: F(70), weight: .light)).foregroundStyle(Theme.accent)
             }
             .frame(width: S(250), height: S(250))

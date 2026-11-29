@@ -169,7 +169,7 @@ struct PCFilmPage: View {
                                 Label(resume.map { "Resume in 4K from \(Resume.label($0))" } ?? "Play in 4K", systemImage: "play.fill")
                                     .font(.system(size: F(30), weight: .semibold)).padding(.horizontal, S(30))
                             }
-                            .buttonStyle(.borderedProminent)
+                            .prominentButton()
                             if resume != nil {
                                 Button { playing = PlayRequest(label: film.title, film: film, seconds: 0) } label: {
                                     Label("Start over", systemImage: "backward.end").font(.system(size: F(28), weight: .semibold))

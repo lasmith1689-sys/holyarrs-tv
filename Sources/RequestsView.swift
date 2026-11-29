@@ -186,7 +186,7 @@ struct AskRow: View {
           HStack(spacing: S(34)) {
             Badge(text: ask.stateLabel.uppercased())
             if ask.waiting && canApprove {
-                Button("Approve", action: approve).buttonStyle(.borderedProminent).lineLimit(1).fixedSize()
+                Button("Approve", action: approve).prominentButton().lineLimit(1).fixedSize()
                 Button("Turn down", role: .destructive, action: turnDown).lineLimit(1).fixedSize()
             } else if ask.waiting && ask.mine {
                 Button("Take back", role: .destructive, action: takeBack)
@@ -213,7 +213,7 @@ struct DecisionRow: View {
             }
             Spacer()
             HStack(spacing: S(34)) {
-                Button("Search again") { act("search") }.buttonStyle(.borderedProminent)
+                Button("Search again") { act("search") }.prominentButton()
                 Button("Stop looking") { act("stop") }
                 Button("Turn down", role: .destructive) { act("turn_down") }
             }

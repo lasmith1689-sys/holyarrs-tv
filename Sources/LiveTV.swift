@@ -85,7 +85,7 @@ struct LiveTeam: Hashable {
                 return Color(red: c.0, green: c.1, blue: c.2)
             }
         }
-        return Color(white: 0.24)
+        return Theme.surface
     }
 
     static func rgb(_ hex: String) -> (Double, Double, Double)? {
@@ -240,7 +240,7 @@ enum LiveTV {
         case "Premier League": return [Color(red: 0.24, green: 0.05, blue: 0.32), Color(red: 0.09, green: 0.02, blue: 0.13)]
         case "Golf": return [Color(red: 0.06, green: 0.30, blue: 0.16), Color(red: 0.02, green: 0.11, blue: 0.06)]
         case "F1": return [Color(red: 0.42, green: 0.04, blue: 0.05), Color(red: 0.14, green: 0.02, blue: 0.02)]
-        default: return [Color(white: 0.22), Color(white: 0.10)]
+        default: return [Theme.surface, Theme.surfaceDeep]
         }
     }
 
@@ -286,7 +286,7 @@ struct LivePill: View {
             Text("LIVE").font(.system(size: F(18), weight: .heavy)).tracking(1)
         }
         .padding(.horizontal, S(12)).padding(.vertical, S(6))
-        .background(Color(red: 0.90, green: 0.16, blue: 0.20), in: Capsule())
+        .background(Theme.liveBadge, in: Capsule())
         .foregroundStyle(Color.white)
     }
 }
@@ -296,12 +296,12 @@ struct RecPill: View {
     var recording: Bool
     var body: some View {
         HStack(spacing: S(8)) {
-            Circle().fill(recording ? Color.white : Color(red: 0.90, green: 0.16, blue: 0.20)).frame(width: S(10), height: S(10))
+            Circle().fill(recording ? Color.white : Theme.liveBadge).frame(width: S(10), height: S(10))
             Text("REC").font(.system(size: F(18), weight: .heavy)).tracking(1)
         }
         .padding(.horizontal, S(12)).padding(.vertical, S(6))
-        .background(recording ? Color(red: 0.90, green: 0.16, blue: 0.20) : Color.black.opacity(0.55), in: Capsule())
-        .overlay(Capsule().stroke(Color(red: 0.90, green: 0.16, blue: 0.20), lineWidth: recording ? 0 : 2))
+        .background(recording ? Theme.liveBadge : Color.black.opacity(0.55), in: Capsule())
+        .overlay(Capsule().stroke(Theme.liveBadge, lineWidth: recording ? 0 : 2))
         .foregroundStyle(Color.white)
     }
 }
@@ -412,7 +412,7 @@ struct LiveChannelCell: View {
     var body: some View {
         VStack(alignment: .leading, spacing: S(10)) {
             ZStack {
-                LinearGradient(colors: [Color(white: 0.19), Color(white: 0.09)], startPoint: .top, endPoint: .bottom)
+                LinearGradient(colors: [Theme.surface, Theme.surfaceDeep], startPoint: .top, endPoint: .bottom)
                 if let url = LiveTV.logoURL(channel.logo, base: rtx.base) {
                     AsyncImage(url: url, transaction: Transaction(animation: .easeIn(duration: 0.2))) { phase in
                         if let image = phase.image {
@@ -1437,7 +1437,7 @@ struct LivePlayerScreen: View {
                     Button { dismiss() } label: {
                         Image(systemName: "xmark").font(.subheadline.weight(.semibold))
                             .padding(.horizontal, 14).padding(.vertical, 8)
-                            .background(.ultraThinMaterial, in: Capsule())
+                            .glassPanel(Capsule())
                     }
                     .accessibilityLabel("Close")
                 }
@@ -1446,7 +1446,7 @@ struct LivePlayerScreen: View {
                     Button { choosingFeed = true } label: {
                         Label("Feeds", systemImage: "antenna.radiowaves.left.and.right").font(.subheadline.weight(.semibold))
                             .padding(.horizontal, 14).padding(.vertical, 8)
-                            .background(.ultraThinMaterial, in: Capsule())
+                            .glassPanel(Capsule())
                     }
                     .accessibilityLabel("Other feeds")
                 }
@@ -1454,7 +1454,7 @@ struct LivePlayerScreen: View {
                     Button { casting = true } label: {
                         Label("Cast", systemImage: "tv.badge.wifi").font(.subheadline.weight(.semibold))
                             .padding(.horizontal, 14).padding(.vertical, 8)
-                            .background(.ultraThinMaterial, in: Capsule())
+                            .glassPanel(Capsule())
                     }
                     .accessibilityLabel("Cast to a Chromecast or Google TV")
                 }

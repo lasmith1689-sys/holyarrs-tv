@@ -61,14 +61,14 @@ struct PhonePlayerBar: View {
             }
             .font(.subheadline.weight(.semibold))
             .padding(.horizontal, 14).padding(.vertical, 8)
-            .background(.ultraThinMaterial, in: Capsule())
+            .glassPanel(Capsule())
             .padding(.top, 54)
             .transition(.opacity)
             }
             Spacer()
             if showStats {
                 ScrollView(.horizontal, showsIndicators: false) { StatsPanel(model: model) }
-                    .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 14))
+                    .glassPanel(RoundedRectangle(cornerRadius: 14))
                     .padding(.horizontal, 12).padding(.bottom, 110)
             }
         }

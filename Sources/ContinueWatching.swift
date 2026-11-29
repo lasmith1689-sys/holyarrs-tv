@@ -279,7 +279,7 @@ struct ContinueCell: View {
                 Image(systemName: "play.fill")
                     .font(.system(size: F(26), weight: .bold))
                     .padding(S(14))
-                    .background(.ultraThinMaterial, in: Circle())
+                    .glassPanel(Circle())
                     .padding(S(18))
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
                     .opacity(focused || !Device.isTV ? 1 : 0)

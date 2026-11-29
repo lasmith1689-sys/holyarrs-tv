@@ -294,7 +294,7 @@ struct TitlePage: View {
                           systemImage: "play.fill")
                         .font(.system(size: F(30), weight: .semibold)).padding(.horizontal, S(30))
                 }
-                .buttonStyle(.borderedProminent)
+                .prominentButton()
                 // iPhone: download that episode (each episode's own arrow is in the season list).
                 OfflineButton(film: next.episode.film, title: "\(info.name) \(next.episode.code)", subtitle: next.episode.name)
             }
@@ -307,7 +307,7 @@ struct TitlePage: View {
                           : resume.map { "Resume in 4K from \(Resume.label($0))" } ?? "Play in 4K", systemImage: "play.fill")
                         .font(.system(size: F(30), weight: .semibold)).padding(.horizontal, S(30))
                 }
-                .buttonStyle(.borderedProminent)
+                .prominentButton()
                 if resume != nil {
                     Button {
                         playing = PlayRequest(label: info.name, film: film, seconds: 0, backdrop: info.backdrop)
@@ -327,7 +327,7 @@ struct TitlePage: View {
                     Label("Watch now · 4K when ready", systemImage: "play.circle").font(.system(size: F(30), weight: .semibold))
                         .padding(.horizontal, S(30))
                 }
-                .buttonStyle(.borderedProminent)
+                .prominentButton()
                 .disabled(busy)
                 .fullScreenCover(item: $watchNow, onDismiss: { Task { await load() } }) { LivePlayerScreen(request: $0) }
             }
@@ -338,7 +338,7 @@ struct TitlePage: View {
                     Label(info.kind == .show ? "Get this show" : "Get it", systemImage: "arrow.down.circle")
                         .font(.system(size: F(30), weight: .semibold)).padding(.horizontal, S(30))
                 }
-                .buttonStyle(.borderedProminent)
+                .prominentButton()
                 .disabled(busy)
             }
             if let ask = info.myAsk, ask.state == "asked" {

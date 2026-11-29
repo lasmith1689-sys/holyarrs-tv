@@ -154,7 +154,7 @@ struct GuideView: View {
                 Button { play(LiveRequest(stream: c.id, title: c.name, alt: c.alt)) } label: {
                     Label("Watch", systemImage: "play.fill").font(.system(size: F(28), weight: .semibold))
                 }
-                .buttonStyle(.borderedProminent)
+                .prominentButton()
             }
             #endif
         }
