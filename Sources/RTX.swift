@@ -925,7 +925,9 @@ final class PlaybackModel: ObservableObject {
     private func ended() {
         if let film {
             Resume.clear(film.id)
-            Resume.send(film.id, 0, duration: film.duration)  // under a minute: the PC clears it too
+            // Its full length: the PC clears it as before (its last 4 minutes), and from server branch next-episode
+            // it also records it as watched, which a 0 (a title taken off Continue Watching) never was.
+            Resume.send(film.id, film.duration, duration: film.duration)
         }
         finished = true
     }
