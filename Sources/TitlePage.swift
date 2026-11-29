@@ -164,7 +164,7 @@ struct TitlePage: View {
                 }
                 if let state = info.stateLabel ?? info.askLabel {
                     Label(state, systemImage: info.inLibrary ? "checkmark.circle.fill" : "clock")
-                        .font(.system(size: F(26), weight: .semibold)).foregroundStyle(Theme.accent)
+                        .font(.system(size: F(26), weight: .semibold)).foregroundStyle(info.inLibrary ? Theme.ready : Theme.accent)
                 }
                 if let o = info.overview {
                     Text(o).font(.system(size: F(26))).foregroundStyle(Color.white.opacity(0.75)).lineLimit(6).frame(maxWidth: W(1150), alignment: .leading)
@@ -232,7 +232,7 @@ struct TitlePage: View {
                     facts(info)
                     if let state = info.stateLabel ?? info.askLabel {
                         Label(state, systemImage: info.inLibrary ? "checkmark.circle.fill" : "clock")
-                            .font(.system(size: F(24), weight: .semibold)).foregroundStyle(Theme.accent).lineLimit(2)
+                            .font(.system(size: F(24), weight: .semibold)).foregroundStyle(info.inLibrary ? Theme.ready : Theme.accent).lineLimit(2)
                     }
                 }
             }
