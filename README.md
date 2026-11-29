@@ -97,7 +97,7 @@ All start hidden at sign-in (scheduled tasks), each with its own restart loop:
 | File | What it is |
 |---|---|
 | `Sources/HolyArrsAPI.swift` | Sign-in, requests, CSRF, picture addresses, trailers |
-| `Sources/Components.swift` | The RTX 4K look: theme, poster and wide cards, badges, rows |
+| `Sources/Components.swift` | The look: the icon's palette, Liquid Glass buttons and panels (tvOS/iOS 26, frosted before), poster and wide cards, badges, rows |
 | `Sources/*View.swift`, `TitlePage.swift` | The screens |
 | `Sources/RTX.swift` | The RTX 4K server: film matching, positions, casting, team crests, subscriptions, and the player (from the RTX 4K app) |
 | `Sources/LiveTV.swift`, `OnDemand.swift` | The TV tab (Live and On Demand), the live rows on Sports, game cards with crests, the live and On Demand player |
@@ -105,5 +105,7 @@ All start hidden at sign-in (scheduled tasks), each with its own restart loop:
 | `Sources/SportarrAPI.swift`, `SportsView.swift` | Sportarr's API and the Sports tab |
 | `Sources/Rooms.swift` | Play outside, Continue here, stats, the picture setup guide |
 | `make_assets.py` | Layered tvOS icon, Top Shelf images and the iPhone icon |
+| `art/make_rays.py` | The faint ray fan behind each page (a pre-blurred picture in both asset catalogs) |
+| `docs/REDESIGN.md`, `docs/redesign/` | The redesign (29 Nov 2026): what's built, what's next, and the mockups |
 | `Sources/Platform.swift` | TV and iPhone sizing, tvOS-only focus modifiers |
 | `project.yml` | XcodeGen spec: tvOS and iOS apps, both UI test targets |
