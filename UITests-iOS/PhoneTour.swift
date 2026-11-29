@@ -477,6 +477,40 @@ final class PhoneTour: XCTestCase {
                 check(false, "the People result can be reached on the Search page")
             }
         }
+        // The way Luke opens it: Home's top-bar Search, then a film result and Back (audit 2026-11-29: only the
+        // saved-tab way in and a person result were tapped). A second tap while it opens adds no second Search page.
+        launch(tab: "home")
+        let topSearch = app.navigationBars.buttons["Search"]
+        if topSearch.waitForExistence(timeout: 10) {
+            topSearch.tap()
+            if topSearch.exists && topSearch.isHittable { topSearch.tap() }  // double tap: ignored (App.swift Stack)
+            let box2 = app.textFields["searchBox"]
+            check(box2.waitForExistence(timeout: 10), "Home's top-bar Search opens Search")
+            box2.tap()
+            box2.typeText("dune")
+            let film = app.buttons.matching(NSPredicate(format: "label == 'Dune: Part Two'")).firstMatch
+            check(film.waitForExistence(timeout: 10), "Search from the top bar shows results")
+            let tip2 = app.buttons.matching(NSPredicate(format: "label == 'Continue'")).firstMatch
+            if tip2.exists { tip2.tap(); sleep(1) }
+            if scrollTo(film) {
+                film.tap()
+                check(box2.waitForNonExistence(timeout: 10), "a film result opens its page")
+                shot("search-film")
+                let back = app.buttons["BackButton"]
+                if back.waitForExistence(timeout: 10) {
+                    back.tap()
+                    check(box2.waitForExistence(timeout: 10) && film.waitForExistence(timeout: 10),
+                          "back from the film returns to Search with its results")
+                    app.buttons["BackButton"].tap()
+                    check(app.navigationBars.buttons["Search"].waitForExistence(timeout: 10),
+                          "one Back from Search reaches Home (no second Search page from the double tap)")
+                }
+            } else {
+                check(false, "the film result can be reached on the Search page")
+            }
+        } else {
+            check(false, "Home's top-bar Search button")
+        }
         // Downloads opens on the downloads list (nothing saved yet); saved Requests and Calendar tabs open their page in it.
         launch(tab: "downloads")
         check(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'The Last of Us'")).firstMatch
@@ -486,6 +520,17 @@ final class PhoneTour: XCTestCase {
         check(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Dune: Part Two'")).firstMatch.waitForExistence(timeout: 10),
               "saved tab requests opens the Requests page: an ask waiting for an OK")
         shot("requests-waiting")
+        // A request's poster opens the film's page and Back returns to Requests (Downloads is pushed by value now).
+        let poster = app.buttons["Open Dune: Part Two"]
+        if poster.waitForExistence(timeout: 5) {
+            poster.tap()
+            check(app.buttons["Approve"].waitForNonExistence(timeout: 10), "a request's poster opens the film's page")
+            let back = app.buttons["BackButton"]
+            if back.waitForExistence(timeout: 10) { back.tap() }
+            check(app.buttons["Approve"].waitForExistence(timeout: 10), "back from the poster returns to Requests")
+        } else {
+            check(false, "Requests shows the asked film's poster")
+        }
         launch(tab: "downloads", page: "downloads")
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'The Last of Us'")).firstMatch.waitForExistence(timeout: 10), "a download")
         shot("downloads")

@@ -308,6 +308,8 @@ struct Stack<Content: View>: View {
             .navigationDestination(for: ODRoute.self) { route in route.page }  // On Demand pages, from TV or Search
             .navigationDestination(for: HomePage.self) { HomePageView(page: $0) }
         }
-        .environment(\.openHomePage, OpenHomePage { path.append($0) })
+        // Only from Home's root (an empty path): a double tap, or Hero's Find plus the top bar, opened two Search
+        // pages one on the other (audit 2026-11-29). Home is the only page that opens these.
+        .environment(\.openHomePage, OpenHomePage { if path.isEmpty { path.append($0) } })
     }
 }
