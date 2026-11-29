@@ -598,7 +598,19 @@ struct PlayerCore: View {
                 Task { await OfflineStore.shared.downloadAhead(after: film, of: ep, rtx: rtx) }
             }
             #endif
-            if upNext != nil { showUpNext = true } else { dismiss() }
+            if upNext != nil { showUpNext = true; return }
+            // Not found while it played (a slow lookup, or the next download landed since): one more look.
+            Task {
+                var next: PlayRequest?
+                #if os(iOS)
+                if request.localFile != nil, let id = request.film?.id, let n = OfflineStore.shared.nextLocal(after: id) {
+                    next = PlayRequest(local: OfflineStore.shared.file(n.id), item: n)
+                    next?.episodeName = n.subtitle
+                }
+                #endif
+                if next == nil, request.localFile == nil { next = await UpNext.request(after: request, rtx: rtx, api: api) }
+                if let next { upNext = next; showUpNext = true } else { dismiss() }
+            }
         }
         .onDisappear { model.close() }
         .fullScreenPlayer()  // background trailers wait while this plays
