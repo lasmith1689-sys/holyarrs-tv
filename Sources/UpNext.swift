@@ -11,16 +11,13 @@ struct ShowRef: Hashable {
 /// episodes"). Only the very next one (the following episode of the season, or the first of the next season) and
 /// only when the PC has it: never skips an episode the PC doesn't have yet.
 enum UpNext {
-    /// Whether `b` comes straight after `a`: next episode of the season, or episode 1 of the next season.
     static func follows(_ a: (season: Int, episode: Int), _ b: (season: Int, episode: Int)) -> Bool {
-        (b.season == a.season && b.episode == a.episode + 1) || (b.season == a.season + 1 && b.episode == 1)
+        EpisodeOrder.follows(a, b)
     }
 
-    /// The episode after `film` in `episodes` (the PC's order), if it follows straight on.
+    /// The episode after `film` in `episodes` (the PC's order), if it follows straight on (EpisodeOrder.next).
     static func after(_ filmId: String, in episodes: [RTXEpisode]) -> RTXEpisode? {
-        guard let i = episodes.firstIndex(where: { $0.id == filmId }), i + 1 < episodes.count else { return nil }
-        let a = episodes[i], b = episodes[i + 1]
-        return follows((a.season, a.episode), (b.season, b.episode)) ? b : nil
+        EpisodeOrder.next(after: filmId, in: episodes.map { ($0.id, $0.season, $0.episode) }).map { episodes[$0] }
     }
 
     /// What plays next after `request`, or nil (not an episode, the last one the PC has, or a gap).
@@ -51,7 +48,10 @@ struct UpNextCard: View {
     let backdrop: String?
     let play: () -> Void
     let back: () -> Void
+    /// The episode that ended is a download on this iPhone: keep it (else it is removed in a day).
+    var keep: (() -> Void)? = nil
     @State private var left = UpNext.countdown
+    @State private var kept = false
     @FocusState private var playFocused: Bool
 
     var body: some View {
@@ -70,6 +70,10 @@ struct UpNextCard: View {
                 HStack(spacing: S(30)) {
                     Button("Play now", action: play).focused($playFocused).accessibilityIdentifier("upnext-play")
                     Button("Back", action: back).accessibilityIdentifier("upnext-back")
+                }
+                if let keep {
+                    Button(kept ? "Kept on this iPhone" : "Keep the last episode on this iPhone") { keep(); kept = true }
+                        .disabled(kept).font(.footnote).accessibilityIdentifier("upnext-keep")
                 }
             }
             .padding(S(100))

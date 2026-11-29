@@ -1,5 +1,5 @@
 // Merge rules for Continue Watching (Sources/Resume.swift), run on the Mac in the screen check:
-//   swiftc -o logic Sources/JSON.swift Sources/Resume.swift Sources/Recovery.swift Sources/PCAddress.swift Sources/DownloadQueue.swift ci/logic/main.swift && ./logic
+//   swiftc -o logic Sources/JSON.swift Sources/Resume.swift Sources/Recovery.swift Sources/PCAddress.swift Sources/DownloadQueue.swift Sources/EpisodeOrder.swift ci/logic/main.swift && ./logic
 // Each case is one device's view: its own notes (UserDefaults) and what GET /positions answered.
 import Foundation
 
@@ -129,6 +129,21 @@ check(DownloadQueue.queued([Job(downloading: true, progress: 0, eta: 900), Job(d
 check(DownloadQueue.queued([Job(downloading: true, progress: 0, eta: nil)]).isEmpty
       && DownloadQueue.queued([Job(downloading: true, progress: 0, eta: nil), Job(downloading: true, progress: 0, eta: nil)]) == [1],
       "a lone job is never queued; with no times, the first listed is active")
+
+// 12. Up next and phone copies rolling forward (Sources/EpisodeOrder.swift, 2026-11-29).
+let s5 = (1...8).map { (id: "e\($0)", season: 5, episode: $0) }
+check(EpisodeOrder.next(after: "e4", in: s5) == 4, "after S5 E4 comes S5 E5")
+check(EpisodeOrder.next(after: "e8", in: s5) == nil, "after the last episode the PC has: nothing")
+check(EpisodeOrder.next(after: "e2", in: [(id: "e2", season: 5, episode: 2), (id: "e4", season: 5, episode: 4)]) == nil,
+      "a missing episode is never skipped (S5 E3 not on the PC: no Up next after S5 E2)")
+check(EpisodeOrder.next(after: "s1e10", in: [(id: "s1e10", season: 1, episode: 10), (id: "s2e1", season: 2, episode: 1)]) == 1,
+      "the last episode of a season leads to episode 1 of the next")
+check(EpisodeOrder.next(after: "x", in: s5) == nil, "an id not in the list: nothing")
+let day = EpisodeOrder.keepFor, t0 = Date(timeIntervalSince1970: 1_800_000_000)
+check(!EpisodeOrder.expired(finishedAt: t0, keep: nil, now: t0.addingTimeInterval(day - 60)), "watched 23:59 ago: still on the iPhone")
+check(EpisodeOrder.expired(finishedAt: t0, keep: nil, now: t0.addingTimeInterval(day)), "watched a day ago: leaves the iPhone")
+check(!EpisodeOrder.expired(finishedAt: t0, keep: true, now: t0.addingTimeInterval(day * 10)), "kept: never leaves by itself")
+check(!EpisodeOrder.expired(finishedAt: nil, keep: nil, now: t0), "not finished: never leaves by itself")
 
 print(failures == 0 ? "All logic checks passed." : "\(failures) logic check(s) failed.")
 exit(failures == 0 ? 0 : 1)

@@ -305,7 +305,9 @@ struct TitlePage: View {
                 }
                 .buttonStyle(.borderedProminent)
                 // iPhone: download that episode (each episode's own arrow is in the season list).
-                OfflineButton(film: next.episode.film, title: "\(info.name) \(next.episode.code)", subtitle: next.episode.name)
+                OfflineButton(film: next.episode.film, title: "\(info.name) \(next.episode.code)", subtitle: next.episode.name,
+                              episodeOf: OfflineEpisode(show: info.name, titleId: info.titleId, season: next.episode.season,
+                                                        episode: next.episode.episode))
             }
             if let film = rtxFilm {
                 let resume = rtx.startPoint(film)
@@ -754,7 +756,8 @@ struct EpisodesSheet: View {
                 .buttonStyle(FocusRowStyle())
                 .accessibilityLabel("\(resume == nil ? "Play" : "Resume") \(ep.code): \(e.name)")
                 #if os(iOS)
-                OfflineIcon(film: ep.film, title: "\(info.name) \(ep.code)", subtitle: e.name)
+                OfflineIcon(film: ep.film, title: "\(info.name) \(ep.code)", subtitle: e.name,
+                            episodeOf: OfflineEpisode(show: info.name, titleId: info.titleId, season: ep.season, episode: ep.episode))
                 #endif
             }
         } else {
