@@ -557,6 +557,17 @@ final class PhoneTour: XCTestCase {
         launch(tab: "calendar")
         check(tabSelected("Home") && app.staticTexts["Coming up"].waitForExistence(timeout: 10), "saved tab calendar opens Calendar inside Downloads")
         shot("calendar")
+        // Watched (2026-11-30): everything watched to the end; an episode deleted from the PC offers Download again.
+        launch(tab: "downloads", page: "watched")
+        check(app.staticTexts["S5 E2 \u{00B7} Madrigal"].waitForExistence(timeout: 10) && app.staticTexts["DELETED"].exists,
+              "Watched lists an episode deleted from the PC")
+        let again = app.buttons["downloadAgain"]
+        check(again.waitForExistence(timeout: 5) && app.buttons.matching(identifier: "downloadAgain").count == 1,
+              "only the deleted episode offers Download again (not the kept one, not the film)")
+        if again.exists && again.isHittable { again.tap() } else { check(false, "Download again can be tapped") }
+        check(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Searching for Breaking Bad S5 E2'")).firstMatch
+            .waitForExistence(timeout: 10), "Download again asks the PC and says it is searching")
+        shot("watched")
         // Settings was a tab: a saved "settings" opens it on Home. Back on Home, the gear opens it.
         launch(tab: "settings")
         let settingsBar = app.navigationBars["Settings"]

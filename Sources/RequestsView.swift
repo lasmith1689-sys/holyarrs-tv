@@ -1,14 +1,15 @@
 import SwiftUI
 
-/// The Downloads tab: the downloads list (for people who manage the Library; it opens there), then Requests (asks)
-/// and the Calendar, picked at the top. People who can't manage the Library see Requests and Calendar.
+/// The Downloads tab: the downloads list (for people who manage the Library; it opens there), then Requests (asks),
+/// the Calendar and Watched (everything watched to the end, with Download again), picked at the top. People who
+/// can't manage the Library see Requests, Calendar and Watched.
 struct RequestsHub: View {
     let canManage: Bool
     @AppStorage("downloadsPage") private var page = "downloads"
 
     private var pages: [(id: String, name: String)] {
-        canManage ? [("downloads", "Downloads"), ("requests", "Requests"), ("calendar", "Calendar")]
-            : [("requests", "Requests"), ("calendar", "Calendar")]
+        canManage ? [("downloads", "Downloads"), ("requests", "Requests"), ("calendar", "Calendar"), ("watched", "Watched")]
+            : [("requests", "Requests"), ("calendar", "Calendar"), ("watched", "Watched")]
     }
 
     /// The page to show: the saved one if this person has it, else the first (Downloads for a manager).
@@ -29,6 +30,7 @@ struct RequestsHub: View {
             switch shown.wrappedValue {
             case "downloads": DownloadsView()
             case "calendar": CalendarView()
+            case "watched": WatchedView()
             default: RequestsView()
             }
         }

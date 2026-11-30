@@ -430,6 +430,18 @@ final class ScreenTour: XCTestCase {
         launch(tab: "calendar")
         check(app.staticTexts["Coming up"].waitForExistence(timeout: 10), "saved tab calendar opens Calendar inside Downloads")
         shot("calendar")
+        // Watched (2026-11-30): everything watched to the end, newest first; an episode deleted from the PC the day
+        // after it was watched offers Download again (the PC's GET /watched/again).
+        launch(tab: "downloads", page: "watched")
+        check(app.staticTexts["S5 E2 \u{00B7} Madrigal"].waitForExistence(timeout: 10) && app.staticTexts["DELETED"].exists,
+              "Watched lists an episode deleted from the PC")
+        let again = app.buttons["downloadAgain"]
+        check(again.waitForExistence(timeout: 5) && app.buttons.matching(identifier: "downloadAgain").count == 1,
+              "only the deleted episode offers Download again (not the kept one, not the film)")
+        if focus(again, .down) { press(.select) } else { check(false, "Download again can take focus") }
+        check(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Searching for Breaking Bad S5 E2'")).firstMatch
+            .waitForExistence(timeout: 10), "Download again asks the PC and says it is searching")
+        shot("watched")
         launch(tab: "settings")
         shot("settings")
         press(.down, 6)

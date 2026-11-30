@@ -341,6 +341,7 @@ class Handler(BaseHTTPRequestHandler):
                  # (older than The Matrix, which stays the first Continue Watching card)
                  ep_id(5, 3): {"t": 1200.0, "duration": 2820.0, "at": 1795299500.0, "where": "apple-tv"}}
     cleared = {}
+    watched_again = None  # when the Watched page's Download again asked for Breaking Bad S5 E2
     cast = {"state": "idle", "film": None, "stalls": 0}
     played_here = False
     plays = []  # every /play asked (Release 3 checks: ask=1, where=, force=1 after Play here)
@@ -407,6 +408,27 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, episode_playlist(), "application/vnd.apple.mpegurl")
         if path.startswith("/ep/") and path.endswith(".ts"):
             return self._send(200, SEGMENT, "video/mp2t")
+        if path == "/watched/list":
+            # The PC's watched record (rtx-upscale-stream src/watched.py listing): newest first. Breaking Bad S5 E2 was
+            # deleted the day after (Download again), S5 E1 is still on the PC, Heat is a film (never deleted).
+            now = time.time()
+            items = [
+                {"key": "e:tmdb1396:s05e02", "kind": "episode", "title": "Breaking Bad S5 E2", "show": "Breaking Bad",
+                 "title_id": 7, "season": 5, "episode": 2, "name": "Madrigal", "item_id": 702, "last": now - 2 * 86400,
+                 "where": "apple-tv", "plays": 1, "kept": False, "on_pc": False, "can_get_again": True},
+                {"key": "m:heat|1995", "kind": "movie", "title": "Heat", "year": 1995, "last": now - 5 * 86400,
+                 "where": "iphone", "plays": 2, "kept": False, "on_pc": True, "can_get_again": False},
+                {"key": "e:tmdb1396:s05e01", "kind": "episode", "title": "Breaking Bad S5 E1", "show": "Breaking Bad",
+                 "title_id": 7, "season": 5, "episode": 1, "name": "Live Free or Die", "item_id": 701,
+                 "last": now - 9 * 86400, "where": "apple-tv", "plays": 1, "kept": True, "on_pc": True,
+                 "can_get_again": False},
+            ]
+            return self._send(200, {"items": items, "holyarrs_key": True})
+        if path == "/watched/again":
+            if q.get("key") != "e:tmdb1396:s05e02":
+                return self._send(404, {"error": "not in the watched record"})
+            Handler.watched_again = time.time()
+            return self._send(200, {"ok": True, "searching": True, "job_ids": [901]})
         if path == "/continue":
             # The PC's own Continue Watching (rtx-upscale-stream src/continuerow.py): episodes with their show.
             items = [{"kind": "episode", "title": "Breaking Bad", "subtitle": f"S5 E{n} \u00b7 Episode {n}",
