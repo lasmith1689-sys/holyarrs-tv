@@ -232,6 +232,7 @@ struct RootView: View {
                     if api.unreachable || wasAway != Away.shared.active { await api.restore() }
                     await rtx.refreshIfStale(maxAge: 30)
                     await PCHealth.shared.refresh(base: rtx.base)
+                    await AutoDelete.run(rtx: rtx, api: api)
                     #if os(iOS)
                     await OfflineStore.shared.resumeWanted(rtx: rtx.error == nil ? rtx.base : nil)
                     OfflineStore.shared.sweep()
@@ -250,6 +251,14 @@ struct RootView: View {
             }
         }
         .task(id: "\(sportarr.address)|\(sportarr.enabled)") { await sportarr.connect() }
+        .task(id: "\(rtx.address)|\(api.me?.name ?? "")") {
+            // Watched episodes due for the day-after delete (AutoDelete): once signed in, then every 30 minutes.
+            guard api.me != nil else { return }
+            while !Task.isCancelled {
+                await AutoDelete.run(rtx: rtx, api: api)
+                try? await Task.sleep(nanoseconds: 1_800_000_000_000)
+            }
+        }
     }
 }
 

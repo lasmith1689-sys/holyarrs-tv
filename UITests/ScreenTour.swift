@@ -433,11 +433,16 @@ final class ScreenTour: XCTestCase {
         // Watched (2026-11-30): everything watched to the end, newest first; an episode deleted from the PC the day
         // after it was watched offers Download again (the PC's GET /watched/again).
         launch(tab: "downloads", page: "watched")
-        check(app.staticTexts["S5 E2 \u{00B7} Madrigal"].waitForExistence(timeout: 10) && app.staticTexts["DELETED"].exists,
-              "Watched lists an episode deleted from the PC")
-        let again = app.buttons["downloadAgain"]
-        check(again.waitForExistence(timeout: 5) && app.buttons.matching(identifier: "downloadAgain").count == 1,
-              "only the deleted episode offers Download again (not the kept one, not the film)")
+        check(app.staticTexts["S5 E2 \u{00B7} Madrigal"].waitForExistence(timeout: 10) && app.staticTexts["S5 E6 \u{00B7} Buyout"].exists,
+              "Watched lists the episodes watched to the end")
+        // S5 E6 was due for the day-after delete: an earlier launch deleted it with its own HolyArrs sign-in
+        // (Sources/AutoDelete.swift; the stand-in takes only the exact delete) and told the PC, which now shows it gone.
+        check(app.staticTexts.matching(NSPredicate(format: "label == 'DELETED'")).count == 2,
+              "the app deleted the episode due for the day-after delete, and the PC shows it gone")
+        let again = app.buttons["downloadAgain-e:tmdb1396:s05e02"]
+        check(again.waitForExistence(timeout: 5)
+              && app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'downloadAgain-'")).count == 2,
+              "only the deleted episodes offer Download again (not the kept one, not the film)")
         if focus(again, .down) { press(.select) } else { check(false, "Download again can take focus") }
         check(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Searching for Breaking Bad S5 E2'")).firstMatch
             .waitForExistence(timeout: 10), "Download again asks the PC and says it is searching")

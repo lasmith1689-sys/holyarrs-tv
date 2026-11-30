@@ -2,7 +2,8 @@ import SwiftUI
 
 /// What Luke watched to the end, kept for good (the PC's GET /watched/list, 2026-11-30: "keep a record of what I've
 /// watched so I can redownload later"). Newest first; a title the PC no longer has (an episode deleted the day
-/// after it was watched) can be asked for again: GET /watched/again?key= has HolyArrs want it and search now.
+/// after it was watched) can be asked for again, with this screen's HolyArrs sign-in: the episode is kept up to date
+/// again (PUT /episodes/{id}) and searched for now (POST /titles/{id}/search {item_id}); a film's title is searched.
 struct WatchedItem: Identifiable, Hashable {
     let id: String  // the PC's identity for it ("e:tmdb1396:s05e03", "m:heat|1995"): what it is, not which file
     let kind: String
@@ -18,10 +19,14 @@ struct WatchedItem: Identifiable, Hashable {
     let kept: Bool
     let onPC: Bool
     let canGetAgain: Bool
+    let titleId: Int?  // HolyArrs' title and, for an episode, its item (the ids HolyArrs' API takes)
+    let itemId: Int?
 
     init?(_ j: JSON) {
         guard let key = j["key"].string else { return nil }
         id = key
+        titleId = j["title_id"].int
+        itemId = j["item_id"].int
         kind = j["kind"].string ?? "movie"
         show = j["show"].string
         season = j["season"].int
@@ -34,7 +39,7 @@ struct WatchedItem: Identifiable, Hashable {
         place = WatchedItem.screen(j["where"].string ?? "")
         kept = j["kept"].bool
         onPC = j["on_pc"].bool
-        canGetAgain = j["can_get_again"].bool
+        canGetAgain = j["can_get_again"].bool && titleId != nil && (kind != "episode" || itemId != nil)
     }
 
     var isEpisode: Bool { kind == "episode" }
@@ -84,6 +89,7 @@ struct WatchedItem: Identifiable, Hashable {
 
 struct WatchedView: View {
     @EnvironmentObject private var rtx: RTXServer
+    @EnvironmentObject private var api: HolyArrs
     @State private var items: [WatchedItem] = []
     @State private var loading = true
     @State private var error: String?
@@ -155,16 +161,22 @@ struct WatchedView: View {
     }
 
     private func getAgain(_ item: WatchedItem) async {
-        guard let base = rtx.base else { note = "The PC isn't answering."; return }
+        guard let title = item.titleId else { note = "HolyArrs doesn't know this one."; return }
         do {
-            _ = try await RTXAPI(base: base, quick: true).get("watched/again", [URLQueryItem(name: "key", value: item.id)])
+            if item.isEpisode, let episode = item.itemId {
+                // The day-after delete stopped keeping it up to date: keep it again, then search for it now.
+                _ = try await api.put("episodes/\(episode)", ["keep_up_to_date": true])
+                _ = try await api.post("titles/\(title)/search", ["item_id": episode])
+            } else {
+                _ = try await api.post("titles/\(title)/search", [:])
+            }
             asked.insert(item.id)
             let what = [item.heading, item.isEpisode ? item.season.map { "S\($0) E\(item.episode ?? 0)" } : nil]
                 .compactMap { $0 }.joined(separator: " ")
             note = "Searching for \(what). It shows in Downloads when HolyArrs finds a copy."
         } catch APIError.server(let code, let body) {
             let why = (try? JSON.parse(Data(body.utf8)))?["error"].string ?? body
-            note = code == 503 ? "Download again isn't set up on the PC yet." : "Couldn't ask for it: \(why)"
+            note = code == 403 ? "Only someone who manages the Library can ask for it again." : "Couldn't ask for it: \(why)"
         } catch {
             note = "Couldn't ask for it: \(error.localizedDescription)"
         }
@@ -188,7 +200,7 @@ struct WatchedRow: View {
                 Badge(text: asked ? "SEARCHING" : item.status)
                 if item.canGetAgain && !asked {
                     Button(action: getAgain) { Label("Download again", systemImage: "arrow.down.circle") }
-                        .accessibilityIdentifier("downloadAgain")
+                        .accessibilityIdentifier("downloadAgain-\(item.id)")
                 }
             }
         }

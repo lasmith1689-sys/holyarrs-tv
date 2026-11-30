@@ -341,7 +341,9 @@ class Handler(BaseHTTPRequestHandler):
                  # (older than The Matrix, which stays the first Continue Watching card)
                  ep_id(5, 3): {"t": 1200.0, "duration": 2820.0, "at": 1795299500.0, "where": "apple-tv"}}
     cleared = {}
-    watched_again = None  # when the Watched page's Download again asked for Breaking Bad S5 E2
+    holyarrs_deleted = set()  # item ids deleted through HolyArrs' POST /titles/{id}/delete (AutoDelete)
+    app_deleted = set()  # watched keys the app reported deleted (GET /autodelete/done ok=1)
+    wanted_again = set()  # item ids kept up to date again (Download again's PUT /episodes/{id})
     cast = {"state": "idle", "film": None, "stalls": 0}
     played_here = False
     plays = []  # every /play asked (Release 3 checks: ask=1, where=, force=1 after Play here)
@@ -412,7 +414,11 @@ class Handler(BaseHTTPRequestHandler):
             # The PC's watched record (rtx-upscale-stream src/watched.py listing): newest first. Breaking Bad S5 E2 was
             # deleted the day after (Download again), S5 E1 is still on the PC, Heat is a film (never deleted).
             now = time.time()
+            gone6 = "e:tmdb1396:s05e06" in Handler.app_deleted  # deleted by the app (AutoDelete) and reported back
             items = [
+                {"key": "e:tmdb1396:s05e06", "kind": "episode", "title": "Breaking Bad S5 E6", "show": "Breaking Bad",
+                 "title_id": 7, "season": 5, "episode": 6, "name": "Buyout", "item_id": 706, "last": now - 1.5 * 86400,
+                 "where": "iphone", "plays": 1, "kept": False, "on_pc": not gone6, "can_get_again": gone6},
                 {"key": "e:tmdb1396:s05e02", "kind": "episode", "title": "Breaking Bad S5 E2", "show": "Breaking Bad",
                  "title_id": 7, "season": 5, "episode": 2, "name": "Madrigal", "item_id": 702, "last": now - 2 * 86400,
                  "where": "apple-tv", "plays": 1, "kept": False, "on_pc": False, "can_get_again": True},
@@ -424,11 +430,18 @@ class Handler(BaseHTTPRequestHandler):
                  "can_get_again": False},
             ]
             return self._send(200, {"items": items, "holyarrs_key": True})
-        if path == "/watched/again":
-            if q.get("key") != "e:tmdb1396:s05e02":
-                return self._send(404, {"error": "not in the watched record"})
-            Handler.watched_again = time.time()
-            return self._send(200, {"ok": True, "searching": True, "job_ids": [901]})
+        if path == "/autodelete/due":
+            # rtx-upscale-stream autodelete.for_apps: Breaking Bad S5 E6 (watched a day and a half ago) until the app
+            # has deleted it in HolyArrs and said so.
+            due = [] if "e:tmdb1396:s05e06" in Handler.app_deleted else [
+                {"key": "e:tmdb1396:s05e06", "label": "Breaking Bad S5 E6", "title_id": 7, "item_id": 706}]
+            return self._send(200, {"items": due, "mode": "on"})
+        if path == "/autodelete/done":
+            if q.get("key") != "e:tmdb1396:s05e06":
+                return self._send(404, {"ok": False})
+            if q.get("ok") == "1" and 706 in Handler.holyarrs_deleted:  # only after the real HolyArrs call
+                Handler.app_deleted.add(q["key"])
+            return self._send(200, {"ok": True})
         if path == "/continue":
             # The PC's own Continue Watching (rtx-upscale-stream src/continuerow.py): episodes with their show.
             items = [{"kind": "episode", "title": "Breaking Bad", "subtitle": f"S5 E{n} \u00b7 Episode {n}",
@@ -658,6 +671,25 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(201, {"already": False, "joined": False, "ask": {"id": 99, "state": "approved", "state_label": "Approved", "name": "Asked title"}})
             if p.endswith("/follow"):
                 return self._send(200, {"following": self.command == "PUT"})
+            # The day-after delete (Sources/AutoDelete.swift) and Download again (Sources/WatchedView.swift): only the
+            # exact requests HolyArrs 1.2.0 takes are accepted, so a wrong body fails the tour.
+            if p == "titles/7/delete" and self.command == "POST":
+                if body == {"episode_ids": [706], "delete_files": True, "apply": True}:
+                    Handler.holyarrs_deleted.add(706)
+                    return self._send(200, {"title_id": 7, "name": "Breaking Bad", "scope": "episodes", "episodes": ["S05E06"],
+                                            "applied": True, "holding_days": 7, "kept": [],
+                                            "held": [{"path": "Breaking Bad/Season 5/Breaking Bad - S05E06 - Buyout.mkv",
+                                                      "why": "goes to the holding folder for 7 days"}]})
+                return self._send(400, {"error": f"unexpected delete body {body}"})
+            if p == "episodes/702" and self.command == "PUT":
+                if body == {"keep_up_to_date": True}:
+                    Handler.wanted_again.add(702)
+                    return self._send(200, {"id": 702, "keep_up_to_date": True})
+                return self._send(400, {"error": f"unexpected episode body {body}"})
+            if p == "titles/7/search" and self.command == "POST":
+                if body == {"item_id": 702} and 702 in Handler.wanted_again:
+                    return self._send(202, {"job_ids": [901]})
+                return self._send(400, {"error": f"unexpected search {body} (kept up to date first: {702 in Handler.wanted_again})"})
             return self._send(200, {"ok": True})
 
         if p == "asks/limit":
