@@ -21,20 +21,25 @@ enum AutoDelete {
         let pc = RTXAPI(base: base, quick: true)
         guard let due = try? await pc.get("autodelete/due") else { return }
         for item in due["items"].array {
-            guard let key = item["key"].string, let title = item["title_id"].int, let episode = item["item_id"].int else { continue }
+            guard let key = item["key"].string, let token = item["token"].string,
+                  let title = item["title_id"].int, let episode = item["item_id"].int else { continue }
             var ok = false
             var detail = ""
             do {
                 let r = try await api.post("titles/\(title)/delete",
                                            ["episode_ids": [episode], "delete_files": true, "apply": true])
-                ok = true
                 let held = r["held"].array.compactMap { $0["path"].string }
-                detail = held.isEmpty ? "nothing to hold (no file HolyArrs imported)" : "held 7 days: " + held.joined(separator: "; ")
+                // Nothing held means the file stays (HolyArrs didn't import it): a failure, so the PC backs off and
+                // stops after five tries instead of handing it out every hour (audit 2026-11-30b).
+                ok = !held.isEmpty
+                detail = ok ? "held 7 days: " + held.joined(separator: "; ")
+                    : "HolyArrs held nothing (a file it didn't import is never touched)"
             } catch {
                 detail = error.localizedDescription
             }
             _ = try? await pc.get("autodelete/done", [
-                URLQueryItem(name: "key", value: key), URLQueryItem(name: "ok", value: ok ? "1" : "0"),
+                URLQueryItem(name: "key", value: key), URLQueryItem(name: "token", value: token),
+                URLQueryItem(name: "ok", value: ok ? "1" : "0"),
                 URLQueryItem(name: "detail", value: String(detail.prefix(300))),
                 URLQueryItem(name: "who", value: UIDevice.current.name)])
         }

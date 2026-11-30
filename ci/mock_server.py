@@ -344,6 +344,7 @@ class Handler(BaseHTTPRequestHandler):
     holyarrs_deleted = set()  # item ids deleted through HolyArrs' POST /titles/{id}/delete (AutoDelete)
     app_deleted = set()  # watched keys the app reported deleted (GET /autodelete/done ok=1)
     wanted_again = set()  # item ids kept up to date again (Download again's PUT /episodes/{id})
+    fetched = set()  # watched keys the app told the PC it downloaded again (GET /watched/fetched)
     cast = {"state": "idle", "film": None, "stalls": 0}
     played_here = False
     plays = []  # every /play asked (Release 3 checks: ask=1, where=, force=1 after Play here)
@@ -434,14 +435,20 @@ class Handler(BaseHTTPRequestHandler):
             # rtx-upscale-stream autodelete.for_apps: Breaking Bad S5 E6 (watched a day and a half ago) until the app
             # has deleted it in HolyArrs and said so.
             due = [] if "e:tmdb1396:s05e06" in Handler.app_deleted else [
-                {"key": "e:tmdb1396:s05e06", "label": "Breaking Bad S5 E6", "title_id": 7, "item_id": 706}]
+                {"key": "e:tmdb1396:s05e06", "label": "Breaking Bad S5 E6", "title_id": 7, "item_id": 706,
+                 "token": "tok-s05e06"}]
             return self._send(200, {"items": due, "mode": "on"})
         if path == "/autodelete/done":
             if q.get("key") != "e:tmdb1396:s05e06":
-                return self._send(404, {"ok": False})
+                return self._send(404, {"result": "unknown"})
+            if q.get("token") != "tok-s05e06":  # the PC ignores a report without the token it handed out
+                return self._send(403, {"result": "bad token"})
             if q.get("ok") == "1" and 706 in Handler.holyarrs_deleted:  # only after the real HolyArrs call
                 Handler.app_deleted.add(q["key"])
-            return self._send(200, {"ok": True})
+            return self._send(200, {"result": "ok"})
+        if path == "/watched/fetched":
+            Handler.fetched.add(q.get("key", ""))
+            return self._send(200, {})
         if path == "/continue":
             # The PC's own Continue Watching (rtx-upscale-stream src/continuerow.py): episodes with their show.
             items = [{"kind": "episode", "title": "Breaking Bad", "subtitle": f"S5 E{n} \u00b7 Episode {n}",

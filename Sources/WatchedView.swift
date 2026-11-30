@@ -170,6 +170,10 @@ struct WatchedView: View {
             } else {
                 _ = try await api.post("titles/\(title)/search", [:])
             }
+            // The PC never gives the new copy to the day-after delete until it is watched to the end again.
+            if let base = rtx.base {
+                _ = try? await RTXAPI(base: base, quick: true).get("watched/fetched", [URLQueryItem(name: "key", value: item.id)])
+            }
             asked.insert(item.id)
             let what = [item.heading, item.isEpisode ? item.season.map { "S\($0) E\(item.episode ?? 0)" } : nil]
                 .compactMap { $0 }.joined(separator: " ")
