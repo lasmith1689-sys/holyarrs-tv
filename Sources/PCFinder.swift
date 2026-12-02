@@ -21,6 +21,9 @@ enum PCFinder {
             // Only a saved private IP address can go stale this way (not a name, not this machine in the screen check).
             guard let home = rtx.homeBase, let oldHost = home.host, PCAddress.isPrivate(oldHost),
                   let saved = PCAddress.prefix(of: oldHost) else { return false }
+            // On cellular (no Wi-Fi or Ethernet address) there is no home network to look over: go straight to the
+            // away check instead of waiting on the home address and the PC's local name (2026-12-02).
+            guard localPrefix() != nil else { return false }
             if await Away.answers(home, timeout: 3) { return false }
             let port = home.port ?? 8787
             // By name first: the PC announces afterglow-pc.local (2026-11-28), so no sweep is needed.

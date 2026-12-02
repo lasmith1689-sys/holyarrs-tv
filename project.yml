@@ -33,6 +33,13 @@ targets:
         NSAppTransportSecurity:
           NSAllowsArbitraryLoads: true
           NSAllowsLocalNetworking: true
+          # Away from home the PC is reached by its Tailscale name (Away.swift). NSAllowsLocalNetworking makes
+          # iOS ignore NSAllowsArbitraryLoads, so plain HTTP to a full domain name needs its own exception
+          # (2026-12-02: the app never reached the PC on cellular).
+          NSExceptionDomains:
+            ts.net:
+              NSIncludesSubdomains: true
+              NSExceptionAllowsInsecureHTTPLoads: true
         NSLocalNetworkUsageDescription: Connects to HolyArrs and the RTX 4K server on your PC.
         ITSAppUsesNonExemptEncryption: false
         # Top Shelf cards open afterglow://play?id=... (a film or episode) or afterglow://od?... (On Demand).
@@ -72,6 +79,13 @@ targets:
         NSAppTransportSecurity:
           NSAllowsArbitraryLoads: true
           NSAllowsLocalNetworking: true
+          # Away from home the PC is reached by its Tailscale name (Away.swift). NSAllowsLocalNetworking makes
+          # iOS ignore NSAllowsArbitraryLoads, so plain HTTP to a full domain name needs its own exception
+          # (2026-12-02: the app never reached the PC on cellular).
+          NSExceptionDomains:
+            ts.net:
+              NSIncludesSubdomains: true
+              NSExceptionAllowsInsecureHTTPLoads: true
         NSLocalNetworkUsageDescription: Shows Continue Watching from the RTX 4K server on your PC.
     settings:
       base:
@@ -117,6 +131,13 @@ targets:
         NSAppTransportSecurity:
           NSAllowsArbitraryLoads: true
           NSAllowsLocalNetworking: true
+          # Away from home the PC is reached by its Tailscale name (Away.swift). NSAllowsLocalNetworking makes
+          # iOS ignore NSAllowsArbitraryLoads, so plain HTTP to a full domain name needs its own exception
+          # (2026-12-02: the app never reached the PC on cellular).
+          NSExceptionDomains:
+            ts.net:
+              NSIncludesSubdomains: true
+              NSExceptionAllowsInsecureHTTPLoads: true
         NSLocalNetworkUsageDescription: Connects to HolyArrs, Sportarr and the RTX 4K server on your PC.
         # Keeps an AirPlay cast to an Apple TV going while the phone is locked; fetch: the PC watchdog's alerts
         # (background app refresh, task afterglow.health).

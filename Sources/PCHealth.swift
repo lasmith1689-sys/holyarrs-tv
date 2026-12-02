@@ -147,7 +147,7 @@ enum HealthAlerts {
         guard let home = URL(string: address.trimmingCharacters(in: .whitespacesAndNewlines)), home.host != nil else { return }
         let q = PCHealth.query()
         var j = try? await RTXAPI(base: home, quick: true).get("health", q)
-        if j == nil { j = try? await RTXAPI(base: Away.swap(home, host: Away.shared.host), quick: true).get("health", q) }
+        if j == nil { j = try? await RTXAPI(base: Away.swap(home, host: Away.shared.effectiveHost), quick: true).get("health", q) }
         guard let j else { return }
         PCHealth.shared.apply(j)
         let new = unseen(j)
