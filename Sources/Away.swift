@@ -17,7 +17,10 @@ final class Away: ObservableObject {
     /// The home address didn't answer and the Tailscale name did: every base below uses the Tailscale name.
     @Published private(set) var active = false
     @Published var host: String {
-        didSet { UserDefaults.standard.set(host, forKey: "awayHost") }
+        didSet {
+            UserDefaults.standard.set(host, forKey: "awayHost")
+            reached = nil  // a host set by hand is tried first again
+        }
     }
     /// The Tailscale host that answered last (the name, or the address when the name doesn't resolve).
     @Published private(set) var reached: String?
@@ -67,7 +70,7 @@ final class Away: ObservableObject {
                 return  // `away` is cancelled as the scope ends
             }
             if let h = await away {
-                Away.carryCookies(from: home, to: h)
+                for c in hosts { Away.carryCookies(from: home, to: c) }  // the name or the address may answer next time
                 self.reached = h
                 self.active = true
             } else {
@@ -93,17 +96,21 @@ final class Away: ObservableObject {
     /// The first of `hosts` at which `home`'s port answers, or nil.
     nonisolated static func firstAnswering(_ home: URL, hosts: [String], timeout: TimeInterval) async -> String? {
         guard !hosts.isEmpty else { return nil }
-        return await withTaskGroup(of: String?.self) { group in
+        return await withTaskGroup(of: (String, Bool).self) { group in
             for h in hosts {
-                group.addTask { await answers(swap(home, host: h), timeout: timeout) ? h : nil }
+                group.addTask { (h, await answers(swap(home, host: h), timeout: timeout)) }
             }
-            var found: [String] = []
-            for await h in group {
-                if let h { found.append(h) }
-                if found.contains(hosts[0]) { break }  // the preferred host answered: no need to wait for the rest
+            // Results come back as (host, answered); the earliest host in order that answered wins as soon as every
+            // host before it has failed, so a hanging name doesn't hold up an address that already answered.
+            var done: [String: Bool] = [:]
+            for await (h, ok) in group {
+                done[h] = ok
+                for c in hosts {
+                    guard let r = done[c] else { break }  // still waiting on a host that comes first
+                    if r { group.cancelAll(); return c }
+                }
             }
-            group.cancelAll()
-            return hosts.first(where: found.contains)
+            return nil
         }
     }
 
