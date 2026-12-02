@@ -33,10 +33,14 @@ final class Away: ObservableObject {
     /// The host away requests go to.
     var effectiveHost: String { reached ?? host }
 
-    /// The hosts to try away from home, in order: the one set (the name by default), then the Tailscale address.
+    /// The hosts to try away from home, in order. By default the PC's Tailscale address first, then its name:
+    /// HolyArrs refuses sign-in and every change through a host name it hasn't been told about ("Saving is blocked
+    /// because HolyArrs doesn't know the name ...", 2026-12-02) but takes the address. A host set by hand comes first.
     var candidates: [String] {
         var out: [String] = []
-        for h in [host, Away.fallbackIP] {
+        let order = host.trimmingCharacters(in: .whitespacesAndNewlines) == Away.defaultHost
+            ? [Away.fallbackIP, host] : [host, Away.fallbackIP]
+        for h in order {
             let t = h.trimmingCharacters(in: .whitespacesAndNewlines)
             if !t.isEmpty, !out.contains(t) { out.append(t) }
         }
