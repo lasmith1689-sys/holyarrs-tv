@@ -233,6 +233,7 @@ struct RootView: View {
                     await rtx.refreshIfStale(maxAge: 30)
                     await PCHealth.shared.refresh(base: rtx.base)
                     await AutoDelete.run(rtx: rtx, api: api)
+                    await SpaceKeeper.run(rtx: rtx, api: api)  // stuck automatic upgrades (space keeper)
                     #if os(iOS)
                     await OfflineStore.shared.resumeWanted(rtx: rtx.error == nil ? rtx.base : nil)
                     OfflineStore.shared.sweep()
@@ -256,6 +257,7 @@ struct RootView: View {
             guard api.me != nil else { return }
             while !Task.isCancelled {
                 await AutoDelete.run(rtx: rtx, api: api)
+                await SpaceKeeper.run(rtx: rtx, api: api)  // stuck automatic upgrades (space keeper)
                 try? await Task.sleep(nanoseconds: 1_800_000_000_000)
             }
         }

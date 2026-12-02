@@ -573,6 +573,22 @@ final class PhoneTour: XCTestCase {
         check(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Searching for Breaking Bad S5 E2'")).firstMatch
             .waitForExistence(timeout: 10), "Download again asks the PC and says it is searching")
         shot("watched")
+        // Storage (space keeper, 2026-12-02): the PC's drives, what it cleared, Spider-Man's stuck automatic upgrade
+        // stopped by an earlier launch with this app's HolyArrs sign-in (Sources/SpaceKeeper.swift; the stand-in takes
+        // only the exact decide and remove), and Move to D: for a big film after a confirmation.
+        launch(tab: "downloads", page: "storage")
+        check(app.descendants(matching: .any).matching(identifier: "driveRow").firstMatch.waitForExistence(timeout: 10)
+              && app.descendants(matching: .any).matching(identifier: "driveRow").count == 3, "Storage lists the PC's three drives")
+        check(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Stopped 1 stuck upgrade'")).firstMatch
+            .waitForExistence(timeout: 10), "the app stopped the stuck automatic upgrade and the PC lists it")
+        let move = app.buttons["moveToD-195"]
+        check(move.waitForExistence(timeout: 5), "a big film on G: offers Move to D:")
+        if move.exists && move.isHittable { move.tap() } else { check(false, "Move to D: can be tapped") }
+        let confirm = app.buttons["Move to D:"].firstMatch
+        if confirm.waitForExistence(timeout: 5) { confirm.tap() } else { check(false, "Move to D: asks first") }
+        check(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Moving The Odyssey to D:'")).firstMatch
+            .waitForExistence(timeout: 10), "Move to D: asks HolyArrs to move it and says so")
+        shot("storage")
         // Settings was a tab: a saved "settings" opens it on Home. Back on Home, the gear opens it.
         launch(tab: "settings")
         let settingsBar = app.navigationBars["Settings"]

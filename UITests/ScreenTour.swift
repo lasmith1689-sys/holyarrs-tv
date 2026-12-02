@@ -447,6 +447,14 @@ final class ScreenTour: XCTestCase {
         check(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Searching for Breaking Bad S5 E2'")).firstMatch
             .waitForExistence(timeout: 10), "Download again asks the PC and says it is searching")
         shot("watched")
+        // Storage (space keeper, 2026-12-02): drives, the stuck upgrade an earlier launch stopped, Move to D: offered.
+        launch(tab: "downloads", page: "storage")
+        check(app.descendants(matching: .any).matching(identifier: "driveRow").firstMatch.waitForExistence(timeout: 10),
+              "Storage lists the PC's drives")
+        check(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Stopped 1 stuck upgrade'")).firstMatch
+            .waitForExistence(timeout: 10), "the app stopped the stuck automatic upgrade and the PC lists it")
+        check(app.buttons["moveToD-195"].waitForExistence(timeout: 5), "a big film on G: offers Move to D:")
+        shot("storage")
         launch(tab: "settings")
         shot("settings")
         press(.down, 6)

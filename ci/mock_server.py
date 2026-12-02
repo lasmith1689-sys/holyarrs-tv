@@ -345,6 +345,10 @@ class Handler(BaseHTTPRequestHandler):
     app_deleted = set()  # watched keys the app reported deleted (GET /autodelete/done ok=1)
     wanted_again = set()  # item ids kept up to date again (Download again's PUT /episodes/{id})
     fetched = set()  # watched keys the app told the PC it downloaded again (GET /watched/fetched)
+    ha_stopped = set()  # slots whose decision the app answered "stop" (SpaceKeeper)
+    ha_removed = set()  # downloads the app removed with their files (SpaceKeeper)
+    space_stopped = set()  # slots the app reported stopped (GET /space/done ok=1)
+    moving = set()  # titles the Storage page asked HolyArrs to move to D:
     cast = {"state": "idle", "film": None, "stalls": 0}
     played_here = False
     plays = []  # every /play asked (Release 3 checks: ask=1, where=, force=1 after Play here)
@@ -445,6 +449,36 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(403, {"result": "bad token"})
             if q.get("ok") == "1" and 706 in Handler.holyarrs_deleted:  # only after the real HolyArrs call
                 Handler.app_deleted.add(q["key"])
+            return self._send(200, {"result": "ok"})
+        if path == "/space":
+            # rtx-upscale-stream spacekeeper.summary
+            stopped = [{"slot": 194, "title": "Spider-Man: Brand New Day", "at": time.time() - 60}] \
+                if 194 in Handler.space_stopped else []
+            return self._send(200, {
+                "drives": [{"drive": "G:", "what": "SSD: 4K films and TV, recordings", "free_gb": 236, "total_gb": 2000, "warn_gb": 100},
+                           {"drive": "D:", "what": "hard drive: 1080p films, TV, backups", "free_gb": 613, "total_gb": 2000, "warn_gb": 50},
+                           {"drive": "C:", "what": "system, HolyArrs", "free_gb": 15, "total_gb": 999, "warn_gb": 20}],
+                "min_free_gb": 150, "recordings_gb": 70.4, "move_to": {"library_folder_id": 1, "path": "D:\\Movies"},
+                "swept_week": [{"name": "Once.Upon.a.Time.in.Hollywood.2019", "gb": 12.5, "at": time.time() - 3600}],
+                "swept_week_gb": 12.5, "held_gb": 12.5, "hold_days": 3, "upgrades_waiting_for_room": [],
+                "stopped_week": stopped,
+                "biggest_films": [{"title_id": 194, "version_id": 194, "title": "Spider-Man: Brand New Day", "year": 2026, "gb": 91.8, "resolution": 2160, "rules": "Best"},
+                                  {"title_id": 195, "version_id": 196, "title": "The Odyssey", "year": 2026, "gb": 88.2, "resolution": 2160, "rules": "Best"}],
+                "last_run": time.time() - 600, "error": None})
+        if path == "/space/stuck":
+            # spacekeeper.for_apps: Spider-Man's automatic upgrade, stuck at "needs a decision" for a day
+            stuck = [] if 194 in Handler.space_stopped else [
+                {"slot_id": 194, "title_id": 194, "version_id": 194, "download_id": 49, "title": "Spider-Man: Brand New Day",
+                 "year": 2026, "release": "Spider-Man.Brand.New.Day.2026.2160p.UHD.BluRay.H265-WOU", "gb": 70.0,
+                 "reason": "the new edition differs from the copy in place", "token": "tok-194"}]
+            return self._send(200, {"items": stuck})
+        if path == "/space/done":
+            if q.get("slot") != "194":
+                return self._send(404, {"result": "unknown"})
+            if q.get("token") != "tok-194":
+                return self._send(403, {"result": "bad token"})
+            if q.get("ok") == "1" and 194 in Handler.ha_stopped and 49 in Handler.ha_removed:  # only after the real calls
+                Handler.space_stopped.add(194)
             return self._send(200, {"result": "ok"})
         if path == "/watched/fetched":
             Handler.fetched.add(q.get("key", ""))
@@ -680,6 +714,22 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, {"following": self.command == "PUT"})
             # The day-after delete (Sources/AutoDelete.swift) and Download again (Sources/WatchedView.swift): only the
             # exact requests HolyArrs 1.2.0 takes are accepted, so a wrong body fails the tour.
+            # Space keeper (Sources/SpaceKeeper.swift, StorageView.swift): only the exact requests HolyArrs 1.2.0 takes.
+            if p == "needs-decision/194/decide" and self.command == "POST":
+                if body == {"action": "stop"}:
+                    Handler.ha_stopped.add(194)
+                    return self._send(200, {"action": "stop", "state": "better_wanted", "stopped": 1})
+                return self._send(400, {"error": f"unexpected decide body {body}"})
+            if p == "downloads/49/remove" and self.command == "POST":
+                if body == {"delete_files": True, "turn_down": True, "search_again": False}:
+                    Handler.ha_removed.add(49)
+                    return self._send(200, {"removed": True})
+                return self._send(400, {"error": f"unexpected remove body {body}"})
+            if p == "titles/195/move" and self.command == "POST":
+                if body == {"library_folder_id": 1, "apply": True}:
+                    Handler.moving.add(195)
+                    return self._send(202, {"job_id": 950})
+                return self._send(400, {"error": f"unexpected move body {body}"})
             if p == "titles/7/delete" and self.command == "POST":
                 if body == {"episode_ids": [706], "delete_files": True, "apply": True}:
                     Handler.holyarrs_deleted.add(706)
