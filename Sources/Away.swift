@@ -74,7 +74,8 @@ final class Away: ObservableObject {
                 return  // `away` is cancelled as the scope ends
             }
             if let h = await away {
-                for c in hosts { Away.carryCookies(from: home, to: c) }  // the name or the address may answer next time
+                // The newest sign-in on every address (SessionKeep.swift): the one already on this address, else the saved one
+                SessionKeep.restore(home: home, current: Away.swap(home, host: h))
                 self.reached = h
                 self.active = true
             } else {
@@ -83,18 +84,6 @@ final class Away: ObservableObject {
         }
         checking = task
         await task.value
-    }
-
-    /// HolyArrs' sign-in cookie belongs to the home address; the same PC by its Tailscale host gets a copy, so being
-    /// away doesn't mean signing in again (Luke signs in with Plex, there is no saved password to fall back on).
-    static func carryCookies(from home: URL, to host: String) {
-        let store = HTTPCookieStorage.shared
-        for c in store.cookies(for: home) ?? [] {  // the home copy is the current one: it replaces an older copy
-            var p: [HTTPCookiePropertyKey: Any] = [.domain: host, .path: c.path, .name: c.name, .value: c.value]
-            if let e = c.expiresDate { p[.expires] = e }
-            if c.isSecure { p[.secure] = "TRUE" }
-            if let copy = HTTPCookie(properties: p) { store.setCookie(copy) }
-        }
     }
 
     /// The first of `hosts` at which `home`'s port answers, or nil.

@@ -64,6 +64,7 @@ final class HolyArrs: ObservableObject {
     func restore() async {
         checking = true
         defer { checking = false }
+        SessionKeep.restore(home: homeBase, current: base)  // one sign-in on every address HolyArrs answers at
         if await loadMe() { return }
         // The simulator screen check signs in to its stand-in server with a launch argument
         // (-testSignIn name:password). Only honoured for a server on this machine.
@@ -171,6 +172,7 @@ final class HolyArrs: ObservableObject {
         _ = try? await post("auth/logout")
         Keychain.clear()
         if let base { HTTPCookieStorage.shared.cookies(for: base)?.forEach { HTTPCookieStorage.shared.deleteCookie($0) } }
+        SessionKeep.forget(home: homeBase)
         csrf = ""
         me = nil
         Me.lastSignedIn = nil
@@ -212,8 +214,13 @@ final class HolyArrs: ObservableObject {
             req.setValue("application/json", forHTTPHeaderField: "Content-Type")
         }
         if method != "GET", sendCSRF, !csrf.isEmpty { req.setValue(csrf, forHTTPHeaderField: "X-CSRF-Token") }
+        let sent = SessionKeep.cookie(on: url)?.value
         let (data, response) = try await session.data(for: req)
         let code = (response as? HTTPURLResponse)?.statusCode ?? 0
+        SessionKeep.adopt(from: url, home: homeBase)  // HolyArrs renews the cookie hourly: keep the newest everywhere
+        if code == 401, let sent, SessionKeep.load()?.value == sent {
+            SessionKeep.forget(home: homeBase)  // HolyArrs ended this session (7 days unused, 30 days in all)
+        }
         if code == 401, path != "auth/me", path != "auth/login" {
             // The session ended (7 days idle). Sign in again once with the saved password, then repeat the call.
             if !retried, let saved = Keychain.load(), (try? await signIn(name: saved.name, password: saved.password, remember: true)) != nil {
