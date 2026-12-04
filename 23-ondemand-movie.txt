@@ -1,0 +1,72 @@
+Optional(Attributes: Application, 0x112c86800, pid: 20292, label: 'Afterglow'
+Element subtree:
+ →Application, 0x112c86800, pid: 20292, label: 'Afterglow'
+    Window (Main), 0x112c863e0, {{0.0, 0.0}, {1920.0, 1080.0}}
+      Other, 0x112c878e0, {{0.0, 0.0}, {1920.0, 1080.0}}
+        Other, 0x112c87a00, {{0.0, 0.0}, {1920.0, 1080.0}}
+          Other, 0x112c85ba0, {{0.0, 0.0}, {1920.0, 1080.0}}
+            Other, 0x112c85fc0, {{0.0, 0.0}, {1920.0, 1080.0}}
+              Image, 0x112c87b20, {{980.0, -170.0}, {940.0, 640.0}}, label: 'Rays'
+              Other, 0x112c87c40, {{0.0, 0.0}, {1920.0, 1080.0}}
+                Other, 0x112c87d60, {{0.0, 0.0}, {1920.0, 1080.0}}
+                  Other, 0x112c87e80, {{0.0, 0.0}, {1920.0, 1080.0}}
+                    Other, 0x112c87fa0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                      Other, 0x112c880c0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                        Other, 0x112c881e0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                          Other, 0x112c88300, {{0.0, 0.0}, {1920.0, 1080.0}}
+                            Other, 0x112c88420, {{0.0, 0.0}, {1920.0, 1080.0}}
+                              Other, 0x112c88540, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                Other, 0x112c88660, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                  Other, 0x112c88780, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                    Image, 0x112c888a0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                    ScrollView, 0x112c889c0, {{100.0, 0.0}, {1720.0, 1080.0}}
+                                      Other, 0x112c88ae0, {{100.0, 157.0}, {1720.0, 760.0}}
+                                        StaticText, 0x112c88c00, {{640.0, 237.0}, {382.0, 77.0}}, label: 'The Odyssey'
+                                        StaticText, 0x112c88d20, {{640.0, 338.0}, {497.0, 32.0}}, label: '2026  ·  2h 52m  ·  Adventure, Drama  ·  ★ 7.1'
+                                        StaticText, 0x112c88e40, {{639.0, 393.0}, {112.0, 34.0}}, label: 'IMDb rating 8.7'
+                                        StaticText, 0x112c88f60, {{640.0, 450.0}, {672.0, 32.0}}, label: 'Odysseus makes the long journey home after the Trojan War.'
+                                        StaticText, 0x112c89080, {{640.0, 506.0}, {246.0, 27.0}}, label: 'Matt Damon, Tom Holland'
+                                        StaticText, 0x112c891a0, {{301.0, 521.0}, {158.0, 32.0}}, label: 'The Odyssey'
+                                        Button, 0x112c892c0, {{625.0, 554.4}, {441.0, 77.3}}, label: 'Resume · 45m in', Focused
+                                          Image, 0x112c893e0, {{672.2, 574.8}, {31.1, 35.4}}, identifier: 'play.fill', label: 'Play'
+                                          StaticText, 0x112c89500, {{625.0, 554.4}, {441.0, 77.3}}, label: 'Resume · 45m in'
+                                        Button, 0x112c89620, {{1081.0, 557.0}, {307.0, 72.0}}, label: 'Start over'
+                                          Image, 0x112c89740, {{1125.0, 577.0}, {36.0, 30.0}}, identifier: 'backward.end.fill', label: 'Go To End'
+                                          StaticText, 0x112c89860, {{1081.0, 557.0}, {307.0, 72.0}}, label: 'Start over'
+                                        StaticText, 0x112c89980, {{640.0, 653.0}, {885.0, 24.0}}, label: 'Plays through your PC. Your plan plays one stream at a time, so this stops live TV on any other screen.'
+                                      Other, 0x112c89aa0, {{0.0, 0.0}, {0.0, 0.0}}, label: '0 pages', value: 0%
+                                        Other, 0x112c89bc0, {{1814.0, 263.0}, {3.0, 754.0}}
+                                      Other, 0x112c89ce0, {{0.0, 0.0}, {0.0, 0.0}}, label: '0 pages', value: 0%
+                                        Other, 0x112c89e00, {{1814.0, 263.0}, {3.0, 754.0}}
+                Other, 0x112c89f20, {{0.0, 46.0}, {1920.0, 68.0}}
+                  TabBar, 0x112c8a040, {{0.0, 46.0}, {1920.0, 68.0}}, label: 'Menu'
+                    Other, 0x112c8a160, {{80.0, 46.0}, {200.0, 68.0}}
+                      Other, 0x112c8a280, {{80.0, 46.0}, {200.0, 68.0}}
+                    Other, 0x112c8a3a0, {{280.0, 46.0}, {1360.0, 68.0}}
+                      Other, 0x112c8a4c0, {{537.0, 52.0}, {182.0, 56.0}}
+                    Other, 0x112c8a5e0, {{330.0, 46.0}, {1260.0, 68.0}}
+                      ScrollView, 0x112c8a700, {{330.0, 46.0}, {1260.0, 68.0}}
+                        Button, 0x112c8a820, {{371.0, 61.5}, {136.0, 37.0}}, identifier: 'house', label: 'Home'
+                          Image, 0x112c8a940, {{371.0, 61.5}, {43.0, 37.0}}, identifier: 'house', label: 'home'
+                        Button, 0x112c8aa60, {{572.0, 62.5}, {112.0, 35.0}}, identifier: 'dot.radiowaves.left.and.right', label: 'Live'
+                          Image, 0x112c8ab80, {{572.0, 63.5}, {44.0, 32.0}}, identifier: 'dot.radiowaves.left.and.right', label: 'radio'
+                        Button, 0x112c8aca0, {{749.0, 62.0}, {192.0, 36.0}}, identifier: 'tv', label: 'TV Shows'
+                          Image, 0x112c8adc0, {{749.0, 62.0}, {44.0, 36.0}}, identifier: 'tv', label: 'tv'
+                        Button, 0x112c8aee0, {{1006.0, 62.5}, {151.0, 35.0}}, identifier: 'film', label: 'Movies'
+                          Image, 0x112c8b000, {{1006.0, 63.5}, {42.0, 33.0}}, identifier: 'film', label: 'movie'
+                        Button, 0x112c8b120, {{1222.0, 62.5}, {150.0, 35.0}}, identifier: 'sportscourt', label: 'Sports'
+                          Image, 0x112c8b240, {{1222.0, 63.5}, {47.0, 33.0}}, identifier: 'sportscourt', label: 'sportscourt'
+                        Button, 0x112c8b360, {{1437.0, 62.5}, {38.0, 35.0}}, identifier: 'magnifyingglass', label: 'Search'
+                          Image, 0x112c8b480, {{1437.0, 62.5}, {34.0, 35.0}}, identifier: 'magnifyingglass', label: 'Search'
+                        Button, 0x112c8b5a0, {{1540.0, 61.5}, {41.0, 37.0}}, identifier: 'gearshape', label: 'Settings'
+                          Image, 0x112c8b6c0, {{1540.0, 61.5}, {37.0, 37.0}}, identifier: 'gearshape', label: 'gearshape'
+                    Other, 0x112c8b7e0, {{1640.0, 46.0}, {200.0, 68.0}}
+                      Other, 0x112c8b900, {{1640.0, 46.0}, {200.0, 68.0}}
+Path to element:
+ →Application, 0x112c86800, pid: 20292, label: 'Afterglow'
+Query chain:
+ →Find: Target Application 'com.lasmith1689.slot03'
+  Output: {
+    Application, 0x112388290, pid: 20292, label: 'Afterglow'
+  }
+)

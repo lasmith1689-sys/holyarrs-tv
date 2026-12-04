@@ -1,0 +1,25 @@
+Optional(Attributes: Application, 0x10483cbd0, pid: 10541, label: 'Afterglow'
+Element subtree:
+ →Application, 0x10483cbd0, pid: 10541, label: 'Afterglow'
+    Window (Main), 0x10483e080, {{0.0, 0.0}, {1920.0, 1080.0}}
+      Other, 0x104841ab0, {{0.0, 0.0}, {1920.0, 1080.0}}
+        Other, 0x10483dd00, {{0.0, 0.0}, {1920.0, 1080.0}}
+          Other, 0x104841e10, {{0.0, 0.0}, {1920.0, 1080.0}}
+            Other, 0x104844940, {{0.0, 0.0}, {1920.0, 1080.0}}
+              Image, 0x10483e780, {{980.0, -170.0}, {940.0, 640.0}}, label: 'Rays'
+              StaticText, 0x104860940, {{200.0, 353.0}, {426.0, 108.0}}, label: 'Afterglow'
+              StaticText, 0x10485f120, {{200.0, 481.0}, {553.0, 170.0}}, label: 'Movies, shows and music: browse, ask for and follow them from the couch.'
+              StaticText, 0x10485feb0, {{200.0, 691.0}, {403.0, 37.0}}, label: 'http://127.0.0.1:8799'
+              Button, 0x104860240, {{945.0, 350.5}, {423.0, 71.0}}, label: 'Sign in with Plex', Focused
+                Image, 0x1048605c0, {{1012.8, 368.8}, {36.6, 36.6}}, identifier: 'person.badge.key', label: 'person.badge.key'
+                StaticText, 0x1048640f0, {{945.0, 350.5}, {423.0, 71.0}}, label: 'Sign in with Plex'
+              Button, 0x104864ca0, {{960.0, 445.0}, {647.0, 72.0}}, label: 'Use a name and password instead'
+              TextField, 0x104864440, {{945.0, 541.6}, {790.0, 74.8}}, placeholderValue: 'HolyArrs address', value: http://127.0.0.1:8...
+Path to element:
+ →Application, 0x10483cbd0, pid: 10541, label: 'Afterglow'
+Query chain:
+ →Find: Target Application 'com.lasmith1689.slot03'
+  Output: {
+    Application, 0x10485d4e0, pid: 10541, label: 'Afterglow'
+  }
+)

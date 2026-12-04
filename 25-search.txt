@@ -1,0 +1,108 @@
+Optional(Attributes: Application, 0x1123b02a0, pid: 22518, label: 'Afterglow'
+Element subtree:
+ →Application, 0x1123b02a0, pid: 22518, label: 'Afterglow'
+    Window (Main), 0x1123b78f0, {{0.0, 0.0}, {1920.0, 1080.0}}
+      Other, 0x1123b5fb0, {{0.0, 0.0}, {1920.0, 1080.0}}
+        Other, 0x1123b8e10, {{0.0, 0.0}, {1920.0, 1080.0}}
+          Other, 0x1123b0f00, {{0.0, 0.0}, {1920.0, 1080.0}}
+            Other, 0x1123b74d0, {{0.0, 0.0}, {1920.0, 1080.0}}
+              Image, 0x1123b8f30, {{980.0, -170.0}, {940.0, 640.0}}, label: 'Rays'
+              Other, 0x1123b9050, {{0.0, 0.0}, {1920.0, 1080.0}}
+                Other, 0x1123b9170, {{0.0, 0.0}, {1920.0, 1080.0}}
+                  Other, 0x1123b9290, {{0.0, 0.0}, {1920.0, 1080.0}}
+                    Other, 0x1123b93b0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                      Other, 0x1123b94d0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                        Other, 0x1123b95f0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                          Other, 0x1123b9710, {{0.0, 0.0}, {1920.0, 1080.0}}
+                            Other, 0x1123b9830, {{0.0, 0.0}, {1920.0, 1080.0}}
+                              Other, 0x1123b9950, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                Other, 0x1123b9a70, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                  Other, 0x1123b9b90, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                    Image, 0x1123b9cb0, {{980.0, -170.0}, {940.0, 640.0}}, label: 'Rays'
+                                    Other, 0x1123b9dd0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                      Other, 0x1123ba000, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                      Other, 0x1123ba120, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                        Other, 0x1123ba240, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                          Other, 0x1123ba360, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                            Other, 0x112cb3150, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                              Other, 0x112cb2d30, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                                Other, 0x112cad910, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                                  ScrollView, 0x1118f3190, {{89.0, 0.0}, {1743.0, 1080.0}}, label: 'Search results'
+                                                    Other, 0x1118f3d60, {{89.0, 403.0}, {1743.0, 138.0}}
+                                                      StaticText, 0x1118f4ec0, {{169.0, 443.0}, {1583.0, 58.0}}, label: 'Type a name, or describe it: "80s horror movies", "shows with Pedro Pascal".'
+                                                    Other, 0x1118f4fe0, {{0.0, 0.0}, {0.0, 0.0}}, label: '0 pages', value: 0%
+                                                      Other, 0x1118f5100, {{1826.0, 885.0}, {3.0, 132.0}}
+                                                    Other, 0x1118f5360, {{0.0, 0.0}, {0.0, 0.0}}, label: '0 pages', value: 0%
+                                                      Other, 0x1118f5480, {{1826.0, 885.0}, {3.0, 132.0}}
+                                          Other, 0x1118f55a0, {{0.0, 157.0}, {1920.0, 245.5}}
+                                            Other, 0x1118f56c0, {{80.0, 157.0}, {1760.0, 70.0}}
+                                              Other, 0x1118f57e0, {{80.0, 157.0}, {1760.0, 70.0}}
+                                                SearchField, 0x1118f5900, {{65.0, 156.4}, {1790.0, 71.2}}, label: 'Movies, shows, people, artists', placeholderValue: 'Movies, shows, people, artists'
+                                            Other, 0x1118f5a20, {{80.0, 261.5}, {1760.0, 66.0}}
+                                              Other, 0x1118f5b40, {{80.0, 261.5}, {1760.0, 66.0}}
+                                                Other, 0x1118f5c60, {{80.0, 261.5}, {1760.0, 66.0}}
+                                                  Keyboard, 0x1118f5d80, {{80.0, 261.5}, {1760.0, 66.0}}, label: 'Keyboard'
+                                                    Other, 0x1118f5ea0, {{80.0, 261.5}, {1760.0, 66.0}}
+                                                      Other, 0x1118f5fc0, {{80.0, 261.5}, {1760.0, 66.0}}, identifier: 'UIKeyboardLayoutStar Preview'
+                                                        Key, 0x1118f60e0, {{136.5, 261.5}, {74.0, 64.0}}, label: 'Numbers'
+                                                        Key, 0x1118f6200, {{210.5, 261.5}, {110.0, 64.0}}, label: 'space'
+                                                        Key, 0x1118f6320, {{320.5, 261.5}, {54.0, 64.0}}, label: 'a'
+                                                        Key, 0x1118f6440, {{374.5, 261.5}, {54.0, 64.0}}, label: 'b'
+                                                        Key, 0x1118f6560, {{428.5, 261.5}, {54.0, 64.0}}, label: 'c'
+                                                        Key, 0x1118f6680, {{482.5, 261.5}, {54.0, 64.0}}, label: 'd'
+                                                        Key, 0x1118f67a0, {{536.5, 261.5}, {54.0, 64.0}}, label: 'e'
+                                                        Key, 0x1118f68c0, {{590.5, 261.5}, {54.0, 64.0}}, label: 'f'
+                                                        Key, 0x1118f69e0, {{644.5, 261.5}, {54.0, 64.0}}, label: 'g'
+                                                        Key, 0x1118f6b00, {{698.5, 261.5}, {54.0, 64.0}}, label: 'h'
+                                                        Key, 0x1118f6c20, {{752.5, 261.5}, {54.0, 64.0}}, label: 'i'
+                                                        Key, 0x1118f6d40, {{806.5, 261.5}, {54.0, 64.0}}, label: 'j'
+                                                        Key, 0x1118f6e60, {{860.5, 261.5}, {54.0, 64.0}}, label: 'k'
+                                                        Key, 0x1118f6f80, {{914.5, 261.5}, {54.0, 64.0}}, label: 'l'
+                                                        Key, 0x1118f70a0, {{968.5, 261.5}, {54.0, 64.0}}, label: 'm'
+                                                        Key, 0x1118f71c0, {{1022.5, 261.5}, {54.0, 64.0}}, label: 'n'
+                                                        Key, 0x1118f72e0, {{1076.5, 261.5}, {54.0, 64.0}}, label: 'o'
+                                                        Key, 0x1118f7400, {{1130.5, 261.5}, {54.0, 64.0}}, label: 'p'
+                                                        Key, 0x1118f7520, {{1184.5, 261.5}, {54.0, 64.0}}, label: 'q'
+                                                        Key, 0x1118f7640, {{1238.5, 261.5}, {54.0, 64.0}}, label: 'r'
+                                                        Key, 0x1118f7760, {{1292.5, 261.5}, {54.0, 64.0}}, label: 's'
+                                                        Key, 0x1118f7880, {{1346.5, 261.5}, {54.0, 64.0}}, label: 't'
+                                                        Key, 0x1118f79a0, {{1400.5, 261.5}, {54.0, 64.0}}, label: 'u'
+                                                        Key, 0x1118f7ac0, {{1454.5, 261.5}, {54.0, 64.0}}, label: 'v'
+                                                        Key, 0x1118f7be0, {{1508.5, 261.5}, {54.0, 64.0}}, label: 'w'
+                                                        Key, 0x1118f7d00, {{1562.5, 261.5}, {54.0, 64.0}}, label: 'x'
+                                                        Key, 0x1118f7e20, {{1616.5, 261.5}, {54.0, 64.0}}, label: 'y'
+                                                        Key, 0x1118f8090, {{1670.5, 261.5}, {54.0, 64.0}}, label: 'z'
+                                                        Key, 0x1118f81b0, {{1724.5, 261.5}, {59.0, 64.0}}, identifier: 'delete', label: 'delete'
+                                            Other, 0x1118f84d0, {{80.0, 371.5}, {1760.0, 1.0}}
+                Other, 0x1118f85f0, {{0.0, 46.0}, {1920.0, 68.0}}
+                  TabBar, 0x1118f8710, {{0.0, 46.0}, {1920.0, 68.0}}, label: 'Menu'
+                    Other, 0x1118f8830, {{80.0, 46.0}, {200.0, 68.0}}
+                      Other, 0x1118f8950, {{80.0, 46.0}, {200.0, 68.0}}
+                    Other, 0x1118f8a70, {{280.0, 46.0}, {1360.0, 68.0}}
+                      Other, 0x1118f8b90, {{1394.0, 43.0}, {124.0, 74.0}}
+                    Other, 0x1118f8cb0, {{330.0, 46.0}, {1260.0, 68.0}}
+                      ScrollView, 0x1118f8dd0, {{330.0, 46.0}, {1260.0, 68.0}}
+                        Button, 0x1118f8ef0, {{371.0, 61.5}, {136.0, 37.0}}, identifier: 'house', label: 'Home'
+                          Image, 0x1118f9010, {{371.0, 61.5}, {43.0, 37.0}}, identifier: 'house', label: 'home'
+                        Button, 0x1118f9130, {{572.0, 62.5}, {112.0, 35.0}}, identifier: 'dot.radiowaves.left.and.right', label: 'Live'
+                          Image, 0x1118f9250, {{572.0, 63.5}, {44.0, 32.0}}, identifier: 'dot.radiowaves.left.and.right', label: 'radio'
+                        Button, 0x1118f9370, {{749.0, 62.0}, {192.0, 36.0}}, identifier: 'tv', label: 'TV Shows'
+                          Image, 0x1118f9490, {{749.0, 62.0}, {44.0, 36.0}}, identifier: 'tv', label: 'tv'
+                        Button, 0x1118f95b0, {{1006.0, 62.5}, {151.0, 35.0}}, identifier: 'film', label: 'Movies'
+                          Image, 0x1118f96d0, {{1006.0, 63.5}, {42.0, 33.0}}, identifier: 'film', label: 'movie'
+                        Button, 0x1118f97f0, {{1222.0, 62.5}, {150.0, 35.0}}, identifier: 'sportscourt', label: 'Sports'
+                          Image, 0x1118f9910, {{1222.0, 63.5}, {47.0, 33.0}}, identifier: 'sportscourt', label: 'sportscourt'
+                        Button, 0x1118f9a30, {{1435.3, 61.0}, {41.4, 38.1}}, identifier: 'magnifyingglass', label: 'Search', Focused
+                          Image, 0x1118f9b50, {{1435.3, 61.0}, {37.0, 38.1}}, identifier: 'magnifyingglass', label: 'Search'
+                        Button, 0x1118f9c70, {{1540.0, 61.5}, {41.0, 37.0}}, identifier: 'gearshape', label: 'Settings'
+                          Image, 0x1118f9d90, {{1540.0, 61.5}, {37.0, 37.0}}, identifier: 'gearshape', label: 'gearshape'
+                    Other, 0x1118f9eb0, {{1640.0, 46.0}, {200.0, 68.0}}
+                      Other, 0x1118f9fd0, {{1640.0, 46.0}, {200.0, 68.0}}
+Path to element:
+ →Application, 0x1123b02a0, pid: 22518, label: 'Afterglow'
+Query chain:
+ →Find: Target Application 'com.lasmith1689.slot03'
+  Output: {
+    Application, 0x1123ba8c0, pid: 22518, label: 'Afterglow'
+  }
+)
