@@ -71,19 +71,31 @@ final class HolyArrs: ObservableObject {
     }
 
     private var restoring: Task<Void, Never>?
+    /// The last auth/me answered 401: the key it carried was refused (not a 403, 429 or no answer).
+    private var lastMeRefused = false
 
     private func restoreOnce() async {
         checking = true
         defer { checking = false }
-        // Every key this screen holds, until HolyArrs takes one (SessionKeep.swift); each try puts it on every address
+        // Every key this screen holds, until HolyArrs takes one (SessionKeep.swift). Each is tried on this address
+        // only; the one HolyArrs takes is then saved and put on every address. Nothing is overwritten by a key that
+        // wasn't proven (audit 2026-12-04b).
         let keys = SessionKeep.options(home: homeBase, current: base)
+        let before = base.flatMap { SessionKeep.cookie(on: $0) }
+        var allRefused = !keys.isEmpty
         for key in keys {
-            SessionKeep.use(key)
-            if await loadMe() { return }
-            if unreachable { return }  // no answer: nothing was refused, keep what there is
+            if let base { SessionKeep.put(key, on: base) }
+            // taken: what this address holds now (the key, or HolyArrs' renewal of it) is saved and goes everywhere
+            if await loadMe() { if let base { SessionKeep.adopt(from: base, home: homeBase, force: true) }; return }
+            if !lastMeRefused { allRefused = false }
+            if unreachable { break }  // no answer: nothing was proven either way
         }
+        if !keys.isEmpty, !allRefused, let base {  // put back what this address had
+            if let before { HTTPCookieStorage.shared.setCookie(before) } else if let k = SessionKeep.load() { SessionKeep.put(k, on: base) }
+        }
+        if unreachable { return }
         if keys.isEmpty, await loadMe() { return }
-        if !keys.isEmpty, !unreachable { SessionKeep.forget(home: homeBase) }  // HolyArrs refused every one: it ended
+        if allRefused { SessionKeep.forget(home: homeBase) }  // HolyArrs said 401 to every key: the session ended
         // The simulator screen check signs in to its stand-in server with a launch argument
         // (-testSignIn name:password). Only honoured for a server on this machine.
         if let t = UserDefaults.standard.string(forKey: "testSignIn"), ["127.0.0.1", "localhost"].contains(base?.host ?? ""),
@@ -99,10 +111,12 @@ final class HolyArrs: ObservableObject {
     @discardableResult
     private func loadMe() async -> Bool {
         let j: JSON
+        lastMeRefused = false
         do {
             j = try await get("auth/me")
             unreachable = false
         } catch {
+            if case let APIError.server(code, _) = error, code == 401 { lastMeRefused = true }
             // No answer at all (away from home, the PC restarting) as opposed to "signed out". Someone who signed
             // in here before keeps the app (the last account details, Home says HolyArrs isn't answering) instead of
             // the sign-in screen; the iPhone away from home opens its downloads.
@@ -234,13 +248,15 @@ final class HolyArrs: ObservableObject {
         if method != "GET", sendCSRF, !csrf.isEmpty { req.setValue(csrf, forHTTPHeaderField: "X-CSRF-Token") }
         let (data, response) = try await session.data(for: req)
         let code = (response as? HTTPURLResponse)?.statusCode ?? 0
-        SessionKeep.adopt(from: url, home: homeBase)  // HolyArrs renews the cookie hourly: keep the newest everywhere
+        // HolyArrs renews the cookie hourly: keep the newest everywhere. Only from an answer that took the key: a
+        // refused one proves nothing (restore tries keys there).
+        if (200..<300).contains(code) { SessionKeep.adopt(from: url, home: homeBase) }
         if code == 401, path != "auth/me", path != "auth/login" {
             // This key was refused. Try the other keys this screen holds and then a saved password (restore), and if
             // one works repeat the call once. Only then is it signed out.
             if !retried {
                 await restore()
-                if me != nil { return try await send(method, path, query: query, body: body, csrf: sendCSRF, retried: true) }
+                if me != nil, !unreachable { return try await send(method, path, query: query, body: body, csrf: sendCSRF, retried: true) }
             }
             me = nil
             throw APIError.signedOut

@@ -42,11 +42,11 @@ enum SessionKeep {
     }
 
     /// After every answer from HolyArrs: the session cookie on the host it came from is the current one.
-    static func adopt(from url: URL, home: URL?) {
+    static func adopt(from url: URL, home: URL?, force: Bool = false) {
         guard let c = cookie(on: url) else { return }
         let s = saved(c, home: home)
         if cached == nil { cached = load() }
-        if cached == s { return }
+        if cached == s, !force { return }
         save(s)
         spread(s)
     }
@@ -79,11 +79,24 @@ enum SessionKeep {
         spread(s)
     }
 
-    /// Going away or coming home: the saved key on every address (the launch path, `options`, settles any doubt).
+    /// Going away or coming home: the saved key on every address that has none yet. An address that has a key keeps
+    /// it (it may be newer: a poster or video request can renew it); `options` settles any doubt at the next refusal.
     static func spreadSaved(home: URL?) {
-        guard var s = load() else { return }
-        for h in hosts(home: home) where !s.hosts.contains(h) { s.hosts.append(h) }
-        spread(s)
+        guard let s = load() else { return }
+        for h in hosts(home: home) {
+            guard let u = URL(string: "http://\(h)/"), cookie(on: u) == nil else { continue }
+            put(s, on: u)
+        }
+    }
+
+    /// `s` on one address only, replacing whatever key it had there (a try, before HolyArrs has taken it).
+    static func put(_ s: Saved, on url: URL) {
+        guard let h = url.host else { return }
+        let store = HTTPCookieStorage.shared
+        (store.cookies(for: url) ?? []).filter { $0.name.hasPrefix(prefix) }.forEach { store.deleteCookie($0) }
+        var p: [HTTPCookiePropertyKey: Any] = [.domain: h, .path: s.path, .name: s.name, .value: s.value]
+        if let e = s.expires { p[.expires] = e }
+        if let c = HTTPCookie(properties: p) { store.setCookie(c) }
     }
 
     static func spread(_ s: Saved) {
