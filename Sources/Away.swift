@@ -74,8 +74,7 @@ final class Away: ObservableObject {
                 return  // `away` is cancelled as the scope ends
             }
             if let h = await away {
-                // The newest sign-in on every address (SessionKeep.swift): the one already on this address, else the saved one
-                SessionKeep.restore(home: home, current: Away.swap(home, host: h))
+                SessionKeep.spreadSaved(home: home)  // the saved sign-in on every address (SessionKeep.swift)
                 self.reached = h
                 self.active = true
             } else {

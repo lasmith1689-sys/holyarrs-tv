@@ -61,11 +61,29 @@ final class HolyArrs: ObservableObject {
     /// The last try to reach HolyArrs got no answer (not the same as signed out).
     @Published var unreachable = false
 
+    /// One at a time: several requests refused at once (or launch and coming to the front together) join one try.
     func restore() async {
+        if let restoring { return await restoring.value }
+        let t = Task { await restoreOnce() }
+        restoring = t
+        await t.value
+        restoring = nil
+    }
+
+    private var restoring: Task<Void, Never>?
+
+    private func restoreOnce() async {
         checking = true
         defer { checking = false }
-        SessionKeep.restore(home: homeBase, current: base)  // one sign-in on every address HolyArrs answers at
-        if await loadMe() { return }
+        // Every key this screen holds, until HolyArrs takes one (SessionKeep.swift); each try puts it on every address
+        let keys = SessionKeep.options(home: homeBase, current: base)
+        for key in keys {
+            SessionKeep.use(key)
+            if await loadMe() { return }
+            if unreachable { return }  // no answer: nothing was refused, keep what there is
+        }
+        if keys.isEmpty, await loadMe() { return }
+        if !keys.isEmpty, !unreachable { SessionKeep.forget(home: homeBase) }  // HolyArrs refused every one: it ended
         // The simulator screen check signs in to its stand-in server with a launch argument
         // (-testSignIn name:password). Only honoured for a server on this machine.
         if let t = UserDefaults.standard.string(forKey: "testSignIn"), ["127.0.0.1", "localhost"].contains(base?.host ?? ""),
@@ -214,17 +232,15 @@ final class HolyArrs: ObservableObject {
             req.setValue("application/json", forHTTPHeaderField: "Content-Type")
         }
         if method != "GET", sendCSRF, !csrf.isEmpty { req.setValue(csrf, forHTTPHeaderField: "X-CSRF-Token") }
-        let sent = SessionKeep.cookie(on: url)?.value
         let (data, response) = try await session.data(for: req)
         let code = (response as? HTTPURLResponse)?.statusCode ?? 0
         SessionKeep.adopt(from: url, home: homeBase)  // HolyArrs renews the cookie hourly: keep the newest everywhere
-        if code == 401, let sent, SessionKeep.load()?.value == sent {
-            SessionKeep.forget(home: homeBase)  // HolyArrs ended this session (7 days unused, 30 days in all)
-        }
         if code == 401, path != "auth/me", path != "auth/login" {
-            // The session ended (7 days idle). Sign in again once with the saved password, then repeat the call.
-            if !retried, let saved = Keychain.load(), (try? await signIn(name: saved.name, password: saved.password, remember: true)) != nil {
-                return try await send(method, path, query: query, body: body, csrf: sendCSRF, retried: true)
+            // This key was refused. Try the other keys this screen holds and then a saved password (restore), and if
+            // one works repeat the call once. Only then is it signed out.
+            if !retried {
+                await restore()
+                if me != nil { return try await send(method, path, query: query, body: body, csrf: sendCSRF, retried: true) }
             }
             me = nil
             throw APIError.signedOut

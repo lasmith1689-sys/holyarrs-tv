@@ -10,7 +10,8 @@ import Security
 /// old one, and Away's copy from home could put that old one back over the new one: signed out within a minute.
 /// So the cookie HolyArrs set last, on whichever host, is the one: it is saved in the keychain (an app update, a
 /// restart or iOS clearing its cookies doesn't lose it) and given to every host. A session still ends after 7 days
-/// unused or 30 days in all (HolyArrs' own limits); a saved password (Keychain) then signs in again by itself.
+/// unused or 30 days in all (HolyArrs' own limits, signin.go): a Plex sign-in is then needed again; only a sign-in
+/// with a name and password (Keychain, "Stay signed in") signs in again by itself.
 @MainActor
 enum SessionKeep {
     static let prefix = "holyarrs_session"
@@ -52,19 +53,35 @@ enum SessionKeep {
 
     private static var cached: Saved?
 
-    /// At launch and on going away or coming home. The cookie on the address about to be used wins (HolyArrs may
-    /// have renewed it through a poster or video request, which don't pass through `adopt`); with none there (iOS
-    /// cleared its cookies, or an app update), the one saved in the keychain. Either goes to every address.
-    static func restore(home: URL?, current: URL?) {
-        if let current, let c = cookie(on: current) {
-            let s = saved(c, home: home)
-            if cached == nil { cached = load() }
-            if cached != s { save(s) }
-            spread(s)
-            return
+    /// Every different session key this screen holds, to try in turn at launch (HolyArrs.restore): the one on the
+    /// address about to be used, the keychain's, then each other address's. Which is newest can't be told from the
+    /// cookies (a renewal keeps the expiry; a poster or video request can renew one address outside `adopt`; iOS may
+    /// not have written the newest cookie to disk before the app was closed), so HolyArrs is asked. A retired key is
+    /// simply refused (signin.go: no family revocation), so a wrong try costs one request.
+    static func options(home: URL?, current: URL?) -> [Saved] {
+        var out: [Saved] = []
+        func add(_ s: Saved) { if !out.contains(where: { $0.value == s.value }) { out.append(s) } }
+        if let current, let c = cookie(on: current) { add(saved(c, home: home)) }
+        if var k = load(), k.expires.map({ $0 > Date() }) ?? true {
+            for h in hosts(home: home) where !k.hosts.contains(h) { k.hosts.append(h) }
+            add(k)
         }
+        for h in hosts(home: home) {
+            if let u = URL(string: "http://\(h)/"), let c = cookie(on: u) { add(saved(c, home: home)) }
+        }
+        return out
+    }
+
+    /// Makes `s` the key: saved, and on every address.
+    static func use(_ s: Saved) {
+        if cached == nil { cached = load() }
+        if cached != s { save(s) }
+        spread(s)
+    }
+
+    /// Going away or coming home: the saved key on every address (the launch path, `options`, settles any doubt).
+    static func spreadSaved(home: URL?) {
         guard var s = load() else { return }
-        if let e = s.expires, e < Date() { clear(); return }
         for h in hosts(home: home) where !s.hosts.contains(h) { s.hosts.append(h) }
         spread(s)
     }
