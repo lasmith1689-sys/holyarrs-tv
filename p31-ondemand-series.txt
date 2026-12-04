@@ -1,0 +1,112 @@
+Optional(Attributes: Application, 0x115f907e0, pid: 31512, label: 'Afterglow'
+Element subtree:
+ →Application, 0x115f907e0, pid: 31512, label: 'Afterglow'
+    Window (Main), 0x115f88100, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x115f9b980, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x115f9baa0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x115f9b6e0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x115f9b800, {{0.0, 0.0}, {402.0, 874.0}}
+              Image, 0x115f9bbc0, {{82.0, -71.0}, {320.0, 269.0}}, label: 'Rays'
+              Other, 0x115f9bce0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x115f9be00, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x115f9bf20, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x115f9c040, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x115f9c160, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x115f9c280, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x115f9c3a0, {{0.0, 0.0}, {402.0, 874.0}}
+                            NavigationBar, 0x115f9c4c0, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
+                              Button, 0x115f9c5e0, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
+                            Other, 0x115f9c700, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x115f9c820, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x115f9c940, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x115f9ca60, {{0.0, 0.0}, {402.0, 874.0}}
+                                    ScrollView, 0x115f9cb80, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x115f9cca0, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x115f9cdc0, {{0.0, 0.0}, {402.0, 170.8}}
+                                        Other, 0x115f9cee0, {{0.0, 726.2}, {402.0, 147.8}}
+                                      Other, 0x115f9d000, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x115f9d120, {{0.0, 726.2}, {402.0, 147.8}}
+                                          Image, 0x115f9d240, {{-120.0, 731.0}, {642.0, 286.0}}, identifier: 'AdditionalDimmingOverlay'
+                                          Other, 0x115f9d360, {{0.0, 726.2}, {402.0, 147.8}}
+                                            Other, 0x115f9d480, {{0.0, 726.2}, {402.0, 147.8}}
+                                          Other, 0x115f9d5a0, {{0.0, 726.2}, {402.0, 147.8}}
+                                            Other, 0x115f9d6c0, {{0.0, 726.2}, {402.0, 147.8}}
+                                            Other, 0x115f9d7e0, {{0.0, 726.2}, {402.0, 147.8}}
+                                      Other, 0x115f9d900, {{0.0, 116.0}, {402.0, 790.7}}
+                                        StaticText, 0x115f9da20, {{51.8, 215.2}, {73.3, 33.7}}, label: 'The Witch Farm'
+                                        StaticText, 0x115f9db40, {{34.0, 335.0}, {240.7, 39.7}}, label: 'The Witch Farm'
+                                        StaticText, 0x115f9dc60, {{34.0, 382.7}, {75.0, 15.7}}, label: '2026 · ★ 7.1'
+                                        Button, 0x115f9dd80, {{34.0, 406.3}, {73.3, 18.3}}, label: 'IMDb rating 8.7, opens IMDb'
+                                        StaticText, 0x115f9dea0, {{34.0, 432.7}, {276.3, 15.7}}, label: 'A family moves to a remote Welsh farmhouse.'
+                                        Other, 0x115f9dfc0, {{34.0, 455.7}, {334.0, 468.0}}
+                                          Button, 0x115f9e0e0, {{34.0, 455.7}, {334.0, 189.0}}, label: 'Episode 1, Chapter 1'
+                                            Image, 0x115f9e200, {{42.0, 455.7}, {126.0, 189.0}}
+                                            StaticText, 0x115f9e320, {{180.0, 514.7}, {84.0, 18.0}}, label: '1. Chapter 1'
+                                            StaticText, 0x115f9e440, {{180.0, 535.7}, {25.7, 14.3}}, label: '58m'
+                                            StaticText, 0x115f9e560, {{180.0, 553.0}, {153.7, 14.3}}, label: 'A remote farmhouse, 1989.'
+                                          Button, 0x115f9e680, {{34.0, 548.7}, {334.0, 189.0}}, label: 'Episode 2, Chapter 2'
+                                            Image, 0x115f9e7a0, {{42.0, 548.7}, {126.0, 189.0}}
+                                            StaticText, 0x115f9e8c0, {{180.0, 607.7}, {88.3, 18.0}}, label: '2. Chapter 2'
+                                            StaticText, 0x115f9e9e0, {{180.0, 628.7}, {25.7, 14.3}}, label: '58m'
+                                            StaticText, 0x115f9eb00, {{180.0, 646.0}, {153.7, 14.3}}, label: 'A remote farmhouse, 1989.'
+                                          Button, 0x115f9ec20, {{34.0, 641.7}, {334.0, 189.0}}, label: 'Episode 3, Chapter 3'
+                                            Image, 0x115f9ed40, {{42.0, 641.7}, {126.0, 189.0}}
+                                            StaticText, 0x115f9ee60, {{180.0, 700.7}, {88.7, 18.0}}, label: '3. Chapter 3'
+                                            StaticText, 0x115f9ef80, {{180.0, 721.7}, {25.7, 14.3}}, label: '58m'
+                                            StaticText, 0x115f9f0a0, {{180.0, 739.0}, {153.7, 14.3}}, label: 'A remote farmhouse, 1989.'
+                                          Button, 0x115f9f1c0, {{34.0, 734.7}, {334.0, 189.0}}, label: 'Episode 4, Chapter 4'
+                                            Image, 0x115f9f2e0, {{42.0, 734.7}, {126.0, 189.0}}
+                                            StaticText, 0x115f9f400, {{180.0, 793.7}, {89.3, 18.0}}, label: '4. Chapter 4'
+                                            StaticText, 0x115f9f520, {{180.0, 814.7}, {25.7, 14.3}}, label: '58m'
+                                            StaticText, 0x115f9f640, {{180.0, 832.0}, {153.7, 14.3}}, label: 'A remote farmhouse, 1989.'
+                                        ScrollView, 0x115f9f760, {{34.0, 463.3}, {334.0, 28.3}}
+                                          Other, 0x115f9f880, {{34.0, 463.3}, {151.0, 28.3}}
+                                            Button, 0x115f9f9a0, {{34.0, 467.3}, {72.3, 20.3}}, label: 'Season 1'
+                                            Button, 0x115f9fac0, {{114.3, 467.3}, {70.7, 20.3}}, label: 'Season 2'
+                                      Other, 0x115f9fbe0, {{369.0, 116.0}, {30.0, 675.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                                        Other, 0x115f9fd00, {{396.0, 336.7}, {3.0, 451.3}}
+                                      Other, 0x115f9fe20, {{369.0, 116.0}, {30.0, 675.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                                        Other, 0x115f9ff40, {{396.0, 336.7}, {3.0, 451.3}}
+                            Other, 0x115fa0060, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x115fa0180, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x115fa02a0, {{0.0, 791.0}, {402.0, 83.0}}
+                  Other, 0x115fa03c0, {{0.0, 0.0}, {402.0, 874.0}}
+                    TabBar, 0x115fa04e0, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                      Other, 0x115fa0600, {{21.0, 791.0}, {360.0, 62.0}}
+                        Other, 0x115fa0720, {{21.0, 791.0}, {74.0, 54.0}}
+                        Other, 0x115fa0840, {{21.0, 791.0}, {360.0, 62.0}}
+                          Button, 0x115fa0960, {{25.0, 795.0}, {74.0, 54.0}}, label: 'Home'
+                            Image, 0x115fa0a80, {{45.0, 801.0}, {33.3, 28.0}}, identifier: 'house.fill', label: 'home'
+                          Button, 0x115fa0ba0, {{92.8, 795.0}, {74.0, 54.0}}, label: 'Live', Selected
+                            Image, 0x115fa0cc0, {{112.8, 802.7}, {33.7, 24.7}}, identifier: 'dot.radiowaves.left.and.right', label: 'radio'
+                          Button, 0x115fa0de0, {{160.7, 795.0}, {80.7, 54.0}}, label: 'TV Shows'
+                            Image, 0x115fa0f00, {{183.7, 801.3}, {34.3, 27.0}}, identifier: 'tv.fill', label: 'tv'
+                          Button, 0x115fa1020, {{235.2, 795.0}, {74.0, 54.0}}, label: 'Movies'
+                            Image, 0x115fa1140, {{256.2, 802.3}, {33.0, 25.0}}, identifier: 'film.fill', label: 'movie'
+                          Button, 0x115fa1260, {{303.0, 795.0}, {74.0, 54.0}}, label: 'Sports'
+                            Image, 0x115fa1380, {{322.0, 802.3}, {36.3, 25.0}}, identifier: 'sportscourt.fill', label: 'sportscourt.fill'
+                        Other, 0x115fa14a0, {{92.8, 795.0}, {74.0, 54.0}}
+                          Other, 0x115fa15c0, {{92.8, 795.0}, {74.0, 54.0}}
+                            Other, 0x115fa16e0, {{92.8, 795.0}, {74.0, 54.0}}
+                            Other, 0x115fa1800, {{92.8, 795.0}, {74.0, 54.0}}
+                              Other, 0x115fa1920, {{92.8, 795.0}, {74.0, 54.0}}
+                                Other, 0x115fa1a40, {{92.8, 795.0}, {74.0, 54.0}}
+                                  Other, 0x115fa1b60, {{92.8, 795.0}, {74.0, 54.0}}
+                                Other, 0x115fa1c80, {{92.8, 795.0}, {74.0, 54.0}}
+                              Other, 0x115fa1da0, {{92.8, 795.0}, {74.0, 54.0}}
+                  Other, 0x115fa1ec0, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x115fa1fe0, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x115fa2100, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x115fa2220, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x115fa2340, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x115fa2460, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x115fa2580, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x115fa26a0, {{0.0, 791.0}, {402.0, 83.0}}
+Path to element:
+ →Application, 0x115f907e0, pid: 31512, label: 'Afterglow'
+Query chain:
+ →Find: Target Application 'com.lasmith1689.slot03'
+  Output: {
+    Application, 0x115ee2dc0, pid: 31512, label: 'Afterglow'
+  }
+)

@@ -1,0 +1,100 @@
+Optional(Attributes: Application, 0x1163b8f80, pid: 34769, label: 'Afterglow'
+Element subtree:
+ →Application, 0x1163b8f80, pid: 34769, label: 'Afterglow'
+    Window (Main), 0x1163b9f60, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1163c1870, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1163c1990, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1163b8ca0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1163bf150, {{0.0, 0.0}, {402.0, 874.0}}
+              Image, 0x1163c1ab0, {{82.0, -71.0}, {320.0, 269.0}}, label: 'Rays'
+              Other, 0x1163c1bd0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1163c1cf0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x1163c1e10, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x1163c1f30, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x1163c2050, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x1163c2170, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x1163c2290, {{0.0, 0.0}, {402.0, 874.0}}
+                            NavigationBar, 0x1163c23b0, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
+                              Button, 0x1163c24d0, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
+                            Other, 0x1163c25f0, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x1163c2710, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x1163c2830, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x1163c2950, {{0.0, 0.0}, {402.0, 874.0}}
+                                    SegmentedControl, 0x1163c2a70, {{34.0, 129.0}, {320.0, 31.0}}
+                                      Button, 0x1163c2b90, {{34.0, 129.0}, {80.0, 32.0}}, label: 'Downloads'
+                                      Button, 0x1163c2cb0, {{114.0, 129.0}, {80.0, 32.0}}, label: 'Requests', Selected
+                                      Button, 0x1163c2dd0, {{194.0, 129.0}, {80.0, 32.0}}, label: 'Calendar'
+                                      Button, 0x1163c2ef0, {{274.0, 129.0}, {80.0, 32.0}}, label: 'Watched'
+                                    ScrollView, 0x1163c3010, {{0.0, 160.0}, {402.0, 714.0}}
+                                      Other, 0x1163c3130, {{0.0, 160.0}, {402.0, 416.3}}
+                                        SegmentedControl, 0x1163c3250, {{34.0, 177.0}, {320.0, 31.0}}
+                                          Button, 0x1163c3370, {{34.0, 177.0}, {80.0, 32.0}}, label: 'Waiting (2)', Selected
+                                          Button, 0x1163c3490, {{114.0, 177.0}, {80.0, 32.0}}, label: 'Mine'
+                                          Button, 0x1163c35b0, {{194.0, 177.0}, {80.0, 32.0}}, label: 'All'
+                                          Button, 0x1163c36d0, {{274.0, 177.0}, {80.0, 32.0}}, label: 'Stuck'
+                                        Button, 0x1163c37f0, {{33.7, 227.0}, {50.7, 76.0}}, label: 'Open Dune: Part Two'
+                                          StaticText, 0x1163c3910, {{43.8, 239.8}, {30.3, 50.3}}, label: 'Dune: Part Two'
+                                          Image, 0x1163c3a30, {{33.7, 227.0}, {50.7, 76.0}}
+                                        StaticText, 0x1163c3b50, {{98.0, 243.0}, {190.3, 21.7}}, label: 'Dune: Part Two (2024)'
+                                        StaticText, 0x116781f50, {{98.0, 267.7}, {207.7, 19.3}}, label: 'Asked by anya · 2 weeks ago'
+                                        StaticText, 0x116782a70, {{39.0, 319.0}, {145.0, 14.3}}, label: 'WAITING FOR AN OK'
+                                        Button, 0x116782b90, {{34.0, 343.3}, {88.0, 34.3}}, label: 'Approve'
+                                        Button, 0x116782cb0, {{136.0, 350.3}, {80.3, 20.3}}, label: 'Turn down'
+                                        Button, 0x116782dd0, {{33.7, 402.7}, {50.7, 76.0}}, label: 'Open Blade Runner'
+                                          StaticText, 0x116782ef0, {{43.2, 415.5}, {31.7, 50.3}}, label: 'Blade Runner'
+                                          Image, 0x116783010, {{33.7, 402.7}, {50.7, 76.0}}
+                                        StaticText, 0x116783130, {{98.0, 418.7}, {172.7, 21.7}}, label: 'Blade Runner (1982)'
+                                        StaticText, 0x116783250, {{98.0, 443.3}, {203.7, 19.3}}, label: 'Asked by luke · 2 weeks ago'
+                                        StaticText, 0x116783370, {{39.0, 494.7}, {145.0, 14.3}}, label: 'WAITING FOR AN OK'
+                                        Button, 0x116783490, {{34.0, 519.0}, {88.0, 34.3}}, label: 'Approve'
+                                        Button, 0x1167835b0, {{136.0, 526.0}, {80.3, 20.3}}, label: 'Turn down'
+                                      Other, 0x1167836d0, {{0.0, 160.0}, {402.0, 714.0}}
+                                        Other, 0x1167837f0, {{0.0, 726.2}, {402.0, 147.8}}
+                                      Other, 0x116783910, {{0.0, 160.0}, {402.0, 714.0}}
+                                      Other, 0x116783a30, {{369.0, 188.0}, {30.0, 603.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                        Other, 0x116783b50, {{396.0, 724.0}, {3.0, 180.0}}
+                                      Other, 0x116783c70, {{369.0, 188.0}, {30.0, 603.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                        Other, 0x116783d90, {{396.0, 724.0}, {3.0, 180.0}}
+                            Other, 0x116783eb0, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x116783fd0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1167840f0, {{0.0, 791.0}, {402.0, 83.0}}
+                  Other, 0x116784210, {{0.0, 0.0}, {402.0, 874.0}}
+                    TabBar, 0x116784330, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                      Other, 0x116784450, {{21.0, 791.0}, {360.0, 62.0}}
+                        Other, 0x116784570, {{21.0, 791.0}, {74.0, 54.0}}
+                        Other, 0x116784690, {{21.0, 791.0}, {360.0, 62.0}}
+                          Button, 0x1167847b0, {{25.0, 795.0}, {74.0, 54.0}}, label: 'Home', Selected
+                            Image, 0x1167848d0, {{45.0, 801.0}, {33.3, 28.0}}, identifier: 'house.fill', label: 'home'
+                          Button, 0x1167849f0, {{92.8, 795.0}, {74.0, 54.0}}, label: 'Live'
+                            Image, 0x116784b10, {{112.8, 802.7}, {33.7, 24.7}}, identifier: 'dot.radiowaves.left.and.right', label: 'radio'
+                          Button, 0x116784c30, {{160.7, 795.0}, {80.7, 54.0}}, label: 'TV Shows'
+                            Image, 0x116784d50, {{183.7, 801.3}, {34.3, 27.0}}, identifier: 'tv.fill', label: 'tv'
+                          Button, 0x116784e70, {{235.2, 795.0}, {74.0, 54.0}}, label: 'Movies'
+                            Image, 0x116784f90, {{256.2, 802.3}, {33.0, 25.0}}, identifier: 'film.fill', label: 'movie'
+                          Button, 0x1167850b0, {{303.0, 795.0}, {74.0, 54.0}}, label: 'Sports'
+                            Image, 0x1167851d0, {{322.0, 802.3}, {36.3, 25.0}}, identifier: 'sportscourt.fill', label: 'sportscourt.fill'
+                        Other, 0x1167852f0, {{25.0, 795.0}, {74.0, 54.0}}
+                          Other, 0x116785410, {{25.0, 795.0}, {74.0, 54.0}}
+                            Other, 0x116785530, {{25.0, 795.0}, {74.0, 54.0}}
+                            Other, 0x116785650, {{25.0, 795.0}, {74.0, 54.0}}
+                              Other, 0x116785770, {{25.0, 795.0}, {74.0, 54.0}}
+                                Other, 0x116785890, {{25.0, 795.0}, {74.0, 54.0}}
+                                  Other, 0x1167859b0, {{25.0, 795.0}, {74.0, 54.0}}
+                                Other, 0x116785ad0, {{25.0, 795.0}, {74.0, 54.0}}
+                              Other, 0x116785bf0, {{25.0, 795.0}, {74.0, 54.0}}
+                  Other, 0x116785d10, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x116785e30, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x116785f50, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x116786070, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x116786190, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x1167862b0, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x1167863d0, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x1167864f0, {{0.0, 791.0}, {402.0, 83.0}}
+Path to element:
+ →Application, 0x1163b8f80, pid: 34769, label: 'Afterglow'
+Query chain:
+ →Find: Target Application 'com.lasmith1689.slot03'
+  Output: {
+    Application, 0x116e68d60, pid: 34769, label: 'Afterglow'
+  }
+)

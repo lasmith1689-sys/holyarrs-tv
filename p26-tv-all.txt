@@ -1,0 +1,88 @@
+Optional(Attributes: Application, 0x115fe9780, pid: 29382, label: 'Afterglow'
+Element subtree:
+ →Application, 0x115fe9780, pid: 29382, label: 'Afterglow'
+    Window (Main), 0x115fe98a0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x115fe9c60, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x115fe9d80, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x115fe99c0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x115fe9ae0, {{0.0, 0.0}, {402.0, 874.0}}
+              Image, 0x115fe9ea0, {{82.0, -71.0}, {320.0, 269.0}}, label: 'Rays'
+              Other, 0x115fe9fc0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x115fea0e0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x115fea200, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x115fea320, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x115fea440, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x115fea560, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x115fea680, {{0.0, 0.0}, {402.0, 874.0}}
+                            NavigationBar, 0x115fea7a0, {{0.0, 62.0}, {402.0, 114.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
+                              Button, 0x115fea8c0, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
+                              SearchField, 0x115fea9e0, {{16.0, 117.0}, {370.0, 44.0}}, label: 'Search every channel', placeholderValue: 'Search every channel'
+                                Image, 0x115feab00, {{28.0, 129.3}, {20.3, 18.7}}, identifier: 'magnifyingglass', label: 'Search'
+                            Other, 0x115feac20, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x115fead40, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x115feae60, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x115feaf80, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Image, 0x115feb0a0, {{82.0, -71.0}, {320.0, 269.0}}, label: 'Rays'
+                                    ScrollView, 0x115feb1c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x115feb2e0, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x115feb400, {{0.0, 0.0}, {402.0, 225.8}}
+                                        Other, 0x115feb520, {{0.0, 726.2}, {402.0, 147.8}}
+                                      Other, 0x115feb640, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x115feb760, {{0.0, 176.0}, {402.0, 153.0}}
+                                        Other, 0x115feb880, {{34.0, 193.0}, {334.0, 118.3}}
+                                          StaticText, 0x115feb9a0, {{34.0, 193.0}, {147.7, 31.3}}, label: 'All channels'
+                                          Button, 0x115febac0, {{34.0, 237.3}, {334.0, 34.0}}, label: 'US · SPORTS, 3'
+                                            StaticText, 0x115febbe0, {{46.0, 245.3}, {93.0, 18.0}}, label: 'US · SPORTS'
+                                            StaticText, 0x115febd00, {{325.0, 246.5}, {8.3, 15.7}}, label: '3'
+                                            Image, 0x115febe20, {{346.7, 247.0}, {8.3, 14.7}}, identifier: 'chevron.right', label: 'Forward'
+                                          Button, 0x115febf40, {{34.0, 277.3}, {334.0, 34.0}}, label: 'UK · NEWS, 2'
+                                            StaticText, 0x115fec060, {{46.0, 285.3}, {78.0, 18.0}}, label: 'UK · NEWS'
+                                            StaticText, 0x115fec180, {{325.3, 286.5}, {8.0, 15.7}}, label: '2'
+                                            Image, 0x115fec2a0, {{346.7, 287.0}, {8.3, 14.7}}, identifier: 'chevron.right', label: 'Forward'
+                                      Other, 0x115fec3c0, {{369.0, 176.0}, {30.0, 615.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                        Other, 0x115fec4e0, {{396.0, 589.0}, {3.0, 199.0}}
+                                      Other, 0x115fee200, {{369.0, 176.0}, {30.0, 615.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                        Other, 0x115fee320, {{396.0, 589.0}, {3.0, 199.0}}
+                            Other, 0x115fee440, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x115fee560, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x115fee680, {{0.0, 791.0}, {402.0, 83.0}}
+                  Other, 0x115fee7a0, {{0.0, 0.0}, {402.0, 874.0}}
+                    TabBar, 0x115fee8c0, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                      Other, 0x115fee9e0, {{21.0, 791.0}, {360.0, 62.0}}
+                        Other, 0x115feeb00, {{21.0, 791.0}, {74.0, 54.0}}
+                        Other, 0x115feec20, {{21.0, 791.0}, {360.0, 62.0}}
+                          Button, 0x115fef680, {{25.0, 795.0}, {74.0, 54.0}}, label: 'Home'
+                            Image, 0x115fef7a0, {{45.0, 801.0}, {33.3, 28.0}}, identifier: 'house.fill', label: 'home'
+                          Button, 0x115fef8c0, {{92.8, 795.0}, {74.0, 54.0}}, label: 'Live', Selected
+                            Image, 0x115fef9e0, {{112.8, 802.7}, {33.7, 24.7}}, identifier: 'dot.radiowaves.left.and.right', label: 'radio'
+                          Button, 0x115fefb00, {{160.7, 795.0}, {80.7, 54.0}}, label: 'TV Shows'
+                            Image, 0x115fefc20, {{183.7, 801.3}, {34.3, 27.0}}, identifier: 'tv.fill', label: 'tv'
+                          Button, 0x115fefd40, {{235.2, 795.0}, {74.0, 54.0}}, label: 'Movies'
+                            Image, 0x115fefe60, {{256.2, 802.3}, {33.0, 25.0}}, identifier: 'film.fill', label: 'movie'
+                          Button, 0x115feff80, {{303.0, 795.0}, {74.0, 54.0}}, label: 'Sports'
+                            Image, 0x115ff00a0, {{322.0, 802.3}, {36.3, 25.0}}, identifier: 'sportscourt.fill', label: 'sportscourt.fill'
+                        Other, 0x115ff01c0, {{92.8, 795.0}, {74.0, 54.0}}
+                          Other, 0x115ff02e0, {{92.8, 795.0}, {74.0, 54.0}}
+                            Other, 0x115ff0400, {{92.8, 795.0}, {74.0, 54.0}}
+                            Other, 0x115ff0520, {{92.8, 795.0}, {74.0, 54.0}}
+                              Other, 0x115ff0640, {{92.8, 795.0}, {74.0, 54.0}}
+                                Other, 0x115ff0760, {{92.8, 795.0}, {74.0, 54.0}}
+                                  Other, 0x115ff0880, {{92.8, 795.0}, {74.0, 54.0}}
+                                Other, 0x115ff09a0, {{92.8, 795.0}, {74.0, 54.0}}
+                              Other, 0x115ff0ac0, {{92.8, 795.0}, {74.0, 54.0}}
+                  Other, 0x115ff0be0, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x115ff0d00, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x115ff0e20, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x115ff0f40, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x115ff1060, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x115ff1180, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x115ff12a0, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x115ff13c0, {{0.0, 791.0}, {402.0, 83.0}}
+Path to element:
+ →Application, 0x115fe9780, pid: 29382, label: 'Afterglow'
+Query chain:
+ →Find: Target Application 'com.lasmith1689.slot03'
+  Output: {
+    Application, 0x115da7460, pid: 29382, label: 'Afterglow'
+  }
+)
