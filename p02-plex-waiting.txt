@@ -1,0 +1,28 @@
+Optional(Attributes: Application, 0x103c4d320, pid: 20907, label: 'Afterglow'
+Element subtree:
+ →Application, 0x103c4d320, pid: 20907, label: 'Afterglow'
+    Window (Main), 0x103c541b0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x103c4e410, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x103c59c50, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x103c46e80, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x103c54860, {{0.0, 0.0}, {402.0, 874.0}}
+              Image, 0x103c56450, {{90.7, -71.0}, {320.0, 269.0}}, label: 'Rays'
+              StaticText, 0x103c55950, {{41.5, 258.8}, {239.7, 60.0}}, label: 'Afterglow'
+              StaticText, 0x103c54f40, {{41.5, 326.8}, {232.7, 74.0}}, label: 'Movies, shows and music: browse, ask for and follow them from the couch.'
+              StaticText, 0x103c5a320, {{41.5, 416.8}, {208.0, 19.3}}, label: 'http://127.0.0.1:8799'
+              StaticText, 0x103c54510, {{63.5, 486.2}, {275.0, 49.0}}, label: 'Approve HolyArrs on Plex, then come back here.'
+              Button, 0x103c55600, {{63.7, 546.0}, {129.3, 34.7}}, label: 'Open Plex'
+                Image, 0x103c56e80, {{77.0, 554.7}, {17.0, 17.0}}, identifier: 'safari', label: 'Safari'
+                StaticText, 0x103c552a0, {{63.7, 546.0}, {129.3, 34.7}}, label: 'Open Plex'
+              ActivityIndicator, 0x103c4c5d0, {{63.7, 591.7}, {20.0, 20.0}}, value: 1
+                ActivityIndicator, 0x103c53ae0, {{63.7, 591.7}, {20.0, 20.0}}, value: 1
+              StaticText, 0x103c4f1d0, {{91.5, 591.5}, {132.3, 20.3}}, label: 'Waiting for Plex...'
+              Button, 0x103c51120, {{63.7, 623.0}, {52.7, 20.3}}, label: 'Cancel'
+Path to element:
+ →Application, 0x103c4d320, pid: 20907, label: 'Afterglow'
+Query chain:
+ →Find: Target Application 'com.lasmith1689.slot03'
+  Output: {
+    Application, 0x103c52d10, pid: 20907, label: 'Afterglow'
+  }
+)
