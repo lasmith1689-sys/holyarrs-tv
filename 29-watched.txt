@@ -1,0 +1,93 @@
+Optional(Attributes: Application, 0x11614dff0, pid: 27286, label: 'Afterglow'
+Element subtree:
+ →Application, 0x11614dff0, pid: 27286, label: 'Afterglow'
+    Window (Main), 0x117b38990, {{0.0, 0.0}, {1920.0, 1080.0}}
+      Other, 0x117b3a9d0, {{0.0, 0.0}, {1920.0, 1080.0}}
+        Other, 0x117b3aaf0, {{0.0, 0.0}, {1920.0, 1080.0}}
+          Other, 0x117b3a730, {{0.0, 0.0}, {1920.0, 1080.0}}
+            Other, 0x117b3a850, {{0.0, 0.0}, {1920.0, 1080.0}}
+              Image, 0x117b3ac10, {{980.0, -170.0}, {940.0, 640.0}}, label: 'Rays'
+              Other, 0x117b3ad30, {{0.0, 0.0}, {1920.0, 1080.0}}
+                Other, 0x117b3ae50, {{0.0, 0.0}, {1920.0, 1080.0}}
+                  Other, 0x117b3af70, {{0.0, 0.0}, {1920.0, 1080.0}}
+                    Other, 0x117b3b090, {{0.0, 0.0}, {1920.0, 1080.0}}
+                      Other, 0x117b3b1b0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                        Other, 0x117b3b2d0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                          Other, 0x117b3b3f0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                            Other, 0x117b3b510, {{0.0, 0.0}, {1920.0, 1080.0}}
+                              Other, 0x117b3b630, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                Other, 0x117b3b750, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                  Other, 0x117b3b870, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                    SegmentedControl, 0x117b3b990, {{160.0, 187.0}, {900.0, 69.0}}
+                                      Button, 0x117b3bab0, {{158.0, 186.4}, {229.0, 71.2}}, label: 'Downloads'
+                                      Button, 0x117b3bbd0, {{383.0, 186.4}, {229.0, 71.2}}, label: 'Requests'
+                                      Button, 0x117b3bcf0, {{608.0, 186.4}, {229.0, 71.2}}, label: 'Calendar'
+                                      Button, 0x117b3be10, {{833.0, 186.4}, {229.0, 71.2}}, label: 'Watched', Selected
+                                    ScrollView, 0x117b3bf30, {{0.0, 256.0}, {1920.0, 824.0}}
+                                      Other, 0x117b3c050, {{0.0, 256.0}, {1760.0, 880.0}}
+                                        StaticText, 0x117b3c170, {{160.0, 315.0}, {263.0, 77.0}}, label: 'Watched'
+                                        StaticText, 0x117b3c290, {{453.0, 296.0}, {460.0, 114.0}}, label: '4 watched · 2 deleted from the PC'
+                                        SegmentedControl, 0x117b3c3b0, {{1120.0, 319.0}, {640.0, 69.0}}, identifier: 'watchedFilter'
+                                          Button, 0x117b3c4d0, {{1118.0, 318.1}, {164.0, 71.7}}, label: 'All', Focused, Selected
+                                          Button, 0x117b3c5f0, {{1278.0, 318.1}, {164.0, 71.7}}, label: 'TV'
+                                          Button, 0x117b3c710, {{1438.0, 318.1}, {164.0, 71.7}}, label: 'Films'
+                                          Button, 0x117b3c830, {{1598.0, 318.1}, {164.0, 71.7}}, label: 'Deleted'
+                                        StaticText, 0x117b3c950, {{160.0, 434.0}, {1088.0, 35.0}}, identifier: 'watchedNote', label: 'Searching for Breaking Bad S5 E2. It shows in Downloads when HolyArrs finds a copy.'
+                                        Other, 0x117b3ca70, {{160.0, 505.0}, {1600.0, 118.0}}, identifier: 'watchedRow'
+                                          StaticText, 0x117b3cb90, {{160.0, 505.0}, {180.0, 36.0}}, label: 'Breaking Bad'
+                                          StaticText, 0x117b3ccb0, {{160.0, 549.0}, {152.0, 29.0}}, label: 'S5 E6 · Buyout'
+                                          StaticText, 0x117b3cdd0, {{160.0, 586.0}, {566.0, 37.0}}, label: 'Watched yesterday at 7:09 AM on iPhone'
+                                          StaticText, 0x117b3cef0, {{1217.0, 553.0}, {89.0, 22.0}}, label: 'DELETED'
+                                          Button, 0x117b3d010, {{1348.0, 528.0}, {412.0, 72.0}}, identifier: 'downloadAgain-e:tmdb1396:s05e06', label: 'Download again'
+                                            Image, 0x117b3d130, {{1390.0, 544.0}, {39.0, 39.0}}, identifier: 'arrow.down.circle', label: 'Arrow Down Circle'
+                                            StaticText, 0x117b3d250, {{1348.0, 528.0}, {412.0, 72.0}}, label: 'Download again'
+                                        Other, 0x117b3d370, {{160.0, 671.0}, {1601.0, 118.0}}, identifier: 'watchedRow'
+                                          StaticText, 0x117b3d490, {{160.0, 671.0}, {180.0, 36.0}}, label: 'Breaking Bad'
+                                          StaticText, 0x117b3d5b0, {{160.0, 715.0}, {168.0, 29.0}}, label: 'S5 E2 · Madrigal'
+                                          StaticText, 0x117b3d6d0, {{160.0, 752.0}, {385.0, 37.0}}, label: 'Watched Dec 5 on Apple TV'
+                                          StaticText, 0x117b3d7f0, {{1631.0, 719.0}, {117.0, 22.0}}, label: 'SEARCHING'
+                                        Other, 0x117b3d910, {{160.0, 837.0}, {1601.0, 81.0}}, identifier: 'watchedRow'
+                                          StaticText, 0x117b3da30, {{160.0, 837.0}, {167.0, 36.0}}, label: 'Heat (1995)'
+                                          StaticText, 0x117b3db50, {{160.0, 881.0}, {474.0, 37.0}}, label: 'Watched Dec 2 on iPhone · 2 times'
+                                          StaticText, 0x117b3dc70, {{1641.0, 867.0}, {107.0, 22.0}}, label: 'ON THE PC'
+                                        Other, 0x117b3dd90, {{160.0, 966.0}, {1601.0, 118.0}}, identifier: 'watchedRow'
+                                          StaticText, 0x117b3deb0, {{160.0, 966.0}, {180.0, 36.0}}, label: 'Breaking Bad'
+                                          StaticText, 0x117b3dfd0, {{160.0, 1010.0}, {234.0, 29.0}}, label: 'S5 E1 · Live Free or Die'
+                                          StaticText, 0x117b3e0f0, {{160.0, 1047.0}, {404.0, 37.0}}, label: 'Watched Nov 28 on Apple TV'
+                                          StaticText, 0x117b3e210, {{1697.0, 1014.0}, {51.0, 22.0}}, label: 'KEPT'
+                                      Other, 0x117b3e330, {{0.0, 0.0}, {0.0, 0.0}}, label: '0 pages', value: 0%
+                                        Other, 0x117b3e450, {{1914.0, 259.0}, {3.0, 664.0}}
+                                      Other, 0x117b3e570, {{0.0, 0.0}, {0.0, 0.0}}, label: '0 pages', value: 0%
+                                        Other, 0x117b3e690, {{1914.0, 259.0}, {3.0, 664.0}}
+                Other, 0x117b3e7b0, {{0.0, 46.0}, {1920.0, 68.0}}
+                  TabBar, 0x117b3e8d0, {{0.0, 46.0}, {1920.0, 68.0}}, label: 'Menu'
+                    Other, 0x117b3e9f0, {{80.0, 46.0}, {200.0, 68.0}}
+                      Other, 0x117b3eb10, {{80.0, 46.0}, {200.0, 68.0}}
+                    Other, 0x117b3ec30, {{280.0, 46.0}, {1360.0, 68.0}}
+                      Other, 0x117b3ed50, {{336.0, 52.0}, {206.0, 56.0}}
+                    Other, 0x117b3ee70, {{330.0, 46.0}, {1260.0, 68.0}}
+                      ScrollView, 0x117b3ef90, {{330.0, 46.0}, {1260.0, 68.0}}
+                        Button, 0x117b3f0b0, {{371.0, 61.5}, {136.0, 37.0}}, identifier: 'house', label: 'Home'
+                          Image, 0x117b3f1d0, {{371.0, 61.5}, {43.0, 37.0}}, identifier: 'house', label: 'home'
+                        Button, 0x117b3f2f0, {{572.0, 62.5}, {112.0, 35.0}}, identifier: 'dot.radiowaves.left.and.right', label: 'Live'
+                          Image, 0x117b3f410, {{572.0, 63.5}, {44.0, 32.0}}, identifier: 'dot.radiowaves.left.and.right', label: 'radio'
+                        Button, 0x117b3f530, {{749.0, 62.0}, {192.0, 36.0}}, identifier: 'tv', label: 'TV Shows'
+                          Image, 0x117b3f650, {{749.0, 62.0}, {44.0, 36.0}}, identifier: 'tv', label: 'tv'
+                        Button, 0x117b3f770, {{1006.0, 62.5}, {151.0, 35.0}}, identifier: 'film', label: 'Movies'
+                          Image, 0x117b3f890, {{1006.0, 63.5}, {42.0, 33.0}}, identifier: 'film', label: 'movie'
+                        Button, 0x117b3f9b0, {{1222.0, 62.5}, {150.0, 35.0}}, identifier: 'sportscourt', label: 'Sports'
+                          Image, 0x117b3fad0, {{1222.0, 63.5}, {47.0, 33.0}}, identifier: 'sportscourt', label: 'sportscourt'
+                        Button, 0x117b3fbf0, {{1437.0, 62.5}, {38.0, 35.0}}, identifier: 'magnifyingglass', label: 'Search'
+                          Image, 0x117b3fd10, {{1437.0, 62.5}, {34.0, 35.0}}, identifier: 'magnifyingglass', label: 'Search'
+                        Button, 0x117b3fe30, {{1540.0, 61.5}, {41.0, 37.0}}, identifier: 'gearshape', label: 'Settings'
+                          Image, 0x117b3ff50, {{1540.0, 61.5}, {37.0, 37.0}}, identifier: 'gearshape', label: 'gearshape'
+                    Other, 0x117b40070, {{1640.0, 46.0}, {200.0, 68.0}}
+                      Other, 0x117b40190, {{1640.0, 46.0}, {200.0, 68.0}}
+Path to element:
+ →Application, 0x11614dff0, pid: 27286, label: 'Afterglow'
+Query chain:
+ →Find: Target Application 'com.lasmith1689.slot03'
+  Output: {
+    Application, 0x11614e330, pid: 27286, label: 'Afterglow'
+  }
+)

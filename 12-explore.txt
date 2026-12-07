@@ -1,0 +1,254 @@
+Optional(Attributes: Application, 0x10fd30280, pid: 17108, label: 'Afterglow'
+Element subtree:
+ →Application, 0x10fd30280, pid: 17108, label: 'Afterglow'
+    Window (Main), 0x10fd28780, {{0.0, 0.0}, {1920.0, 1080.0}}
+      Other, 0x10fd308c0, {{0.0, 0.0}, {1920.0, 1080.0}}
+        Other, 0x10fd309e0, {{0.0, 0.0}, {1920.0, 1080.0}}
+          Other, 0x10fd27f40, {{0.0, 0.0}, {1920.0, 1080.0}}
+            Other, 0x10fd28360, {{0.0, 0.0}, {1920.0, 1080.0}}
+              Image, 0x10fd30b00, {{980.0, -170.0}, {940.0, 640.0}}, label: 'Rays'
+              Other, 0x10fd30c20, {{0.0, 0.0}, {1920.0, 1080.0}}
+                Other, 0x10fd30d40, {{0.0, 0.0}, {1920.0, 1080.0}}
+                  Other, 0x10fd30e60, {{0.0, 0.0}, {1920.0, 1080.0}}
+                    Other, 0x10fd30f80, {{0.0, 0.0}, {1920.0, 1080.0}}
+                      Other, 0x10fd310a0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                        Other, 0x10fd311c0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                          Other, 0x10fd312e0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                            Other, 0x10fd31400, {{0.0, 0.0}, {1920.0, 1080.0}}
+                              Other, 0x10fd31520, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                Other, 0x10fd31640, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                  Other, 0x10fd31760, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                    Image, 0x10fd31880, {{980.0, -170.0}, {940.0, 640.0}}, label: 'Rays'
+                                    ScrollView, 0x10fd319a0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                      Other, 0x10fd31ac0, {{0.0, -2196.0}, {1760.0, 5485.0}}
+                                        StaticText, 0x10fd31be0, {{110.0, -1968.0}, {570.0, 96.0}}, label: 'Dune: Part Two'
+                                        StaticText, 0x10fd31d00, {{110.0, -1850.0}, {116.0, 58.0}}, label: '2024'
+                                        StaticText, 0x10fd31e20, {{246.0, -1850.0}, {128.0, 58.0}}, label: 'Movie'
+                                        StaticText, 0x10fd31f40, {{394.0, -1850.0}, {321.0, 58.0}}, label: 'Science Fiction'
+                                        StaticText, 0x10fd32060, {{735.0, -1850.0}, {140.0, 58.0}}, label: 'Drama'
+                                        StaticText, 0x10fd32180, {{905.0, -1830.0}, {172.0, 18.0}}, label: 'WAITING FOR AN OK'
+                                        StaticText, 0x10fd322a0, {{110.0, -1770.0}, {725.0, 32.0}}, label: 'Dune: Part Two (2024): a stand-in summary for the screen check.'
+                                        Button, 0x10fd323c0, {{110.0, -1716.0}, {290.0, 60.0}}, label: 'More info'
+                                          Image, 0x10fd324e0, {{171.0, -1701.0}, {29.0, 29.0}}, identifier: 'info.circle', label: 'Info'
+                                          StaticText, 0x10fd32600, {{110.0, -1716.0}, {290.0, 60.0}}, label: 'More info'
+                                        Button, 0x10fd32720, {{430.0, -1716.0}, {170.0, 60.0}}, label: 'Next title'
+                                          Image, 0x10fd32840, {{474.0, -1698.0}, {15.0, 25.0}}, identifier: 'chevron.right', label: 'Forward'
+                                          StaticText, 0x10fd32960, {{430.0, -1716.0}, {170.0, 60.0}}, label: 'Next'
+                                        Button, 0x10fd32a80, {{630.0, -1716.0}, {387.0, 60.0}}, label: 'Find'
+                                          Image, 0x10fd32ba0, {{672.0, -1700.0}, {28.0, 28.0}}, identifier: 'magnifyingglass', label: 'Search'
+                                          StaticText, 0x10fd32cc0, {{630.0, -1716.0}, {387.0, 60.0}}, label: 'Find a movie or show'
+                                        StaticText, 0x10fd32de0, {{160.0, -1546.0}, {303.0, 41.0}}, label: 'Continue Watching'
+                                        ScrollView, 0x10fd32f00, {{0.0, -1487.0}, {1920.0, 368.0}}
+                                          Other, 0x10fd33020, {{80.0, -1487.0}, {1680.0, 368.0}}
+                                            Other, 0x10fd33140, {{159.5, -1457.5}, {1521.0, 308.5}}
+                                              Button, 0x10fd33260, {{159.5, -1457.5}, {481.0, 308.5}}, label: 'Resume The Matrix, 1h 24m left'
+                                                StaticText, 0x10fd33380, {{336.0, -1338.0}, {129.0, 32.0}}, label: 'The Matrix'
+                                                StaticText, 0x10fd334a0, {{180.0, -1259.0}, {145.0, 34.0}}, label: 'The Matrix'
+                                                Image, 0x10fd335c0, {{587.0, -1423.0}, {21.0, 24.0}}, identifier: 'play.fill', label: 'Play'
+                                                StaticText, 0x10d0b0f30, {{160.0, -1175.0}, {208.0, 26.0}}, label: '1h 24m left · on iPhone'
+                                              Button, 0x10d0b1bd0, {{679.5, -1457.5}, {481.0, 308.5}}, label: 'Resume Breaking Bad, S5 E3, 27m left'
+                                                Image, 0x10d0b1cf0, {{680.0, -1457.0}, {480.0, 270.0}}
+                                                StaticText, 0x10d0b1e10, {{700.0, -1259.0}, {181.0, 34.0}}, label: 'Breaking Bad'
+                                                Image, 0x10d0b1f30, {{1107.0, -1423.0}, {21.0, 24.0}}, identifier: 'play.fill', label: 'Play'
+                                                StaticText, 0x10d0b2050, {{680.0, -1175.0}, {272.0, 26.0}}, label: 'S5 E3 · 27m left · on Apple TV'
+                                              Button, 0x10d0b2170, {{1199.5, -1457.5}, {481.0, 308.5}}, label: 'Resume Sicario, 1h 10m left, On Demand'
+                                                StaticText, 0x10d0b2290, {{1398.0, -1338.0}, {84.0, 32.0}}, label: 'Sicario'
+                                                StaticText, 0x10d0b23b0, {{1220.0, -1259.0}, {96.0, 34.0}}, label: 'Sicario'
+                                                StaticText, 0x10d0b24d0, {{1200.0, -1175.0}, {351.0, 26.0}}, label: '1h 10m left · On Demand · on Apple TV'
+                                        ScrollView, 0x10d0b25f0, {{0.0, -1069.0}, {1920.0, 114.0}}
+                                          Other, 0x10d0b2710, {{80.0, -1069.0}, {1962.0, 114.0}}
+                                            Button, 0x10d0b2830, {{160.0, -1049.0}, {382.0, 74.0}}, identifier: 'shortcut-Live & On Demand', label: 'Live & On Demand'
+                                              Image, 0x10d0b2950, {{215.0, -1024.0}, {35.0, 24.0}}, identifier: 'dot.radiowaves.left.and.right', label: 'Radio'
+                                              StaticText, 0x10d0b2a70, {{160.0, -1049.0}, {382.0, 74.0}}, label: 'Live & On Demand'
+                                            Button, 0x10d0b2b90, {{566.0, -1049.0}, {233.0, 74.0}}, identifier: 'shortcut-Guide', label: 'Guide'
+                                              Image, 0x10d0b2cb0, {{622.0, -1024.0}, {31.0, 24.0}}, identifier: 'list.bullet.rectangle', label: 'list.bullet.rectangle'
+                                              StaticText, 0x10d0b2dd0, {{566.0, -1049.0}, {233.0, 74.0}}, label: 'Guide'
+                                            Button, 0x10d0b2ef0, {{823.0, -1049.0}, {284.0, 74.0}}, identifier: 'shortcut-TV Shows', label: 'TV Shows'
+                                              Image, 0x10d0b3010, {{879.0, -1026.0}, {33.0, 27.0}}, identifier: 'tv', label: 'Tv'
+                                              StaticText, 0x10d0b3130, {{823.0, -1049.0}, {284.0, 74.0}}, label: 'TV Shows'
+                                            Button, 0x10d0b3250, {{1131.0, -1049.0}, {248.0, 74.0}}, identifier: 'shortcut-Movies', label: 'Movies'
+                                              Image, 0x10d0b3370, {{1187.0, -1024.0}, {31.0, 24.0}}, identifier: 'film', label: 'Movie'
+                                              StaticText, 0x10d0b3490, {{1131.0, -1049.0}, {248.0, 74.0}}, label: 'Movies'
+                                            Button, 0x10d0b35b0, {{1403.0, -1049.0}, {246.0, 74.0}}, identifier: 'shortcut-Sports', label: 'Sports'
+                                              Image, 0x10d0b36d0, {{1459.0, -1024.0}, {35.0, 24.0}}, identifier: 'sportscourt', label: 'sportscourt'
+                                              StaticText, 0x10d0b37f0, {{1403.0, -1049.0}, {246.0, 74.0}}, label: 'Sports'
+                                            Button, 0x10d0b3910, {{1673.0, -1049.0}, {289.0, 74.0}}, identifier: 'shortcut-Downloads', label: 'Downloads'
+                                              Image, 0x10d0b3a30, {{1728.0, -1026.0}, {27.0, 27.0}}, identifier: 'arrow.down.circle', label: 'Arrow Down Circle'
+                                              StaticText, 0x10d0b3b50, {{1673.0, -1049.0}, {289.0, 74.0}}, label: 'Downloads'
+                                        StaticText, 0x10d0b3c70, {{159.5, -905.5}, {1601.0, 126.0}}, label: 'IPTV: Runs out in 9 days (Dec 16, 2026), Renew to keep Live TV, live sports and On Demand working. Settings lists every subscription.'
+                                          Image, 0x10d0b3d90, {{191.0, -874.0}, {40.0, 40.0}}, identifier: 'exclamationmark.circle.fill', label: 'exclamationmark.circle.fill'
+                                          StaticText, 0x10d0b3eb0, {{258.0, -877.0}, {502.0, 34.0}}, label: 'IPTV: Runs out in 9 days (Dec 16, 2026)'
+                                          StaticText, 0x10d0b3fd0, {{258.0, -835.0}, {876.0, 27.0}}, label: 'Renew to keep Live TV, live sports and On Demand working. Settings lists every subscription.'
+                                        StaticText, 0x10d0b40f0, {{170.0, -727.0}, {503.0, 58.0}}, label: '2 waiting for your OK'
+                                        StaticText, 0x10d0b4210, {{708.0, -728.0}, {436.0, 58.0}}, label: '1 need a decision'
+                                        StaticText, 0x10d0b4330, {{1174.0, -728.0}, {583.0, 58.0}}, label: 'See Requests in Downloads'
+                                        StaticText, 0x10d0b4450, {{160.0, -619.0}, {188.0, 41.0}}, label: 'Just arrived'
+                                        StaticText, 0x10d0b4570, {{160.0, -574.0}, {298.0, 27.0}}, label: 'New in the Library this fortnight'
+                                        ScrollView, 0x10d0b4690, {{0.0, -529.0}, {1920.0, 368.0}}
+                                          Other, 0x10d0b47b0, {{80.0, -529.0}, {1160.0, 368.0}}
+                                            Other, 0x10d0b48d0, {{159.5, -499.5}, {1001.0, 308.5}}
+                                              Button, 0x10d0b49f0, {{159.5, -499.5}, {481.0, 308.5}}, label: 'The Matrix, 1999'
+                                                Image, 0x10d0b4b10, {{160.0, -499.0}, {480.0, 270.0}}
+                                                Image, 0x10d0b4c30, {{180.0, -339.0}, {60.0, 90.0}}
+                                                StaticText, 0x10d0b4d50, {{519.0, -480.0}, {97.0, 18.0}}, label: 'IN LIBRARY'
+                                                StaticText, 0x10d0b4e70, {{160.0, -217.0}, {117.0, 26.0}}, label: 'Added today'
+                                              Button, 0x10d0b4f90, {{679.5, -499.5}, {481.0, 308.5}}, label: 'Breaking Bad, 2008'
+                                                Image, 0x10d0b50b0, {{680.0, -499.0}, {480.0, 270.0}}
+                                                StaticText, 0x10d0b51d0, {{700.0, -285.0}, {193.0, 36.0}}, label: 'Breaking Bad'
+                                                StaticText, 0x10d0b52f0, {{1039.0, -480.0}, {97.0, 18.0}}, label: 'IN LIBRARY'
+                                                StaticText, 0x10d0b5410, {{680.0, -217.0}, {184.0, 26.0}}, label: 'S5 · 3 new episodes'
+                                        StaticText, 0x10d0b5530, {{160.0, -111.0}, {152.0, 41.0}}, label: 'Following'
+                                        ScrollView, 0x10d0b5650, {{0.0, -52.0}, {1920.0, 368.0}}
+                                          Other, 0x10d0b5770, {{80.0, -52.0}, {640.0, 368.0}}
+                                            Other, 0x10d0b5890, {{159.5, -22.5}, {481.0, 308.5}}
+                                              Button, 0x10d0b59b0, {{159.5, -22.5}, {481.0, 308.5}}, label: 'Breaking Bad, 2008'
+                                                Image, 0x10d0b5ad0, {{160.0, -22.0}, {480.0, 270.0}}
+                                                StaticText, 0x10d0b5bf0, {{180.0, 192.0}, {193.0, 36.0}}, label: 'Breaking Bad'
+                                                StaticText, 0x10d0b5d10, {{519.0, -3.0}, {97.0, 18.0}}, label: 'IN LIBRARY'
+                                                StaticText, 0x10d0b5e30, {{160.0, 260.0}, {51.0, 26.0}}, label: '2008'
+                                        StaticText, 0x10d0b5f50, {{160.0, 366.0}, {208.0, 41.0}}, label: 'Coming soon'
+                                        ScrollView, 0x10d0b6070, {{0.0, 425.0}, {1920.0, 368.0}}
+                                          Other, 0x10d0b6190, {{80.0, 425.0}, {640.0, 368.0}}
+                                            Other, 0x10d0b62b0, {{159.5, 454.5}, {481.0, 308.5}}
+                                              Button, 0x10d0b63d0, {{159.5, 454.5}, {481.0, 308.5}}, label: 'Interstellar, 2014'
+                                                Image, 0x10d0b64f0, {{160.0, 455.0}, {480.0, 270.0}}
+                                                StaticText, 0x10d0b6610, {{180.0, 669.0}, {162.0, 36.0}}, label: 'Interstellar'
+                                                StaticText, 0x10d0b6730, {{519.0, 474.0}, {97.0, 18.0}}, label: 'IN LIBRARY'
+                                                StaticText, 0x10d0b6850, {{160.0, 737.0}, {147.0, 26.0}}, label: 'Digital on Friday'
+                                        StaticText, 0x10d0b6970, {{160.0, 843.0}, {166.0, 58.0}}, label: 'Browse'
+                                        Button, 0x10d0b6a90, {{352.5, 841.8}, {94.0, 60.5}}, identifier: 'browse-all', label: 'All', Focused, Selected
+                                        Button, 0x10d0b6bb0, {{461.0, 844.0}, {141.0, 56.0}}, identifier: 'browse-movies', label: 'Movies'
+                                        Button, 0x10d0b6e20, {{620.0, 844.0}, {136.0, 56.0}}, identifier: 'browse-shows', label: 'Shows'
+                                        Button, 0x10d0b6f40, {{774.0, 844.0}, {127.0, 56.0}}, identifier: 'browse-music', label: 'Music'
+                                        StaticText, 0x10d0b7060, {{160.0, 951.0}, {214.0, 41.0}}, label: 'Trending now'
+                                        ScrollView, 0x10d0b7180, {{0.0, 1010.0}, {1920.0, 368.0}}
+                                          Other, 0x10d0b72a0, {{80.0, 1010.0}, {7400.0, 368.0}}
+                                            Other, 0x10d0b73c0, {{159.5, 1039.5}, {2041.0, 308.5}}
+                                              Button, 0x10d0b74e0, {{159.5, 1039.5}, {481.0, 308.5}}, label: 'Dune, 2021'
+                                                Image, 0x10d0b7600, {{160.0, 1040.0}, {480.0, 270.0}}
+                                                StaticText, 0x10d0b7720, {{180.0, 1254.0}, {77.0, 36.0}}, label: 'Dune'
+                                                StaticText, 0x10d0b7840, {{160.0, 1322.0}, {46.0, 26.0}}, label: '2021'
+                                              Button, 0x10d0b7960, {{679.5, 1039.5}, {481.0, 308.5}}, label: 'Dune: Part Two, 2024'
+                                                Image, 0x10d0b7a80, {{680.0, 1040.0}, {480.0, 270.0}}
+                                                StaticText, 0x10d0b7ba0, {{700.0, 1254.0}, {219.0, 36.0}}, label: 'Dune: Part Two'
+                                                StaticText, 0x10d0b7cc0, {{964.0, 1059.0}, {172.0, 18.0}}, label: 'WAITING FOR AN OK'
+                                                StaticText, 0x10d0b7de0, {{680.0, 1322.0}, {50.0, 26.0}}, label: '2024'
+                                              Button, 0x10d0b7f00, {{1199.5, 1039.5}, {481.0, 308.5}}, label: 'The Dark Knight, 2008'
+                                                Image, 0x10d0b8020, {{1200.0, 1040.0}, {480.0, 270.0}}
+                                                StaticText, 0x10d0b8140, {{1220.0, 1254.0}, {234.0, 36.0}}, label: 'The Dark Knight'
+                                                StaticText, 0x10d0b8260, {{1200.0, 1322.0}, {51.0, 26.0}}, label: '2008'
+                                              Button, 0x10d0b8380, {{1719.5, 1039.5}, {481.0, 308.5}}, label: 'Pulp Fiction, 1994'
+                                                Image, 0x10d0b84a0, {{1720.0, 1040.0}, {480.0, 270.0}}
+                                                StaticText, 0x10d0b85c0, {{1740.0, 1254.0}, {171.0, 36.0}}, label: 'Pulp Fiction'
+                                                StaticText, 0x10d0b86e0, {{1720.0, 1322.0}, {48.0, 26.0}}, label: '1994'
+                                        StaticText, 0x10d0b8800, {{160.0, 1428.0}, {460.0, 41.0}}, label: 'Because you have The Matrix'
+                                        StaticText, 0x10d0b8920, {{160.0, 1473.0}, {252.0, 27.0}}, label: 'Science fiction with a twist'
+                                        ScrollView, 0x10d0b8a40, {{0.0, 1518.0}, {1920.0, 368.0}}
+                                          Other, 0x10d0b8b60, {{80.0, 1518.0}, {3760.0, 368.0}}
+                                            Other, 0x10d0b8c80, {{159.5, 1547.5}, {2041.0, 308.5}}
+                                              Button, 0x10d0b8da0, {{159.5, 1547.5}, {481.0, 308.5}}, label: 'The Dark Knight, 2008'
+                                                Image, 0x10d0b8ec0, {{160.0, 1548.0}, {480.0, 270.0}}
+                                                StaticText, 0x10d0b8fe0, {{180.0, 1762.0}, {234.0, 36.0}}, label: 'The Dark Knight'
+                                                StaticText, 0x10d0b9100, {{160.0, 1830.0}, {51.0, 26.0}}, label: '2008'
+                                              Button, 0x10d0b9220, {{679.5, 1547.5}, {481.0, 308.5}}, label: 'Pulp Fiction, 1994'
+                                                Image, 0x10d0b9340, {{680.0, 1548.0}, {480.0, 270.0}}
+                                                StaticText, 0x10d0b9460, {{700.0, 1762.0}, {171.0, 36.0}}, label: 'Pulp Fiction'
+                                                StaticText, 0x10d0b9580, {{680.0, 1830.0}, {48.0, 26.0}}, label: '1994'
+                                              Button, 0x10d0b96a0, {{1199.5, 1547.5}, {481.0, 308.5}}, label: 'Forrest Gump, 1994'
+                                                Image, 0x10d0b97c0, {{1200.0, 1548.0}, {480.0, 270.0}}
+                                                StaticText, 0x10d0b98e0, {{1220.0, 1762.0}, {199.0, 36.0}}, label: 'Forrest Gump'
+                                                StaticText, 0x10d0b9a00, {{1200.0, 1830.0}, {48.0, 26.0}}, label: '1994'
+                                              Button, 0x10d0b9b20, {{1719.5, 1547.5}, {481.0, 308.5}}, label: 'Fight Club, 1999'
+                                                Image, 0x10d0b9c40, {{1720.0, 1548.0}, {480.0, 270.0}}
+                                                StaticText, 0x10d0b9d60, {{1740.0, 1762.0}, {149.0, 36.0}}, label: 'Fight Club'
+                                                StaticText, 0x10d0b9e80, {{1720.0, 1830.0}, {48.0, 26.0}}, label: '1999'
+                                        StaticText, 0x10d0b9fa0, {{160.0, 1936.0}, {263.0, 41.0}}, label: 'Browse by genre'
+                                        ScrollView, 0x10d0ba0c0, {{0.0, 1995.0}, {1920.0, 260.0}}
+                                          Other, 0x10d0ba1e0, {{80.0, 1995.0}, {1440.0, 260.0}}
+                                            Other, 0x10d0ba300, {{159.5, 2013.0}, {1281.0, 225.0}}
+                                              Button, 0x10d0ba420, {{159.5, 2013.0}, {401.0, 225.0}}, label: 'Science Fiction'
+                                                Image, 0x10d0ba540, {{160.0, 2013.0}, {400.0, 225.0}}, label: 'Science Fiction'
+                                                StaticText, 0x10d0ba660, {{159.5, 2013.0}, {401.0, 225.0}}, label: 'Science Fiction'
+                                              Button, 0x10d0ba780, {{599.5, 2013.0}, {401.0, 225.0}}, label: 'Drama'
+                                                Image, 0x10d0ba8a0, {{600.0, 2013.0}, {400.0, 225.0}}, label: 'Drama'
+                                                StaticText, 0x10d0ba9c0, {{599.5, 2013.0}, {401.0, 225.0}}, label: 'Drama'
+                                              Button, 0x10d0baae0, {{1039.5, 2013.0}, {401.0, 225.0}}, label: 'Sci-Fi & Fantasy'
+                                                Image, 0x10d0bac00, {{1040.0, 2013.0}, {400.0, 225.0}}, label: 'Sci-Fi & Fantasy'
+                                                StaticText, 0x10d0bad20, {{1039.5, 2013.0}, {401.0, 225.0}}, label: 'Sci-Fi & Fantasy'
+                                        StaticText, 0x10d0bae40, {{160.0, 2305.0}, {232.0, 41.0}}, label: 'Popular shows'
+                                        ScrollView, 0x10d0baf60, {{0.0, 2364.0}, {1920.0, 368.0}}
+                                          Other, 0x10d0bb080, {{80.0, 2364.0}, {3240.0, 368.0}}
+                                            Other, 0x10d0bb1a0, {{159.5, 2393.5}, {2041.0, 308.5}}
+                                              Button, 0x10d0bb2c0, {{159.5, 2393.5}, {481.0, 308.5}}, label: 'Breaking Bad, 2008'
+                                                Image, 0x10d0bb3e0, {{160.0, 2394.0}, {480.0, 270.0}}
+                                                StaticText, 0x10d0bb500, {{180.0, 2608.0}, {193.0, 36.0}}, label: 'Breaking Bad'
+                                                StaticText, 0x10d0bb620, {{519.0, 2413.0}, {97.0, 18.0}}, label: 'IN LIBRARY'
+                                                StaticText, 0x10d0bb740, {{160.0, 2676.0}, {51.0, 26.0}}, label: '2008'
+                                              Button, 0x10d0bb860, {{679.5, 2393.5}, {481.0, 308.5}}, label: 'The Last of Us, 2023'
+                                                Image, 0x10d0bb980, {{680.0, 2394.0}, {480.0, 270.0}}
+                                                StaticText, 0x10d0bbaa0, {{700.0, 2608.0}, {206.0, 36.0}}, label: 'The Last of Us'
+                                                StaticText, 0x10d0bbbc0, {{680.0, 2676.0}, {50.0, 26.0}}, label: '2023'
+                                              Button, 0x10d0bbce0, {{1199.5, 2393.5}, {481.0, 308.5}}, label: 'House of the Dragon, 2022'
+                                                Image, 0x10d0bbe00, {{1200.0, 2394.0}, {480.0, 270.0}}
+                                                StaticText, 0x10d0bbf20, {{1220.0, 2608.0}, {298.0, 36.0}}, label: 'House of the Dragon'
+                                                StaticText, 0x10d0bc040, {{1200.0, 2676.0}, {49.0, 26.0}}, label: '2022'
+                                              Button, 0x10d0bc160, {{1719.5, 2393.5}, {481.0, 308.5}}, label: 'Game of Thrones, 2011'
+                                                Image, 0x10d0bc280, {{1720.0, 2394.0}, {480.0, 270.0}}
+                                                StaticText, 0x10d0bc3a0, {{1740.0, 2608.0}, {248.0, 36.0}}, label: 'Game of Thrones'
+                                                StaticText, 0x10d0bc4c0, {{1720.0, 2676.0}, {44.0, 26.0}}, label: '2011'
+                                        StaticText, 0x10d0bc5e0, {{160.0, 2782.0}, {291.0, 41.0}}, label: 'Top-rated classics'
+                                        ScrollView, 0x10d0bc700, {{0.0, 2841.0}, {1920.0, 368.0}}
+                                          Other, 0x10d0bc820, {{80.0, 2841.0}, {2200.0, 368.0}}
+                                            Other, 0x10d0bc940, {{159.5, 2870.5}, {2041.0, 308.5}}
+                                              Button, 0x10d0bca60, {{159.5, 2870.5}, {481.0, 308.5}}, label: 'Pulp Fiction, 1994'
+                                                Image, 0x10d0bcb80, {{160.0, 2871.0}, {480.0, 270.0}}
+                                                StaticText, 0x10d0bcca0, {{180.0, 3085.0}, {171.0, 36.0}}, label: 'Pulp Fiction'
+                                                StaticText, 0x10d0bcdc0, {{160.0, 3153.0}, {48.0, 26.0}}, label: '1994'
+                                              Button, 0x10fd336e0, {{679.5, 2870.5}, {481.0, 308.5}}, label: 'Forrest Gump, 1994'
+                                                Image, 0x10fd33800, {{680.0, 2871.0}, {480.0, 270.0}}
+                                                StaticText, 0x10fd33920, {{700.0, 3085.0}, {199.0, 36.0}}, label: 'Forrest Gump'
+                                                StaticText, 0x10fd33a40, {{680.0, 3153.0}, {48.0, 26.0}}, label: '1994'
+                                              Button, 0x10fd33b60, {{1199.5, 2870.5}, {481.0, 308.5}}, label: 'Fight Club, 1999'
+                                                Image, 0x10fd33c80, {{1200.0, 2871.0}, {480.0, 270.0}}
+                                                StaticText, 0x10fd33da0, {{1220.0, 3085.0}, {149.0, 36.0}}, label: 'Fight Club'
+                                                StaticText, 0x10fd33ec0, {{1200.0, 3153.0}, {48.0, 26.0}}, label: '1999'
+                                              Button, 0x10fd33fe0, {{1719.5, 2870.5}, {481.0, 308.5}}, label: 'The Lord of the Rings: The Fellowship of the Ring, 2001'
+                                                Image, 0x10fd34100, {{1720.0, 2871.0}, {480.0, 270.0}}
+                                                StaticText, 0x10fd34220, {{1740.0, 3049.0}, {383.0, 72.0}}, label: 'The Lord of the Rings: The Fellowship of the Ring'
+                                                StaticText, 0x10fd34340, {{1720.0, 3153.0}, {47.0, 26.0}}, label: '2001'
+                                      Other, 0x10fd34660, {{0.0, 0.0}, {0.0, 0.0}}, label: '0 pages', value: 0%
+                                        Other, 0x10fd34780, {{1914.0, 405.0}, {3.0, 197.0}}
+                                      Other, 0x10fd348a0, {{0.0, 0.0}, {0.0, 0.0}}, label: '0 pages', value: 0%
+                                        Other, 0x10fd349c0, {{1914.0, 405.0}, {3.0, 197.0}}
+                Other, 0x10fd34ae0, {{0.0, -2150.0}, {1920.0, 68.0}}
+                  TabBar, 0x10fd34c00, {{0.0, -2150.0}, {1920.0, 68.0}}, label: 'Menu'
+                    Other, 0x10fd34d20, {{80.0, -2150.0}, {200.0, 68.0}}
+                      Other, 0x10fd34e40, {{80.0, -2150.0}, {200.0, 68.0}}
+                    Other, 0x10fd34f60, {{280.0, -2150.0}, {1360.0, 68.0}}
+                      Other, 0x10fd35080, {{336.0, -2144.0}, {206.0, 56.0}}
+                    Other, 0x10fd351a0, {{330.0, -2150.0}, {1260.0, 68.0}}
+                      ScrollView, 0x10fd352c0, {{330.0, -2150.0}, {1260.0, 68.0}}
+                        Button, 0x10fd353e0, {{371.0, -2134.5}, {136.0, 37.0}}, identifier: 'house', label: 'Home'
+                          Image, 0x10fd35500, {{371.0, -2134.5}, {43.0, 37.0}}, identifier: 'house', label: 'home'
+                        Button, 0x10fd35620, {{572.0, -2133.5}, {112.0, 35.0}}, identifier: 'dot.radiowaves.left.and.right', label: 'Live'
+                          Image, 0x10fd35740, {{572.0, -2132.5}, {44.0, 32.0}}, identifier: 'dot.radiowaves.left.and.right', label: 'radio'
+                        Button, 0x10fd35860, {{749.0, -2134.0}, {192.0, 36.0}}, identifier: 'tv', label: 'TV Shows'
+                          Image, 0x10fd35980, {{749.0, -2134.0}, {44.0, 36.0}}, identifier: 'tv', label: 'tv'
+                        Button, 0x10fd35aa0, {{1006.0, -2133.5}, {151.0, 35.0}}, identifier: 'film', label: 'Movies'
+                          Image, 0x10fd35bc0, {{1006.0, -2132.5}, {42.0, 33.0}}, identifier: 'film', label: 'movie'
+                        Button, 0x10fd35ce0, {{1222.0, -2133.5}, {150.0, 35.0}}, identifier: 'sportscourt', label: 'Sports'
+                          Image, 0x10fd35e00, {{1222.0, -2132.5}, {47.0, 33.0}}, identifier: 'sportscourt', label: 'sportscourt'
+                        Button, 0x10fd35f20, {{1437.0, -2133.5}, {38.0, 35.0}}, identifier: 'magnifyingglass', label: 'Search'
+                          Image, 0x10fd36040, {{1437.0, -2133.5}, {34.0, 35.0}}, identifier: 'magnifyingglass', label: 'Search'
+                        Button, 0x10fd36160, {{1540.0, -2134.5}, {41.0, 37.0}}, identifier: 'gearshape', label: 'Settings'
+                          Image, 0x10fd36280, {{1540.0, -2134.5}, {37.0, 37.0}}, identifier: 'gearshape', label: 'gearshape'
+                    Other, 0x10fd363a0, {{1640.0, -2150.0}, {200.0, 68.0}}
+                      Other, 0x10fd364c0, {{1640.0, -2150.0}, {200.0, 68.0}}
+Path to element:
+ →Application, 0x10fd30280, pid: 17108, label: 'Afterglow'
+Query chain:
+ →Find: Target Application 'com.lasmith1689.slot03'
+  Output: {
+    Application, 0x11061d8c0, pid: 17108, label: 'Afterglow'
+  }
+)

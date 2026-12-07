@@ -1,0 +1,26 @@
+Optional(Attributes: Application, 0x105d42d20, pid: 11035, label: 'Afterglow'
+Element subtree:
+ →Application, 0x105d42d20, pid: 11035, label: 'Afterglow'
+    Window (Main), 0x105c40c30, {{0.0, 0.0}, {1920.0, 1080.0}}
+      Other, 0x105d422f0, {{0.0, 0.0}, {1920.0, 1080.0}}
+        Other, 0x105c38f30, {{0.0, 0.0}, {1920.0, 1080.0}}
+          Other, 0x105d43f00, {{0.0, 0.0}, {1920.0, 1080.0}}
+            Other, 0x105d42660, {{0.0, 0.0}, {1920.0, 1080.0}}
+              Image, 0x105d429d0, {{980.0, -170.0}, {940.0, 640.0}}, label: 'Rays'
+              StaticText, 0x105d44270, {{200.0, 154.0}, {426.0, 108.0}}, label: 'Afterglow'
+              StaticText, 0x105d43bb0, {{200.0, 282.0}, {553.0, 170.0}}, label: 'Movies, shows and music: browse, ask for and follow them from the couch.'
+              StaticText, 0x105d45040, {{200.0, 492.0}, {403.0, 37.0}}, label: 'http://127.0.0.1:8799'
+              StaticText, 0x105d45390, {{962.0, 154.0}, {756.0, 114.0}}, label: 'Scan with your phone's camera and approve HolyArrs on Plex.'
+              Image, 0x105d44cd0, {{962.0, 294.0}, {468.0, 468.0}}, label: 'QR code for Plex sign-in'
+              ActivityIndicator, 0x105d44960, {{962.0, 788.0}, {40.0, 40.0}}, value: 1
+                ActivityIndicator, 0x105d445e0, {{962.0, 788.0}, {40.0, 40.0}}, value: 1
+              StaticText, 0x105d36f10, {{1022.0, 791.0}, {220.0, 35.0}}, label: 'Waiting for Plex...'
+              Button, 0x105d38850, {{947.0, 848.5}, {226.0, 83.0}}, label: 'Cancel', Focused
+Path to element:
+ →Application, 0x105d42d20, pid: 11035, label: 'Afterglow'
+Query chain:
+ →Find: Target Application 'com.lasmith1689.slot03'
+  Output: {
+    Application, 0x105c38c90, pid: 11035, label: 'Afterglow'
+  }
+)

@@ -1,0 +1,90 @@
+Optional(Attributes: Application, 0x105d47010, pid: 9089, label: 'Afterglow'
+Element subtree:
+ →Application, 0x105d47010, pid: 9089, label: 'Afterglow'
+    Window (Main), 0x105d47380, {{0.0, 0.0}, {1920.0, 1080.0}}
+      Other, 0x105d484e0, {{0.0, 0.0}, {1920.0, 1080.0}}
+        Other, 0x105d48850, {{0.0, 0.0}, {1920.0, 1080.0}}
+          Other, 0x105d48150, {{0.0, 0.0}, {1920.0, 1080.0}}
+            Other, 0x105d47de0, {{0.0, 0.0}, {1920.0, 1080.0}}
+              Image, 0x105d48bc0, {{980.0, -170.0}, {940.0, 640.0}}, label: 'Rays'
+              Other, 0x105d48f10, {{0.0, 0.0}, {1920.0, 1080.0}}
+                Other, 0x105d49280, {{0.0, 0.0}, {1920.0, 1080.0}}
+                  Other, 0x105d495d0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                    Other, 0x105d49930, {{0.0, 0.0}, {1920.0, 1080.0}}
+                      Other, 0x105d49c80, {{0.0, 0.0}, {1920.0, 1080.0}}
+                        Other, 0x105d49ff0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                          Other, 0x105d4a350, {{0.0, 0.0}, {1920.0, 1080.0}}
+                            Other, 0x105d4a6e0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                              Other, 0x105d4aa70, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                Other, 0x105d4add0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                  Other, 0x105d4b170, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                    Image, 0x105d4b4d0, {{980.0, -170.0}, {940.0, 640.0}}, label: 'Rays'
+                                    ScrollView, 0x105d4b870, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                      Other, 0x105d4bbf0, {{0.0, 157.0}, {1890.0, 1366.0}}
+                                        StaticText, 0x105d4bf50, {{95.0, 197.0}, {210.0, 77.0}}, label: 'Movies'
+                                        Button, 0x105d4c2f0, {{1535.0, 225.0}, {126.0, 56.0}}, label: 'A to Z', Selected
+                                        Button, 0x105d4c670, {{1679.0, 225.0}, {146.0, 56.0}}, label: 'Newest'
+                                        StaticText, 0x105d4c9d0, {{95.0, 280.0}, {147.0, 29.0}}, label: '2 downloaded'
+                                        StaticText, 0x105d4cd30, {{95.0, 355.0}, {247.0, 41.0}}, label: 'Recently added'
+                                        ScrollView, 0x105d4d0b0, {{0.0, 414.0}, {1920.0, 508.0}}
+                                          Other, 0x105d4d410, {{15.0, 414.0}, {410.0, 508.0}}
+                                            Other, 0x105d4d770, {{94.5, 443.5}, {251.0, 448.5}}
+                                              Button, 0x105d4dae0, {{94.5, 443.5}, {251.0, 448.5}}, label: 'The Matrix, 1999'
+                                                StaticText, 0x105d4de70, {{156.0, 599.0}, {129.0, 32.0}}, label: 'The Matrix'
+                                                StaticText, 0x105d4e200, {{197.0, 641.0}, {46.0, 24.0}}, label: '1999'
+                                                Image, 0x105d4e570, {{95.0, 444.0}, {250.0, 375.0}}
+                                                StaticText, 0x105d4e8e0, {{226.0, 461.0}, {97.0, 18.0}}, label: 'IN LIBRARY'
+                                                StaticText, 0x105d4ec40, {{95.0, 833.0}, {116.0, 29.0}}, label: 'The Matrix'
+                                                StaticText, 0x105d4efb0, {{95.0, 866.0}, {48.0, 26.0}}, label: '1999'
+                                        StaticText, 0x105d4f310, {{95.0, 968.0}, {171.0, 43.0}}, label: 'All movies'
+                                        Other, 0x105d4f6a0, {{94.5, 1034.5}, {547.0, 448.5}}
+                                          Button, 0x105d4fa30, {{94.5, 1034.5}, {251.0, 448.5}}, label: 'Alien, 1979'
+                                            StaticText, 0x105d4fdc0, {{189.0, 1190.0}, {62.0, 32.0}}, label: 'Alien'
+                                            StaticText, 0x105d50110, {{198.0, 1232.0}, {44.0, 24.0}}, label: '1979'
+                                            Image, 0x105d504a0, {{95.0, 1035.0}, {250.0, 375.0}}
+                                            StaticText, 0x105d50810, {{231.0, 1052.0}, {92.0, 18.0}}, label: 'ON THE PC'
+                                            StaticText, 0x105d50b90, {{95.0, 1424.0}, {55.0, 29.0}}, label: 'Alien'
+                                            StaticText, 0x105d50ee0, {{95.0, 1457.0}, {46.0, 26.0}}, label: '1979'
+                                          Button, 0x105d51260, {{390.5, 1034.5}, {251.0, 448.5}}, label: 'The Matrix, 1999'
+                                            StaticText, 0x105d515e0, {{452.0, 1190.0}, {129.0, 32.0}}, label: 'The Matrix'
+                                            StaticText, 0x105d51960, {{493.0, 1232.0}, {46.0, 24.0}}, label: '1999'
+                                            Image, 0x105d51cd0, {{391.0, 1035.0}, {250.0, 375.0}}
+                                            StaticText, 0x105d52020, {{522.0, 1052.0}, {97.0, 18.0}}, label: 'IN LIBRARY'
+                                            StaticText, 0x105d52380, {{391.0, 1424.0}, {116.0, 29.0}}, label: 'The Matrix'
+                                            StaticText, 0x105d526e0, {{391.0, 1457.0}, {48.0, 26.0}}, label: '1999'
+                                      Other, 0x105d52a70, {{0.0, 0.0}, {0.0, 0.0}}, label: '0 pages', value: 0%
+                                        Other, 0x105d52dc0, {{1914.0, 520.0}, {3.0, 497.0}}
+                                      Other, 0x105d53140, {{0.0, 0.0}, {0.0, 0.0}}, label: '0 pages', value: 0%
+                                        Other, 0x105d534d0, {{1914.0, 520.0}, {3.0, 497.0}}
+                Other, 0x105d53840, {{0.0, 46.0}, {1920.0, 68.0}}
+                  TabBar, 0x105d53b90, {{0.0, 46.0}, {1920.0, 68.0}}, label: 'Menu'
+                    Other, 0x105d53f20, {{80.0, 46.0}, {200.0, 68.0}}
+                      Other, 0x105d54270, {{80.0, 46.0}, {200.0, 68.0}}
+                    Other, 0x105d545d0, {{280.0, 46.0}, {1360.0, 68.0}}
+                      Other, 0x105d54950, {{963.0, 43.0}, {237.0, 74.0}}
+                    Other, 0x105d54cb0, {{330.0, 46.0}, {1260.0, 68.0}}
+                      ScrollView, 0x105d55040, {{330.0, 46.0}, {1260.0, 68.0}}
+                        Button, 0x105d55b40, {{371.0, 61.5}, {136.0, 37.0}}, identifier: 'house', label: 'Home'
+                          Image, 0x105d55ea0, {{371.0, 61.5}, {43.0, 37.0}}, identifier: 'house', label: 'home'
+                        Button, 0x105d56210, {{572.0, 62.5}, {112.0, 35.0}}, identifier: 'dot.radiowaves.left.and.right', label: 'Live'
+                          Image, 0x105d565a0, {{572.0, 63.5}, {44.0, 32.0}}, identifier: 'dot.radiowaves.left.and.right', label: 'radio'
+                        Button, 0x105d56940, {{749.0, 62.0}, {192.0, 36.0}}, identifier: 'tv', label: 'TV Shows'
+                          Image, 0x105d56ca0, {{749.0, 62.0}, {44.0, 36.0}}, identifier: 'tv', label: 'tv'
+                        Button, 0x105d57030, {{999.3, 61.0}, {164.3, 38.1}}, identifier: 'film', label: 'Movies', Focused
+                          Image, 0x105d573c0, {{999.3, 62.0}, {45.7, 35.9}}, identifier: 'film', label: 'movie'
+                        Button, 0x105d57730, {{1222.0, 62.5}, {150.0, 35.0}}, identifier: 'sportscourt', label: 'Sports'
+                          Image, 0x105d57aa0, {{1222.0, 63.5}, {47.0, 33.0}}, identifier: 'sportscourt', label: 'sportscourt'
+                        Button, 0x105d57e10, {{1437.0, 62.5}, {38.0, 35.0}}, identifier: 'magnifyingglass', label: 'Search'
+                          Image, 0x105d58190, {{1437.0, 62.5}, {34.0, 35.0}}, identifier: 'magnifyingglass', label: 'Search'
+                        Button, 0x105d58530, {{1540.0, 61.5}, {41.0, 37.0}}, identifier: 'gearshape', label: 'Settings'
+                          Image, 0x105d58890, {{1540.0, 61.5}, {37.0, 37.0}}, identifier: 'gearshape', label: 'gearshape'
+                    Other, 0x105d59380, {{1640.0, 46.0}, {200.0, 68.0}}
+                      Other, 0x105d59710, {{1640.0, 46.0}, {200.0, 68.0}}
+Path to element:
+ →Application, 0x105d47010, pid: 9089, label: 'Afterglow'
+Query chain:
+ →Find: Target Application 'com.lasmith1689.slot03'
+  Output: {
+    Application, 0x105d59a70, pid: 9089, label: 'Afterglow'
+  }
+)
