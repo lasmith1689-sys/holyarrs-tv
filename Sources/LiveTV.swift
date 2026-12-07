@@ -523,6 +523,7 @@ struct LiveSportsSection: View {
     @State private var racing: [LiveEvent] = []
     @State private var groups: [String: LiveGroup] = [:]
     @State private var recordings: [Recording] = []
+    @State private var clashes: [RecordingClash] = []
     @State private var watching: LiveRequest?
     @State private var message: String?
 
@@ -530,6 +531,9 @@ struct LiveSportsSection: View {
         VStack(alignment: .leading, spacing: S(46)) {
             if let message {
                 Text(message).font(.system(size: F(24))).foregroundStyle(Theme.dim).padding(.horizontal, Theme.sidePadding)
+            }
+            ForEach(clashes) { c in
+                ClashCard(clash: c, pick: { id in Task { await pick(id, in: c) } })
             }
             if !recordings.isEmpty {
                 RecordingsRow(recordings: recordings, play: { watching = $0 }, act: { r, action in Task { await act(r, action) } })
@@ -577,6 +581,18 @@ struct LiveSportsSection: View {
         await load()
     }
 
+    /// Luke's answer to a clash: this game records; the other records only once it has finished.
+    private func pick(_ id: String, in c: RecordingClash) async {
+        guard let base = rtx.base else { return }
+        if (try? await RTXAPI(base: base).get("rec/pick", [URLQueryItem(name: "id", value: id)])) != nil {
+            let name = c.games.first { $0.id == id }?.title ?? "That game"
+            message = "\(name) will record. The other records only after it ends."
+        } else {
+            message = "Couldn't reach the PC."
+        }
+        await load()
+    }
+
     private func act(_ r: Recording, _ action: String) async {
         guard let base = rtx.base else { return }
         _ = try? await RTXAPI(base: base).get("rec/\(action)", [URLQueryItem(name: "id", value: r.id)])
@@ -587,6 +603,7 @@ struct LiveSportsSection: View {
     private func load() async {
         guard let base = rtx.base, let j = try? await RTXAPI(base: base).get("tv/sports") else { return }
         recordings = j["recordings"].array.compactMap(Recording.init)
+        clashes = j["conflicts"].array.compactMap(RecordingClash.init)
         // On now first; among those, Luke's teams and games on a TV channel before ESPN+-only ones; then by start.
         let order: (LiveEvent, LiveEvent) -> Bool = { a, b in
             a.live != b.live ? a.live : a.prio != b.prio ? a.prio < b.prio : a.start < b.start
@@ -873,6 +890,11 @@ final class LivePlayerModel: ObservableObject {
     @Published private(set) var notice: String?
     /// Another screen took the plan's one stream: said, with Take it back (never retried on its own).
     @Published private(set) var taken: String?
+    /// A game is recording on the plan's one stream and this is something else: said first, with Play anyway (Luke,
+    /// 2026-12-07: "if I start streaming then warn me it'll disrupt the recording"). The recording then waits until
+    /// nothing is watched; the PC never takes the stream back from a viewer.
+    @Published private(set) var recordingAsk: String?
+    private var recordingOK = false
     private var request: LiveRequest?
     private var recovery = Recovery()
     private var recovering = false
@@ -901,6 +923,10 @@ final class LivePlayerModel: ObservableObject {
         if self.request == nil { self.request = request }
         self.base = base
         guard let base else { error = "The PC's address isn't set. Open Settings."; return }
+        if request.rec == nil, request.grow == nil, !recordingOK, let ask = await recordingInTheWay(request, base: base) {
+            recordingAsk = ask
+            return
+        }
         if let vod = request.vod {
             await tuneVOD(vod, title: request.title, base: base)
             return
@@ -1301,6 +1327,25 @@ final class LivePlayerModel: ObservableObject {
         }
     }
 
+    /// What to say when a game recording on the plan's one stream would pause for this (nil: nothing in the way).
+    /// The same game joins the recording on the PC, so it is never in the way.
+    private func recordingInTheWay(_ request: LiveRequest, base: URL) async -> String? {
+        guard let j = try? await RTXAPI(base: base, quick: true).get("tv/active") else { return nil }
+        let rec = j["recording"]
+        guard let title = rec["title"].string, rec["auto"].bool else { return nil }
+        let feeds = Set(rec["feeds"].array.compactMap(\.string))
+        if request.vod == nil, feeds.contains(request.stream) || !feeds.isDisjoint(with: request.alt) { return nil }
+        return "The PC is recording \(LiveTV.clean(title)). Watching this pauses the recording until you stop; your plan plays one stream at a time."
+    }
+
+    /// Play anyway: the viewer chose to pause the recording.
+    func playAnyway(base: URL?) async {
+        recordingOK = true
+        recordingAsk = nil
+        guard let request else { return }
+        await tune(request, base: base)
+    }
+
     /// Take it back: the viewer chose to take the plan's one stream from the other screen.
     func takeBack(base: URL?) async {
         taken = nil
@@ -1353,7 +1398,13 @@ struct LivePlayerScreen: View {
             } else {
                 VStack(spacing: S(34)) {
                     Text(request.title).font(.system(size: F(60), weight: .bold)).multilineTextAlignment(.center)
-                    if let taken = model.taken {
+                    if let ask = model.recordingAsk {
+                        Text(ask).foregroundStyle(Color.white.opacity(0.75)).multilineTextAlignment(.center).frame(maxWidth: W(1300))
+                        HStack(spacing: S(40)) {
+                            Button("Play anyway") { Task { await model.playAnyway(base: rtx.base) } }
+                            Button("Back") { dismiss() }
+                        }
+                    } else if let taken = model.taken {
                         Text(taken).foregroundStyle(Color.white.opacity(0.75)).multilineTextAlignment(.center).frame(maxWidth: W(1300))
                         HStack(spacing: S(40)) {
                             Button("Take it back") { Task { await model.takeBack(base: rtx.base) } }

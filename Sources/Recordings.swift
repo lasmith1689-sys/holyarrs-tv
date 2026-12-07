@@ -49,6 +49,58 @@ struct Recording: Identifiable, Hashable {
     }
 }
 
+/// Two or more of Luke's games recording at once (Luke, 2026-12-07: "The app should ask me which recording should be
+/// made"): the plan records one, so Sports asks (GET /rec/pick). Unanswered, the PC records the first to start.
+struct RecordingClash: Identifiable, Hashable {
+    let id: String
+    let games: [Recording]
+    let picked: String?
+    let start: Date
+
+    init?(_ j: JSON) {
+        let g = j["games"].array.compactMap(Recording.init)
+        guard g.count > 1 else { return nil }
+        games = g
+        id = j["ids"].array.compactMap(\.string).joined(separator: "-")
+        picked = j["picked"].string
+        start = Date(timeIntervalSince1970: j["start"].double ?? 0)
+    }
+}
+
+struct ClashCard: View {
+    let clash: RecordingClash
+    let pick: (String) -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: S(18)) {
+            Text(clash.picked == nil ? "Pick which game records" : "Recording your pick")
+                .font(.system(size: F(34), weight: .bold))
+            Text(line).font(.system(size: F(24))).foregroundStyle(Theme.dim)
+            HStack(spacing: S(30)) {
+                ForEach(clash.games) { g in
+                    Button { pick(g.id) } label: {
+                        HStack(spacing: S(12)) {
+                            Image(systemName: clash.picked == g.id ? "checkmark.circle.fill" : "circle")
+                            Text(g.title).lineLimit(1)
+                        }
+                        .font(.system(size: F(26), weight: .semibold))
+                    }
+                    .buttonStyle(.bordered)
+                }
+            }
+            .tvFocusSection()
+        }
+        .padding(.horizontal, Theme.sidePadding)
+    }
+
+    private var line: String {
+        let t = clash.start.formatted(date: Calendar.current.isDateInToday(clash.start) ? .omitted : .abbreviated, time: .shortened)
+        return clash.picked == nil
+            ? "These overlap from \(t) and your plan records one game at a time. Without a pick, the first to start records."
+            : "The other game records only after your pick ends. Pick again to change."
+    }
+}
+
 /// The Recordings row at the top of Sports: play from the start or where it was left; the long-press menu stops,
 /// cancels or deletes one.
 struct RecordingsRow: View {

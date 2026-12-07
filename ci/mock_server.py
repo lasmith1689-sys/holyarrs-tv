@@ -316,7 +316,13 @@ def tv_sports():
             "today": [tv_event(4, "Raiders at Broncos", "NFL", 3.2, teams=["LV", "DEN"])],
             "golf": [tv_event(5, "CME Group Tour Championship: Round 4", "Golf", 1)],
             "racing": [tv_event(6, "Qatar Grand Prix \u00b7 Race", "F1", 150)],
-            "channels": [groups["sports"], groups["golf"], groups["racing"]]}
+            "channels": [groups["sports"], groups["golf"], groups["racing"]],
+            # two of Luke's games at once: Sports asks which records (2026-12-07)
+            "conflicts": [{"ids": ["r1clash", "r2clash"], "start": time.time() + 20 * 3600, "picked": Handler.picked,
+                           "games": [{"id": "r1clash", "title": "Jaguars at Bears", "league": "NFL", "state": "scheduled",
+                                      "start": time.time() + 20 * 3600, "auto": True, "picked": Handler.picked == "r1clash"},
+                                     {"id": "r2clash", "title": "Chargers at Buccaneers", "league": "NFL", "state": "scheduled",
+                                      "start": time.time() + 20 * 3600, "auto": True, "picked": Handler.picked == "r2clash"}]}]}
 
 
 def ep_id(season, episode):
@@ -347,6 +353,7 @@ class Handler(BaseHTTPRequestHandler):
     fetched = set()  # watched keys the app told the PC it downloaded again (GET /watched/fetched)
     cast = {"state": "idle", "film": None, "stalls": 0}
     played_here = False
+    picked = None  # the clash pick (GET /rec/pick)
     plays = []  # every /play asked (Release 3 checks: ask=1, where=, force=1 after Play here)
 
     def log_message(self, *a):
@@ -632,7 +639,12 @@ class Handler(BaseHTTPRequestHandler):
                                     "at": time.time(), "where": q.get("where", ""), **meta}
             return self._send(200, {})
         if path == "/tv/active":
-            return self._send(200, {"active": []})
+            return self._send(200, {"active": [], "recording": None})
+        if path == "/rec/pick":
+            if q.get("id") not in ("r1clash", "r2clash"):
+                return self._send(404, {"ok": False})
+            Handler.picked = q["id"]
+            return self._send(200, {"ok": True, "conflict": tv_sports()["conflicts"][0]})
         # Sportarr: hands its key to its own page while its login is off, then wants it in X-Api-Key.
         if path == "/initialize.json":
             return self._send(200, {"apiKey": SPORTARR_KEY, "version": "4.1.12.1122", "urlBase": ""})
