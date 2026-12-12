@@ -69,6 +69,14 @@ final class OfflineStore: NSObject, ObservableObject, URLSessionDownloadDelegate
 
     private let folder: URL
     private var session: URLSession!
+    // If the system transfer service rejects a job before it even opens a connection,
+    // the active app can still fetch the prepared file once. Keep the same Wi-Fi policy.
+    private lazy var foreground: URLSession = {
+        let config = URLSessionConfiguration.ephemeral
+        config.allowsCellularAccess = false
+        config.timeoutIntervalForResource = 6 * 3600
+        return URLSession(configuration: config, delegate: self, delegateQueue: .main)
+    }()
     private var preparing: [String: UUID] = [:]
 
     override init() {
@@ -226,8 +234,10 @@ final class OfflineStore: NSObject, ObservableObject, URLSessionDownloadDelegate
         preparing[id] = nil
         let nonce = wanted.first { $0.id == id }?.nonce
         forget(id)
-        session.getAllTasks { tasks in
-            tasks.filter { Self.job($0)?.id == id && Self.job($0)?.nonce == nonce }.forEach { $0.cancel() }
+        for transport in [session!, foreground] {
+            transport.getAllTasks { tasks in
+                tasks.filter { Self.job($0)?.id == id && Self.job($0)?.nonce == nonce }.forEach { $0.cancel() }
+            }
         }
         try? FileManager.default.removeItem(at: resumeData(id))
         phases[id] = nil
@@ -361,12 +371,25 @@ final class OfflineStore: NSObject, ObservableObject, URLSessionDownloadDelegate
         let cancelled = (error as NSError).code == NSURLErrorCancelled && resume == nil
         MainActor.assumeIsolated {
             guard active(job), !cancelled else { return }
+            #if os(iOS)
+            // Only the background session can trigger this fallback. Don't replay a partial
+            // transfer or a server rejection, and never switch to cellular or an Away URL.
+            if session === self.session, resume == nil, task.response == nil, task.countOfBytesReceived == 0,
+               UIApplication.shared.applicationState == .active, !Away.shared.active,
+               let url = task.originalRequest?.url {
+                let retry = foreground.downloadTask(with: url)
+                retry.taskDescription = Self.describe(job)
+                phases[job.id] = .downloading(0)
+                retry.resume()
+                return
+            }
+            #endif
             if let resume {
                 wanted = wanted.map { $0.id == job.id ? job : $0 }
                 try? resume.write(to: resumeData(job.id))
                 phases[job.id] = .failed("Paused part-way. It carries on by itself next time the app is open at home.")
             } else {
-                phases[job.id] = .failed("The download stopped: \(error.localizedDescription). Try again on the home network.")
+                phases[job.id] = .failed("The download stopped: \(error.localizedDescription) (\((error as NSError).code)). Try again on home Wi-Fi.")
             }
         }
     }

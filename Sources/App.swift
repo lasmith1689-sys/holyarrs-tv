@@ -135,7 +135,7 @@ struct RootView: View {
             Backdrop()
             if api.checking && api.me == nil {
                 ProgressView()
-            } else if let me = api.me, !awayWithDownloads {
+            } else if api.me != nil, !awayWithDownloads {
                 TabView(selection: Binding(get: { shown(RootView.current(tab)) }, set: { tab = $0 })) {
                     Tab("Home", systemImage: "house", value: "home") { Stack { HomeView() } }
                     if rtx.liveTV {
