@@ -1,4 +1,5 @@
 import SwiftUI
+import AVKit
 
 // Rooms: the basement (this Apple TV, or an iPhone AirPlaying to it) and outside (the Hisense, which the PC casts
 // to; there is no Apple TV out there). Positions live on the PC, so a film started in one room carries on in the
@@ -19,21 +20,106 @@ struct StatRow: Identifiable {
     static func mbps(_ bps: Double) -> String { String(format: "%.1f Mbps", bps / 1_000_000) }
 }
 
+/// A single viewing session, kept in memory. No media names, links or account data.
+@MainActor
+final class PlaybackStats: ObservableObject {
+    private let began = Date()
+    private let id = UUID().uuidString.prefix(8)
+    private var first: TimeInterval?
+    private(set) var pictureReady = false
+    func expectPicture() { pictureReady = false }
+    private var recovering: Date?
+    private var recovered: TimeInterval?
+    private var stalled: Date?
+    private var total = 0.0
+    private var stalls = 0
+    private var switches = 0
+    private var feed: Int?
+    @Published private(set) var rows: [StatRow] = []
+
+    func picture() {
+        pictureReady = true
+        if first == nil { first = Date().timeIntervalSince(began) }
+        if let recovering { recovered = Date().timeIntervalSince(recovering); self.recovering = nil }
+    }
+    func retry() { if recovering == nil { recovering = Date() } }
+    func selected(_ number: Int) {
+        if recovering != nil, let feed, feed != number { switches += 1 }
+        feed = number
+    }
+    func waiting(_ buffering: Bool) {
+        if buffering && first != nil && stalled == nil { stalled = Date(); stalls += 1 }
+        if !buffering, let stalled { total += Date().timeIntervalSince(stalled); self.stalled = nil }
+    }
+    func finish(_ reason: String) {
+        waiting(false)
+        // Only the last summary is kept on this device for diagnosing a failure.
+        let summary = rows.map { $0.name + " " + $0.value }.joined(separator: ", ")
+        UserDefaults.standard.set(String(id) + " " + reason + " " + summary, forKey: "lastPlaybackStats")
+    }
+    func sample(_ p: AVPlayer, live: Bool) {
+        guard let item = p.currentItem else { return }
+        let now = p.currentTime()
+        var result: [StatRow] = []
+        func seconds(_ v: Double) -> String { String(format: "%.1f s", max(0, v)) }
+        if let first { result.append(StatRow("Picture ready", seconds(first))) }
+        if let range = item.loadedTimeRanges.map({ $0.timeRangeValue }).first(where: { CMTimeRangeContainsTime($0, time: now) }) {
+            result.append(StatRow("Buffered", seconds(CMTimeRangeGetEnd(range).seconds - now.seconds)))
+        }
+        if live, let window = item.seekableTimeRanges.last?.timeRangeValue, now.seconds.isFinite {
+            result.append(StatRow("Behind live", seconds(CMTimeRangeGetEnd(window).seconds - now.seconds)))
+        }
+        let delay = total + (stalled.map { Date().timeIntervalSince($0) } ?? 0)
+        result.append(StatRow("Buffering", "\(stalls) · " + seconds(delay)))
+        if let feed { result.append(StatRow("Feed", "\(feed) · \(switches) switches")) }
+        if let recovered { result.append(StatRow("Recovered in", seconds(recovered))) }
+        rows = result
+    }
+}
+
+struct LiveStatsPanel: View {
+    @ObservedObject var metrics: PlaybackStats
+
+    var body: some View {
+        VStack(alignment: .leading) {
+            ForEach(metrics.rows) { row in
+                HStack { Text(row.name); Spacer(); Text(row.value).monospacedDigit() }
+            }
+        }.padding()
+    }
+}
+
 /// Playback stats, as the player reports them (blank until it has numbers).
 struct StatsPanel: View {
     @ObservedObject var model: PlaybackModel
 
     var body: some View {
-        HStack(alignment: .top, spacing: S(60)) {
+        #if os(tvOS)
+        let layout = AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
+        #else
+        let layout = AnyLayout(HStackLayout(alignment: .top, spacing: S(60)))
+        #endif
+        layout {
             if model.stats.isEmpty {
                 Text("Measuring...").foregroundStyle(Theme.dim)
             }
+            #if os(tvOS)
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 230), alignment: .leading)], spacing: 24) {
+                ForEach(model.stats) { r in
+                    VStack(alignment: .leading) {
+                        Text(r.name.uppercased()).font(.system(size: 18, weight: .heavy)).foregroundStyle(Theme.dim)
+                        Text(r.value).font(.system(size: 26, weight: .semibold)).lineLimit(1)
+                    }
+                }
+            }
+            #else
             ForEach(model.stats) { r in
                 VStack(alignment: .leading, spacing: S(6)) {
                     Text(r.name.uppercased()).font(.system(size: F(18), weight: .heavy)).tracking(1).foregroundStyle(Theme.dim)
                     Text(r.value).font(.system(size: F(28), weight: .semibold)).lineLimit(2)
                 }
             }
+            #endif
         }
         .padding(S(30))
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -101,7 +187,12 @@ struct OutsideButton: View {
 
     private var buttons: some View {
         Group {
-            if rtx.outside?.film == film.id, rtx.outside?.active == true {
+            if let ask = rtx.outsideConflict, ask.film == film.id {
+                Button("Play outside anyway") {
+                    Task { await rtx.playOutside(film, label: label, seconds: ask.seconds, confirm: ask.token) }
+                }
+                Button("Cancel") { rtx.outsideConflict = nil; rtx.outsideNote = nil }
+            } else if rtx.outside?.film == film.id, rtx.outside?.active == true {
                 Button { Task { await rtx.stopOutside() } } label: {
                     Label("Stop outside", systemImage: "stop.fill").font(.system(size: F(28), weight: .semibold))
                 }

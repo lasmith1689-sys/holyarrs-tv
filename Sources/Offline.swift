@@ -69,7 +69,7 @@ final class OfflineStore: NSObject, ObservableObject, URLSessionDownloadDelegate
 
     private let folder: URL
     private var session: URLSession!
-    private var preparing: Set<String> = []
+    private var preparing: [String: UUID] = [:]
 
     override init() {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
@@ -131,7 +131,7 @@ final class OfflineStore: NSObject, ObservableObject, URLSessionDownloadDelegate
 
     /// Asks the PC for the copy, waits while it is made, then downloads it.
     func download(_ film: RTXFilm, title: String, subtitle: String?, rtx: URL?, episodeOf: OfflineEpisode? = nil, quality: CopyQuality = .high) async {
-        guard !preparing.contains(film.id) else { return }
+        guard preparing[film.id] == nil else { return }
         if case .downloading = phases[film.id] { return }
         if let old = wanted.first(where: { $0.id == film.id }), (old.quality ?? .high) == quality {
             Task { await fetch(old, rtx: rtx) }
@@ -147,7 +147,7 @@ final class OfflineStore: NSObject, ObservableObject, URLSessionDownloadDelegate
 
     /// Picks up every asked-for download that isn't running (app opened again, back on the home network).
     func resumeWanted(rtx: URL?) async {
-        guard rtx != nil else { return }
+        guard rtx != nil, !wanted.isEmpty, !Away.shared.active else { return }
         let running = await session.allTasks.compactMap { Self.job($0) }
         for job in wanted {
             if running.contains(where: { $0.id == job.id && $0.nonce == job.nonce }) { continue }
@@ -158,14 +158,15 @@ final class OfflineStore: NSObject, ObservableObject, URLSessionDownloadDelegate
 
     func fetch(_ requested: Job, rtx: URL?) async {
         var job = requested
-        guard active(job), !preparing.contains(job.id) else { return }
+        guard active(job), preparing[job.id] == nil else { return }
         guard let rtx, !Away.shared.active else {
             phases[job.id] = .failed("Waiting for home Wi-Fi.")
             return
         }
         if case .downloading = phases[job.id] { return }
-        preparing.insert(job.id)
-        defer { preparing.remove(job.id) }
+        let poll = UUID()
+        preparing[job.id] = poll
+        defer { if preparing[job.id] == poll { preparing[job.id] = nil } }
         // A download that stopped part-way (network dropped): carry on from where it was.
         if let data = try? Data(contentsOf: resumeData(job.id)) {
             try? FileManager.default.removeItem(at: resumeData(job.id))
@@ -222,6 +223,7 @@ final class OfflineStore: NSObject, ObservableObject, URLSessionDownloadDelegate
     func isFailed(_ id: String) -> Bool { if case .failed = phases[id] { return true }; return false }
 
     func cancel(_ id: String) {
+        preparing[id] = nil
         let nonce = wanted.first { $0.id == id }?.nonce
         forget(id)
         session.getAllTasks { tasks in
@@ -412,7 +414,13 @@ struct OfflineButton: View {
                     case let .downloading(p):
                         Label("Downloading, \(Int(p * 100))%", systemImage: "arrow.down.circle")
                     case let .failed(why):
-                        Button { Task { await store.download(film, title: title, subtitle: subtitle, rtx: rtx.base, episodeOf: episodeOf) } } label: {
+                        Button {
+                            Task {
+                                if let job = store.queue.first(where: { $0.id == film.id }) {
+                                    await store.fetch(job, rtx: rtx.base)
+                                }
+                            }
+                        } label: {
                             Label("Download again", systemImage: "arrow.down.circle")
                         }
                         Text(why).font(.caption).foregroundStyle(Theme.dim)

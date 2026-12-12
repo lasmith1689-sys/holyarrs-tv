@@ -145,6 +145,11 @@ check(EpisodeOrder.expired(finishedAt: w0, keep: nil, now: w0.addingTimeInterval
 check(!EpisodeOrder.expired(finishedAt: w0, keep: true, now: w0.addingTimeInterval(keepDay * 10)), "kept: never leaves by itself")
 check(!EpisodeOrder.expired(finishedAt: nil, keep: nil, now: w0), "not finished: never leaves by itself")
 
+Resume.save("moved", 601, duration: 7200)
+Resume.reconcile(previous: ["moved": "m:moon|2009"], current: ["one": "m:moon|2009", "two": "m:moon|2009"])
+check(Resume.position("moved") == 601, "ambiguous file replacement stays local")
+Resume.reconcile(previous: ["moved": "m:moon|2009"], current: ["one": "m:moon|2009"])
+check(Resume.position("one") == 601 && Resume.position("moved") == nil, "unique replacement keeps the position")
 var clockSample = MediaClock()
 check(!clockSample.stalled(0, playing: true, now: w0), "fresh item")
 check(clockSample.stalled(0, playing: true, now: w0.addingTimeInterval(16)), "playing but clock frozen")

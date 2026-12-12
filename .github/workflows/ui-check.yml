@@ -10,7 +10,7 @@ on:
 
 concurrency:
   group: ui-check-${{ github.ref_name }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref_name != 'afterglow-playback' }}
 # Each job pushes its screenshots to its own branch: ci-screens (Apple TV), ci-screens-phone (iPhone).
 
 permissions:

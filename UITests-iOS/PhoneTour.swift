@@ -150,12 +150,62 @@ final class PhoneTour: XCTestCase {
         shot("large-text-title")
     }
 
+    func testLiveConflict() {
+        launch(tab: "sports", rtx: server + "/fixture/conflict")
+        let game = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Saints at Bears'")).firstMatch
+        XCTAssertTrue(game.waitForExistence(timeout: 20))
+        game.tap()
+        XCTAssertTrue(app.staticTexts["Watching this pauses the recording of Game."].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.buttons["Play anyway"].exists && app.buttons["Back"].exists)
+        shot("recording-conflict")
+    }
+
+    func testLiveFallback() {
+        launch(tab: "sports", rtx: server + "/fixture/fallback")
+        let game = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Saints at Bears'")).firstMatch
+        XCTAssertTrue(game.waitForExistence(timeout: 20))
+        game.tap()
+        let retry = app.staticTexts["Trying feed 2 of 3…"]
+        XCTAssertTrue(retry.waitForExistence(timeout: 65), "A missing first manifest advances to the spare")
+        XCTAssertTrue(retry.waitForNonExistence(timeout: 20))
+        sleep(5)
+        let second = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Feed 2'")).firstMatch
+        XCTAssertTrue(openOtherFeeds(app.buttons["Other feeds"], mark: second) && second.isSelected)
+        shot("recovered-feed")
+    }
+
+    func testVerifiedPhoneCopy() {
+        launch(tab: "phoneDownloads")
+        let browse = app.buttons["Find movies to download"]
+        guard browse.waitForExistence(timeout: 20) else { XCTFail("No phone downloads tab"); return }
+        browse.tap()
+        let download = app.buttons["Download"].firstMatch
+        guard download.waitForExistence(timeout: 15) else { XCTFail("No ready library movie"); return }
+        download.tap()
+        let compact = app.buttons.matching(NSPredicate(format: "label BEGINSWITH '720p'")).firstMatch
+        guard compact.waitForExistence(timeout: 5) else { XCTFail("No compact quality"); return }
+        compact.tap()
+        XCTAssertTrue(app.staticTexts["On this iPhone"].firstMatch.waitForExistence(timeout: 45))
+        launch(tab: "phoneDownloads")
+        let saved = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Alien' AND label CONTAINS '720p'")).firstMatch
+        XCTAssertTrue(saved.waitForExistence(timeout: 15), "Verified 720p file survives a relaunch")
+        shot("offline-library")
+    }
+
     func testDownloadsTab() {
         launch(tab: "phoneDownloads")
         check(app.buttons["Find movies to download"].waitForExistence(timeout: 20), "Downloads works without a saved file")
         app.buttons["Find movies to download"].tap()
         check(app.staticTexts["New Release Fixture"].waitForExistence(timeout: 10), "Latest movies feed")
         check(app.buttons["Request & download"].firstMatch.exists, "Can schedule a future phone copy")
+        shot("latest-movies")
+        let ask = app.buttons["Request & download"].firstMatch
+        if ask.isHittable {
+            ask.tap()
+            check(app.buttons["Request & save · 720p"].waitForExistence(timeout: 5) && app.buttons["Request & save · 1080p"].exists,
+                  "Latest movies offers both phone copy sizes before requesting")
+            shot("phone-quality")
+        }
     }
 
     /// Release 6: TV Shows and Movies are what is downloaded (HolyArrs' titles with files, plus films only on the
@@ -622,8 +672,8 @@ final class PhoneTour: XCTestCase {
             let first = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Feed 1'")).firstMatch
             let second = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Feed 2'")).firstMatch
             let third = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Feed 3'")).firstMatch
-            check(openOtherFeeds(feeds, mark: first) && first.label.hasSuffix("1080p60 (best)") && first.isSelected,
-                  "Other feeds: Feed 1, 1080p60 (best), marked playing (found \(first.exists ? first.label : "no Feed 1"))")
+            check(openOtherFeeds(feeds, mark: first) && first.label.hasSuffix("1080p60 (recommended)") && first.isSelected,
+                  "Other feeds: Feed 1, 1080p60 (recommended), marked playing (found \(first.exists ? first.label : "no Feed 1"))")
             check(second.label.hasSuffix("720p60") && third.label.hasSuffix("not measured yet") && !second.isSelected,
                   "Other feeds: the game's other two feeds (found \(second.label); \(third.label))")
             shot("live-feeds")

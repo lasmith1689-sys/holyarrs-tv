@@ -41,6 +41,7 @@ final class MovieRequests: ObservableObject {
             guard user.canAsk else { throw APIError.signedOut }
             _ = try await api.post("asks", ["id": "tmdb:" + id, "kind": "movie"])
         }
+        guard api.me?.id == user.id, !pending.contains(where: { $0.user == user.id && $0.id == id }) else { return }
         pending.append(Pending(id: id, title: card.name, year: card.year, user: user.id, quality: quality))
     }
 
@@ -88,14 +89,14 @@ struct PhoneDownloads: View {
                 if !waiting.isEmpty {
                     ScrollView {
                         ForEach(waiting) { item in
-                    HStack {
-                        VStack(alignment: .leading) {
-                            Text(item.title).font(.headline).lineLimit(1)
-                            Text("Waiting for library · " + item.quality.label).font(.caption)
-                        }
-                        Spacer()
-                        Button("Cancel copy") { requests.cancel(item) }
-                    }.padding(.horizontal)
+                            HStack {
+                                VStack(alignment: .leading) {
+                                    Text(item.title).font(.headline).lineLimit(1)
+                                    Text("Waiting for library · " + item.quality.label).font(.caption)
+                                }
+                                Spacer()
+                                Button("Cancel copy") { requests.cancel(item) }
+                            }.padding(.horizontal)
                         }
                     }.frame(maxHeight: 120)
                 }
@@ -125,23 +126,28 @@ private struct LatestMovies: View {
                 ForEach(cards) { card in
                     VStack(alignment: .leading, spacing: 6) {
                         NavigationLink(value: card.route) {
-                            Artwork(raw: card.poster, width: 342)
+                            Artwork(raw: card.poster, width: 342, title: card.name, subtitle: card.year.map(String.init))
                                 .frame(maxWidth: .infinity).aspectRatio(2/3, contentMode: .fit)
                                 .clipShape(RoundedRectangle(cornerRadius: 12))
                                 .accessibilityLabel(card.name)
                         }
                         Text(card.name).font(.headline).lineLimit(2)
+                        if let year = card.year { Text(String(year)).font(.caption).foregroundStyle(.secondary) }
                         controls(card)
                     }.font(.caption.bold())
+                    .onAppear {
+                        if card.id == cards.last?.id && problem == nil { Task { await load() } }
+                    }
                 }
             }.padding(.horizontal)
             if busy { ProgressView().padding() }
             if let problem { Text(problem).padding() }
             if more && !busy {
                 Button(problem == nil ? "More movies" : "Try again") { Task { await load() } }
-                    .padding().onAppear { if problem == nil { Task { await load() } } }
+                    .padding()
             } else if !busy && cards.isEmpty { Text("No new releases available. Pull to refresh.") }
         }
+        .task { if cards.isEmpty { await load() } }
         .refreshable { if !busy { page = 0; more = true; await load() } }
         .confirmationDialog("Request a library copy and save to this iPhone when ready?",
                             isPresented: Binding(get: { selected != nil }, set: { if !$0 { selected = nil } }),
@@ -165,7 +171,7 @@ private struct LatestMovies: View {
     @ViewBuilder private func controls(_ card: Card) -> some View {
         let matches = rtx.films.filter { $0.year != nil && $0.year == card.year && RTXServer.key($0.title) == RTXServer.key(card.name) }
         if matches.count == 1, let f = matches.first {
-            if store.has(f.id) { Label("On this iPhone", systemImage: "checkmark.circle").foregroundStyle(Theme.ready) }
+            if store.has(f.id) { Text("On this iPhone").foregroundStyle(Theme.ready) }
             else if store.queue.contains(where: { $0.id == f.id }) { Text("In downloads") }
             else { DownloadMenu(film: f, title: f.title, subtitle: f.year.map(String.init)) }
         } else if requests.pending.contains(where: { $0.user == api.me?.id && $0.id == card.tmdb }) {
@@ -196,14 +202,14 @@ private struct LatestMovies: View {
             var seen = Set(next.compactMap(\.tmdb))
             for value in items {
                 let card = Card(provider: value, row: "new")
-                if card.kind == .movie, let id = card.tmdb, seen.insert(id).inserted { next.append(card) }
+                if !value["upcoming"].bool, card.kind == .movie, let id = card.tmdb, seen.insert(id).inserted { next.append(card) }
             }
             cards = next
             if response["building"].bool && !response["more"].bool {
                 problem = "The release list is still being prepared."
             } else {
                 page += 1
-                more = response["more"].bool
+                more = response["more"].bool && page <= 20  // HolyArrs accepts pages 0 through 20.
             }
         } catch { if !Task.isCancelled { problem = "Couldn’t load movies. Check the connection to your PC." } }
     }

@@ -38,6 +38,24 @@ enum Resume {
 
     private static func key(_ id: String) -> String { "resume.\(id)" }
 
+    /// Keep an offline position when the PC replaces a file. Only a single match for the PC's
+    /// own title-and-year key is safe. Never guess an identity for a missing file.
+    static func reconcile(previous: [String: String], current: [String: String]) {
+        let fields = ["resume.", "resume.at.", "resume.d.", "resume.where.", "resume.cleared."]
+        let byKey = Dictionary(grouping: current.keys, by: { current[$0] ?? "" })
+        let originals = Dictionary(grouping: previous.keys, by: { previous[$0] ?? "" })
+        for (old, identity) in previous where current[old] == nil && identity.hasPrefix("m:") {
+            guard let year = identity.components(separatedBy: "|").last, year.count == 4, Int(year) != nil,
+                  originals[identity]?.count == 1, let ids = byKey[identity], ids.count == 1, let id = ids.first,
+                  let at = savedAt(old) else { continue }
+            let replace = at > (savedAt(id) ?? 0)
+            for prefix in fields {
+                if replace { store.set(store.object(forKey: prefix + old), forKey: prefix + id) }
+                store.removeObject(forKey: prefix + old)
+            }
+        }
+    }
+
     /// Merges the PC's positions with this device's: for each title, whichever screen saved or cleared it last wins.
     /// `pc` is GET /positions' "positions", `cleared` its "cleared" (id -> when; empty from an older PC).
     /// Returns the merged list and what the PC hasn't heard yet (progress or clears made here, offline or while it

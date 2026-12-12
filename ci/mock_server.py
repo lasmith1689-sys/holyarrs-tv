@@ -397,6 +397,11 @@ class Handler(BaseHTTPRequestHandler):
     def route(self):
         u = urlparse(self.path)
         path = u.path
+        # Select failure modes with a base URL prefix. No global state leaks between simulator launches.
+        scenario = ""
+        if path.startswith("/fixture/") and path.count("/") >= 3:
+            _, _, scenario, route = path.split("/", 3)
+            path = "/" + route
         q = {k: v[0] for k, v in parse_qs(u.query).items()}
         # The RTX 4K server.
         if path.startswith("/poster/"):
@@ -408,9 +413,6 @@ class Handler(BaseHTTPRequestHandler):
             want = q.get("title", "").lower()
             film = next((f for f in fixture("rtx_library")["films"] if f["title"].lower() == want), None)
             return self._send(200, {"film": film}) if film else self._send(404, {"error": "no match"})
-        if path.endswith("/explore/new"):
-            movie = {"name": "New Release Fixture", "year": 2026, "kind": "movie", "tmdb_id": "919191"}
-            return self._send(200, {"hero": [movie], "rows": [{"items": [movie]}], "more": False})
         if path == "/play" and q.get("id") in EPISODE_IDS:
             # An episode plays a 4 s stream that ends (episode_playlist), so the screen check sees the Up next card
             # (Sources/UpNext.swift). The PC's busy question is told with films (below), as the PC never asks it of
@@ -534,16 +536,14 @@ class Handler(BaseHTTPRequestHandler):
                             "position": float(q.get("t", 0)), "startup_s": 7.4, "stalls": 0, "error": None}
             return self._send(200, Handler.cast)
         if path in ("/offline/make", "/offline/status"):
-            # Stand-in: the copy is "ready" at once (a few bytes) so the download path can be tried end to end.
-            return self._send(200, {"state": "ready", "progress": 1.0, "bytes": 16})
-        if path.startswith("/offline/file/"):
-            body = b"\x00" * 16
-            self.send_response(200)
-            self.send_header("Content-Type", "video/mp4")
-            self.send_header("Content-Length", str(len(body)))
-            self.end_headers()
-            self.wfile.write(body)
-            return
+            # A synthetic 720p, five-second HEVC/AAC clip with a silent soundtrack.
+            quality = q.get("quality", "1080p")
+            if quality != "720p":
+                return self._send(200, {"state": "failed", "error": "Only the 720p test clip is installed."})
+            return self._send(200, {"state": "ready", "progress": 1.0, "quality": quality,
+                                    "bytes": (HERE / "phone-sample.mp4").stat().st_size})
+        if path.startswith("/offline/file/") and path.endswith("-720p.mp4"):
+            return self._send(200, (HERE / "phone-sample.mp4").read_bytes(), "video/mp4")
         if path == "/sports":
             return self._send(200, {"files": [{"id": "0123456789ab", "name": F1_FILE, "title": F1_FILE[:-4], "duration_s": 7340.0,
                                                "width": 1920, "height": 1080, "range": "SDR", "upscale": True, "note": ""}]})
@@ -567,9 +567,24 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, png(160, 90, (235, 235, 240)), "image/png")
         if path == "/tv/play":
             stream = q.get("stream", "")
+            if scenario == "conflict" and q.get("confirm") != "rec-game":
+                return self._send(409, {"conflict": "rec-game", "error": "Watching this pauses the recording of Game."})
+            if scenario == "delayed":
+                time.sleep(3)
+            if stream == "9001" and scenario in ("fallback", "frozen"):
+                return self._send(200, {"session": "tv-9001", "url": f"/fixture/{scenario}/media/index.m3u8", "ok": True})
             if not stream.isdigit():
                 return self._send(400, {"error": "bad stream"})
             return self._send(200, {"ok": True, "session": f"tv-{stream}", "url": f"/tvs/{stream}/index.m3u8", "attempts": 1})
+        if path == "/media/index.m3u8" and scenario == "fallback":
+            return self._send(404, {"error": "fixture manifest missing"})
+        if path == "/media/index.m3u8" and scenario == "frozen":
+            return self._send(200, tv_playlist(), "application/vnd.apple.mpegurl")
+        if path.startswith("/media/") and scenario == "frozen":
+            time.sleep(45)
+            return self._send(503, {"error": "fixture segment stalled"})
+        if path == "/tv/session":
+            return self._send(200, {"live": {"session": q.get("session")}})
         if path.startswith("/tvs/") and path.endswith("/index.m3u8"):
             return self._send(200, tv_playlist(), "application/vnd.apple.mpegurl")
         if path.startswith("/tvs/") and path.endswith(".ts"):
@@ -628,6 +643,9 @@ class Handler(BaseHTTPRequestHandler):
                             "stalls": 0, "error": None}
             return self._send(200, Handler.cast)
         if path == "/tv/ondemand/play":
+            if scenario == "healthy":
+                return self._send(200, {"ok": True, "session": "tv-1111111111", "url": "/tvs/81/index.m3u8",
+                                        "start_s": float(q.get("t", 0)), "duration_s": 180})
             return self._send(200, {"ok": True, "session": "tv-1111111111", "url": "/missing.m3u8", "attempts": 1,
                                     "start_s": float(q.get("t", 0)), "duration_s": 10320})
         if path == "/tv/ondemand/position":
@@ -642,6 +660,8 @@ class Handler(BaseHTTPRequestHandler):
                                     "at": time.time(), "where": q.get("where", ""), **meta}
             return self._send(200, {})
         if path == "/tv/active":
+            if scenario == "join":
+                return self._send(200, {"active": [], "recording": {"id": "game", "title": "Game", "feeds": ["9101"], "auto": True}})
             return self._send(200, {"active": [], "recording": None})
         if path == "/rec/pick":
             if q.get("id") not in ("r1clash", "r2clash"):
@@ -686,6 +706,10 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, png(160 if wide else 100, 90 if wide else 150, rgb), "image/png")
         if not self._signed_in():
             return self._send(401, {"error": "sign in first"})
+        if p == "explore/new" and self.command == "GET":
+            movie = {"name": "New Release Fixture", "year": 2026, "kind": "movie", "tmdb_id": "919191", "poster": "/sample.jpg"}
+            library = {"name": "Alien", "year": 1979, "kind": "movie", "tmdb_id": "348", "poster": "/sample2.jpg"}
+            return self._send(200, {"hero": [movie], "rows": [{"items": [movie, library]}], "more": False})
         if self.command != "GET":
             if self.headers.get("X-CSRF-Token") != CSRF:
                 return self._send(403, {"error": "missing or wrong CSRF token"})

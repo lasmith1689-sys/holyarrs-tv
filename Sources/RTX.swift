@@ -19,6 +19,7 @@ final class RTXServer: ObservableObject {
     @Published private(set) var outside: CastState?
     /// The last result of sending something outside (shown under the play buttons).
     @Published var outsideNote: String?
+    @Published var outsideConflict: (film: String, token: String, seconds: Double)?
     @Published private(set) var castingFilm: String?
     @Published private(set) var error: String?
     /// Live TV is set up on the PC (an IPTV login saved there): shows the TV tab and the live part of Sports.
@@ -74,7 +75,16 @@ final class RTXServer: ObservableObject {
         defer { checking = false }
         do {
             let (j, raw) = try await RTXAPI(base: base, quick: true).fetch("library")
+            let previous = films
             films = j["films"].array.compactMap(RTXFilm.init)
+            let defaults = UserDefaults.standard
+            var known = defaults.dictionary(forKey: "movieIdentities") as? [String: String] ?? [:]
+            for film in previous { known[film.id] = film.identity }
+            var current: [String: String] = [:]
+            for film in films { current[film.id] = film.identity }
+            Resume.reconcile(previous: known, current: current)
+            known = known.filter { current[$0.key] == nil && Resume.savedAt($0.key) != nil }
+            defaults.set(known, forKey: "movieIdentities")
             LastGood.write("library", raw)
             error = nil
             reachable = true
@@ -136,12 +146,15 @@ final class RTXServer: ObservableObject {
             let key = "positionRejected.\(p.id)"
             let defaults = UserDefaults.standard
             if defaults.double(forKey: key) == p.at, defaults.double(forKey: key + ".until") > Date().timeIntervalSince1970,
-               film(id: p.id) == nil { continue }
+               defaults.bool(forKey: key + ".invalid") || film(id: p.id) == nil { continue }
             do {
                 _ = try await RTXAPI(base: base, quick: true).get("position", q)
                 defaults.removeObject(forKey: key)
                 defaults.removeObject(forKey: key + ".until")
-            } catch APIError.server(400, _) {
+                defaults.removeObject(forKey: key + ".invalid")
+            } catch APIError.server(400, let body) {
+                let why = try? JSON.parse(Data(body.utf8))
+                defaults.set(why?["error"].string == "bad position", forKey: key + ".invalid")
                 defaults.set(p.at, forKey: key)
                 defaults.set(Date().timeIntervalSince1970 + 86400, forKey: key + ".until")
             } catch { break }
@@ -268,19 +281,25 @@ final class RTXServer: ObservableObject {
 
     /// Plays a film on the outdoor TV from `seconds`. The PC wakes the TV, starts the stream and waits until the
     /// TV itself says it is playing; the note says what actually happened.
-    func playOutside(_ film: RTXFilm, label: String, seconds: Double) async {
+    func playOutside(_ film: RTXFilm, label: String, seconds: Double, confirm: String? = nil) async {
+        outsideConflict = nil
         guard let base else { outsideNote = "The RTX server address is not valid."; return }
         castingFilm = film.id
         outsideNote = "Starting \(label) on the outdoor TV..."
         defer { castingFilm = nil }
         let j: JSON
         do {
-            j = try await RTXAPI(base: base).get("cast", [URLQueryItem(name: "id", value: film.id),
+            j = try await RTXAPI(base: base).get("cast", Viewer.start(UUID().uuidString, confirm: confirm) + [URLQueryItem(name: "id", value: film.id),
                                                           URLQueryItem(name: "t", value: String(format: "%.1f", max(0, seconds)))])
         } catch APIError.server(_, let body) {
             j = (try? JSON.parse(Data(body.utf8))) ?? .null
         } catch {
             outsideNote = "Couldn't reach the PC: \(error.localizedDescription)"
+            return
+        }
+        if let token = j["conflict"].string {
+            outsideConflict = (film.id, token, seconds)
+            outsideNote = "Playing outside will stop " + (j["busy"]["title"].string ?? "the film") + " on another screen."
             return
         }
         let st = CastState(j)
@@ -358,6 +377,7 @@ struct RTXFilm: Identifiable, Hashable {
     let title: String
     let year: Int?
     let duration: Double
+    let identity: String?
     let canDownloadUHD: Bool
     let upscale: Bool
     let range: String?
@@ -370,6 +390,7 @@ struct RTXFilm: Identifiable, Hashable {
         self.title = title
         year = j["year"].int
         duration = j["duration_s"].double ?? 0
+        identity = j["key"].string
         canDownloadUHD = (j["width"].int ?? 0) > 1920 || (j["height"].int ?? 0) > 1080
         upscale = j["upscale"].bool
         range = j["range"].string
@@ -434,6 +455,7 @@ struct RTXAPI {
 
     private static let session: URLSession = {
         let c = URLSessionConfiguration.default
+        c.timeoutIntervalForResource = 245
         c.timeoutIntervalForRequest = 240  // /play answers once the first seconds are upscaled
         c.requestCachePolicy = .reloadIgnoringLocalCacheData
         return URLSession(configuration: c)
@@ -454,12 +476,16 @@ struct RTXAPI {
     func fetch(_ path: String, _ query: [URLQueryItem] = []) async throws -> (JSON, Data) {
         guard var comps = URLComponents(url: base.appendingPathComponent(path), resolvingAgainstBaseURL: false) else { throw APIError.badAddress }
         var params = query
-        if ["play", "cast", "stop", "tv/play", "tv/cast", "tv/ondemand/play", "tv/ondemand/cast", "play/cancel", "tv/stop"].contains(path) {
+        if ["play", "cast", "stop", "tv/play", "tv/cast", "grow/play", "tv/ondemand/play", "tv/ondemand/cast", "play/cancel", "tv/stop"].contains(path) {
             params.append(URLQueryItem(name: "viewer", value: Viewer.id))
         }
         if !params.isEmpty { comps.queryItems = params }
         guard let url = comps.url else { throw APIError.badAddress }
-        let (data, response) = try await (quick ? RTXAPI.quickSession : RTXAPI.session).data(from: url)
+        var request = URLRequest(url: url, timeoutInterval: quick ? 10 : 240)
+        if ["tv/play", "tv/ondemand/play", "grow/play", "rec/play"].contains(path) {
+            request.timeoutInterval = 75
+        }
+        let (data, response) = try await (quick ? RTXAPI.quickSession : RTXAPI.session).data(for: request)
         let code = (response as? HTTPURLResponse)?.statusCode ?? 0
         guard code == 200 else { throw APIError.server(code, String(data: data, encoding: .utf8) ?? "") }
         return (try JSON.parse(data), data)
@@ -551,6 +577,7 @@ struct PlayerCore: View {
     @Environment(\.dismiss) private var dismiss
     @StateObject private var model: PlaybackModel
     @Environment(\.scenePhase) private var phase
+    @ObservedObject private var network = Away.shared
     private let prepared: Bool
 
     init(request: PlayRequest, playNext: @escaping (PlayRequest) -> Void = { _ in }, prepared: PlaybackModel? = nil) {
@@ -596,14 +623,19 @@ struct PlayerCore: View {
                         Text(Recovery.busyNote).foregroundStyle(Color.white.opacity(0.6)).multilineTextAlignment(.center)
                         HStack(spacing: S(30)) {
                             Button(busy.taken ? "Take it back" : "Play here") { model.playHere() }
-                            Button("Back") { dismiss() }.accessibilityIdentifier("player-back")
+                            Button("Back") { dismiss() }.buttonStyle(.bordered).accessibilityIdentifier("player-back")
                         }
                     } else if let error = model.error {
                         Text(model.canRetry ? "Lost the connection" : "Couldn't start").font(.title3.bold())
                         Text(error).foregroundStyle(Color.white.opacity(0.6)).multilineTextAlignment(.center).frame(maxWidth: W(1300))
                         HStack(spacing: S(30)) {
-                            if model.canRetry { Button("Try again") { model.tryAgain() }.buttonStyle(.borderedProminent) }
-                            Button("Back") { dismiss() }.accessibilityIdentifier("player-back")
+                            if model.canRetry {
+                                Button("Try again") { model.tryAgain() }.buttonStyle(.borderedProminent)
+                                    #if os(iOS)
+                                    .foregroundStyle(.black)
+                                    #endif
+                            }
+                            Button("Back") { dismiss() }.buttonStyle(.bordered).accessibilityIdentifier("player-back")
                         }
                     } else {
                         ProgressView()
@@ -619,7 +651,7 @@ struct PlayerCore: View {
                         Button { dismiss() } label: { Image(systemName: "xmark").font(.title2.weight(.semibold)) }
                             .accessibilityLabel("Close")
                         Spacer()
-                        AirPlayButton().frame(width: 44, height: 44)
+                        if model.error == nil && model.busy == nil { AirPlayButton().frame(width: 44, height: 44) }
                     }
                     .padding(.horizontal, 20)
                     Spacer()
@@ -653,7 +685,7 @@ struct PlayerCore: View {
                 await model.wake()
             }
         }
-        .onChange(of: rtx.base) { _, _ in Task { await model.wake() } }
+        .onChange(of: network.route(rtx.homeBase)) { _, _ in Task { await model.wake() } }
         .onChange(of: model.finished) { _, finished in
             guard finished else { return }
             #if os(iOS)
@@ -704,9 +736,19 @@ final class PlaybackModel: ObservableObject {
     /// The PC's name for this film's stream, known before /play answers, so Back can stop a start in progress.
     private var pending: String?
     private var token: String?
+    private var claimed: String?
     private var conflict: String?
     var route: (() -> URL?)?
+    var isHomeFilm: Bool { session?.hasPrefix("film-") == true }
+    let metrics = PlaybackStats()
     var staging = false
+    func activateStaged(at seconds: Double, paused: Bool) {
+        lastGood = seconds
+        itemSince = Date()
+        startPaused = paused
+        self.paused = paused
+        staging = false
+    }
     private var activeURL: URL?
     func wake() async {
         guard !closed, !recovering, let sid = session, let player, !player.isExternalPlaybackActive,
@@ -714,7 +756,7 @@ final class PlaybackModel: ObservableObject {
         if base != next { base = next; recover(checkTaken: false); return }
         let path = sid.hasPrefix("tv-") ? "tv/session" : "status"
         do {
-            let j = try await RTXAPI(base: next, quick: true).get(path, [URLQueryItem(name: "session", value: sid)])
+            let j = try await RTXAPI(base: next, quick: true).get(path, [URLQueryItem(name: "session", value: sid), URLQueryItem(name: "attempt", value: claimed)])
             if j["ended"]["reason"].string != nil && self.player === player { recover() }
         } catch APIError.server(404, _) {
             if self.player === player { recover(checkTaken: false) }
@@ -732,9 +774,10 @@ final class PlaybackModel: ObservableObject {
               value != quality, !closed, !recovering, !p.isExternalPlaybackActive else { return }
         quality = value
         startPaused = p.timeControlStatus == .paused
-        lastGood = t
+        let at = itemPlayed ? t : lastGood
+        lastGood = at
         teardown()
-        install(url, at: t)
+        install(url, at: at)
     }
 
     private func install(_ url: URL, at seconds: Double) {
@@ -818,7 +861,9 @@ final class PlaybackModel: ObservableObject {
         defer { slow.cancel() }
         do {
             let away = Away.shared.active || sdrOnly(film) || smallStream
-            let access = Viewer.start(attempt, confirm: force ? conflict : nil, retry: staging || (recovering && !force))
+            var access = Viewer.start(attempt, confirm: force ? conflict : nil, retry: staging || (recovering && !force))
+            if let claimed { access.append(URLQueryItem(name: "prior", value: claimed)) }
+            if staging && away { pending = nil; return false }
             let r = try await RTXAPI(base: base).start(film: film.id, seconds: t, force: force, away: away, ownership: access)
             let (url, id) = (r.url, r.session)
             if Task.isCancelled || closed || token != attempt { await RTXAPI(base: base).stop(session: id, attempt: attempt); return false }
@@ -831,6 +876,10 @@ final class PlaybackModel: ObservableObject {
                 self.film = RTXFilm(.object(["id": .string(film.id), "title": .string(film.title),
                                             "duration_s": .number(r.duration), "range": .string(film.range ?? "SDR")]))
             }
+            if let previous = session, previous != id, let claimed {
+                Task { await RTXAPI(base: base).stop(session: previous, attempt: claimed) }
+            }
+            claimed = attempt
             session = id
             offset = r.startS
 
@@ -905,13 +954,14 @@ final class PlaybackModel: ObservableObject {
         // that never started retries as SDR; a film that failed to start twice (the basement Apple TV got the 4K
         // stream's first segment and no further; the workout room's Apple TV HD can't decode 4K HEVC) retries as
         // the PC's 1080p H.264 stream. A drop mid-film is a plain retry of the same stream.
-        if quality != "Auto" { quality = "Auto" }
-        let neverPlayed = !itemPlayed
+        if !itemPlayed || !metrics.pictureReady { quality = "Auto" }
+        let neverPlayed = (!itemPlayed || !metrics.pictureReady) && player != nil
         if neverPlayed { failedStarts += 1 }
         let learned = Recovery.afterFailure(neverPlayed: neverPlayed, hdrFilm: (film?.range ?? "SDR") != "SDR",
                                             failedStarts: failedStarts)
         if learned.sdr { hdrFailed = true }
         if learned.small { smallStream = true }
+        metrics.retry()
         recovering = true
         let t = max(0, lastGood - 2)  // a little before, so nothing is missed
         teardown()
@@ -921,7 +971,7 @@ final class PlaybackModel: ObservableObject {
             guard let self else { return }
             defer { self.recovering = false }
             if checkTaken, let base = self.base, let sid = self.session ?? self.pending,
-               let st = try? await RTXAPI(base: base, quick: true).get(sid.hasPrefix("tv-") ? "tv/session" : "status", [URLQueryItem(name: "session", value: sid)]),
+               let st = try? await RTXAPI(base: base, quick: true).get(sid.hasPrefix("tv-") ? "tv/session" : "status", [URLQueryItem(name: "session", value: sid), URLQueryItem(name: "attempt", value: self.claimed)]),
                st["ended"]["reason"].string == "taken" {
                 self.notice = nil
                 self.busy = Busy(title: st["ended"]["by"].string ?? "", place: st["ended"]["where"].string ?? "", taken: true)
@@ -966,7 +1016,9 @@ final class PlaybackModel: ObservableObject {
 
     private func start(_ item: AVPlayerItem) {
         let p = AVPlayer(playerItem: item)
+        paused = startPaused
         clock = MediaClock()
+        metrics.expectPicture()
         itemPlayed = false
         #if os(iOS)
         // On iPhone the system player's AirPlay button sends the stream itself to an Apple TV (the TV fetches the
@@ -1000,6 +1052,7 @@ final class PlaybackModel: ObservableObject {
             Task { @MainActor in
                 guard let self, self.player === player else { return }
                 self.paused = status == .paused
+                self.metrics.waiting(status == .waitingToPlayAtSpecifiedRate)
                 if status == .playing, self.startup == nil { self.startup = Date().timeIntervalSince(self.loadStarted) }
                 if status == .playing {
                     self.itemPlayed = true
@@ -1025,14 +1078,16 @@ final class PlaybackModel: ObservableObject {
 
     private func tick() {
         updateStats()
-        guard session != nil, let p = player else { return }
+        guard session != nil, let p = player, !staging else { return }
         let t = p.currentTime().seconds
         if clock.stalled(t, playing: p.timeControlStatus == .playing) { recover(); return }
         if p.timeControlStatus == .playing, t.isFinite, t > 0 { lastGood = t + offset }
         if let since = playingSince, Date().timeIntervalSince(since) > Recovery.healthy { recovery.reset() }
         if Recovery.stalled(since: waitingSince) { waitingSince = nil; recover() }
         // Never started (no error, just 0:00): rebuild it, unless the viewer paused before it began.
-        if !itemPlayed, p.timeControlStatus != .paused, Recovery.startTimedOut(since: itemSince) {
+        if p.timeControlStatus == .paused { itemSince = Date() }
+        if (!itemPlayed || !metrics.pictureReady), !p.isExternalPlaybackActive,
+           p.timeControlStatus != .paused, Recovery.startTimedOut(since: itemSince) {
             itemSince = nil
             recover()
         }
@@ -1052,9 +1107,10 @@ final class PlaybackModel: ObservableObject {
             rows.append(StatRow("Stalls", "\(max(0, ev.numberOfStalls))"))
             rows.append(StatRow("Dropped frames", "\(max(0, ev.numberOfDroppedVideoFrames))"))
         }
-        if let startup { rows.append(StatRow("Started in", String(format: "%.1f s", startup))) }
+        metrics.sample(p, live: false)
+        rows += metrics.rows
         if p.isExternalPlaybackActive { rows.append(StatRow("Playing on", "AirPlay")) }
-        if let e = item.errorLog()?.events.last, let c = e.errorComment { rows.append(StatRow("Last error", c)) }
+        if let e = item.errorLog()?.events.last { rows.append(StatRow("Last error", String(e.errorStatusCode))) }
         stats = rows
     }
 
@@ -1089,6 +1145,7 @@ final class PlaybackModel: ObservableObject {
 
     /// Drops the player (keeping the PC's stream, which a recovery asks for again).
     private func teardown() {
+        metrics.waiting(false)
         statsTimer?.invalidate()
         statsTimer = nil
         rateObserver = nil
@@ -1110,10 +1167,15 @@ final class PlaybackModel: ObservableObject {
     }
 
     func close(stopServer: Bool = true) {
+        guard !closed else { return }
+        if !staging { metrics.finish(finished ? "finished" : (error != nil ? "failed" : "closed")) }
         closed = true
         work?.cancel()
         work = nil
         if !stopServer { session = nil; pending = nil }
+        if let session, let claimed, let base, claimed != token {
+            Task { await RTXAPI(base: base).stop(session: session, attempt: claimed) }
+        }
         teardown()
         // A start still waiting for its first chunks is stopped too (backing out while it starts).
         if let sid = pending ?? session, let base {
@@ -1155,10 +1217,12 @@ struct SystemPlayer: UIViewControllerRepresentable {
     /// iPhone: called on a tap on the picture (the same tap that shows or hides the system's controls), so a screen
     /// can show its own buttons only when asked. Taps on the system's buttons don't count.
     var onTap: (() -> Void)? = nil
+    var liveStats: PlaybackStats? = nil
 
     @MainActor
     final class Coordinator: NSObject, UIGestureRecognizerDelegate {
         var onTap: (() -> Void)?
+        var ready: NSKeyValueObservation?
 
         @objc func tapped() { onTap?() }
 
@@ -1173,6 +1237,13 @@ struct SystemPlayer: UIViewControllerRepresentable {
     func makeUIViewController(context: Context) -> AVPlayerViewController {
         let c = AVPlayerViewController()
         c.player = player
+        if let stats = model?.metrics ?? liveStats {
+            context.coordinator.ready = c.observe(\.isReadyForDisplay, options: [.initial, .new]) { controller, _ in
+                Task { @MainActor [weak controller] in
+                    if controller?.isReadyForDisplay == true { stats.picture() }
+                }
+            }
+        }
         #if os(iOS)
         context.coordinator.onTap = onTap
         if onTap != nil {
@@ -1189,6 +1260,12 @@ struct SystemPlayer: UIViewControllerRepresentable {
             h.title = "Stats"
             h.preferredContentSize = CGSize(width: 1800, height: 240)
             c.customInfoViewControllers = [h]
+        }
+        if let liveStats {
+            let panel = UIHostingController(rootView: LiveStatsPanel(metrics: liveStats))
+            panel.title = "Stats"
+            panel.preferredContentSize = CGSize(width: 1000, height: 360)
+            c.customInfoViewControllers = [panel]
         }
         var items: [UIMenuElement] = []
         if let outside {
