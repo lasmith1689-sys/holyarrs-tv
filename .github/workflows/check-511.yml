@@ -1,0 +1,67 @@
+name: Verify internal TestFlight build 511
+on:
+  push:
+    branches: [afterglow-testflight-511]
+    paths: [.github/workflows/check-511.yml]
+permissions: {}
+jobs:
+  verify:
+    runs-on: macos-15
+    timeout-minutes: 23
+    steps:
+      - name: Read processing and internal group counts for build 511
+        env:
+          BUNDLE: ${{ vars.HOLYARRS_BUNDLE_ID || 'com.lasmith1689.slot03' }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          node <<'NODE'
+          const crypto = require('node:crypto');
+          const env = process.env;
+          const body = env.ASC_KEY_P8.replace(/-----[^-]+-----|\s/g, '');
+          const key = crypto.createPrivateKey({key:Buffer.from(body,'base64'), format:'der', type:'pkcs8'});
+          delete env.ASC_KEY_P8;
+          const encode = x => Buffer.from(JSON.stringify(x)).toString('base64url');
+          async function read(path,params) {
+            const iat = Math.floor(Date.now()/1000);
+            const h = encode({alg:'ES256',kid:env.ASC_KEY_ID,typ:'JWT'});
+            const p = encode({iss:env.ASC_ISSUER_ID,iat,exp:iat+120,aud:'appstoreconnect-v1'});
+            const sig = crypto.sign('sha256',Buffer.from(h+'.'+p),{key,dsaEncoding:'ieee-p1363'});
+            const response = await fetch('https://api.appstoreconnect.apple.com/v1/'+path+'?'+new URLSearchParams(params), {
+              method:'GET',redirect:'error',signal:AbortSignal.timeout(30000),
+              headers:{Authorization:'Bearer '+h+'.'+p+'.'+sig.toString('base64url')}
+            });
+            if (!response.ok) throw new Error('Apple GET '+path+' HTTP '+response.status);
+            return response.json();
+          }
+          (async()=>{
+            const apps = await read('apps',{'filter[bundleId]':env.BUNDLE,'fields[apps]':'bundleId'});
+            if (apps.data.length!==1 || apps.data[0].attributes.bundleId!==env.BUNDLE) throw new Error('Bundle mismatch');
+            for(let poll=0;poll<36;poll++){
+              const results = await read('builds',{'filter[app]':apps.data[0].id,'filter[version]':'511',
+                'include':'preReleaseVersion,buildBetaDetail,betaGroups',
+                'fields[betaGroups]':'isInternalGroup',
+                'fields[preReleaseVersions]':'platform,version',
+                'fields[buildBetaDetails]':'internalBuildState'});
+              const done = new Set();
+              for (const build of results.data) {
+                const link = name => {
+                  const data = build.relationships?.[name]?.data;
+                  return [data].flat().filter(Boolean).map(x=>results.included?.find(y=>x.id===y.id && x.type===y.type)?.attributes).filter(Boolean);
+                };
+                const {processingState,expired,buildAudienceType,version} = build.attributes;
+                const {platform,version:release} = link('preReleaseVersion')[0]||{};
+                const state = link('buildBetaDetail')[0]?.internalBuildState;
+                const internalGroups = link('betaGroups').filter(g=>g.isInternalGroup).length;
+                console.log(JSON.stringify({version,platform,release,processingState,expired,buildAudienceType,state,internalGroups}));
+                if(['INVALID','FAILED'].includes(processingState)||expired) throw Error('Build unavailable');
+                if(version==='511' && processingState==='VALID' && state==='IN_BETA_TESTING' && internalGroups>0) done.add(platform);
+              }
+              if(done.has('IOS') && done.has('TV_OS')) { console.log('Verified internal availability on both platforms');return; }
+              if(!results.data.length)console.log('Waiting for build 511');
+              await new Promise(resolve=>setTimeout(resolve,30000));
+            }
+            throw new Error('Internal availability not yet confirmed');
+          })().catch(e=>{console.error(e.message);process.exitCode=1});
+          NODE
