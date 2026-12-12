@@ -145,5 +145,11 @@ check(EpisodeOrder.expired(finishedAt: w0, keep: nil, now: w0.addingTimeInterval
 check(!EpisodeOrder.expired(finishedAt: w0, keep: true, now: w0.addingTimeInterval(keepDay * 10)), "kept: never leaves by itself")
 check(!EpisodeOrder.expired(finishedAt: nil, keep: nil, now: w0), "not finished: never leaves by itself")
 
+var clockSample = MediaClock()
+check(!clockSample.stalled(0, playing: true, now: w0), "fresh item")
+check(clockSample.stalled(0, playing: true, now: w0.addingTimeInterval(16)), "playing but clock frozen")
+check(!clockSample.stalled(0, playing: false, now: w0.addingTimeInterval(120)), "pause resets watchdog")
+check(!clockSample.stalled(1, playing: true, now: w0.addingTimeInterval(200)), "resume after long pause")
+
 print(failures == 0 ? "All logic checks passed." : "\(failures) logic check(s) failed.")
 exit(failures == 0 ? 0 : 1)

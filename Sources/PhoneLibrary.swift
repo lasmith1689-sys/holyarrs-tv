@@ -84,7 +84,10 @@ struct PhoneDownloads: View {
             if latest {
                 LatestMovies()
             } else {
-                ForEach(requests.pending.filter { $0.user == api.me?.id }) { item in
+                let waiting = requests.pending.filter { $0.user == api.me?.id }
+                if !waiting.isEmpty {
+                    ScrollView {
+                        ForEach(waiting) { item in
                     HStack {
                         VStack(alignment: .leading) {
                             Text(item.title).font(.headline).lineLimit(1)
@@ -93,6 +96,8 @@ struct PhoneDownloads: View {
                         Spacer()
                         Button("Cancel copy") { requests.cancel(item) }
                     }.padding(.horizontal)
+                        }
+                    }.frame(maxHeight: 120)
                 }
                 OfflineView(embedded: true).scrollContentBackground(.hidden)
                 Button("Find movies to download") { latest = true }.padding(.bottom, 8)
@@ -198,7 +203,7 @@ private struct LatestMovies: View {
                 problem = "The release list is still being prepared."
             } else {
                 page += 1
-                more = response["more"].bool && page <= 20
+                more = response["more"].bool
             }
         } catch { if !Task.isCancelled { problem = "Couldn’t load movies. Check the connection to your PC." } }
     }

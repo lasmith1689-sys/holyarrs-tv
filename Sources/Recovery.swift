@@ -80,3 +80,15 @@ struct Recovery {
     static let busyNote = "It upscales one 4K film at a time. Playing here stops it there."
     static let slowLine = "Still starting. The PC is upscaling the first minutes, which can take up to 4 minutes."
 }
+
+/// TimeControlStatus can stay playing on a frozen item. Measure its clock independently.
+struct MediaClock {
+    private var last: Double?
+    private var since: Date?
+    mutating func stalled(_ seconds: Double, playing: Bool, now: Date = Date()) -> Bool {
+        guard playing, seconds.isFinite else { last = nil; since = nil; return false }
+        defer { last = seconds }
+        if last != seconds { since = now; return false }
+        return Recovery.stalled(since: since, now: now)
+    }
+}

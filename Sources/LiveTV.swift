@@ -894,7 +894,42 @@ final class LivePlayerModel: ObservableObject {
     /// 2026-12-07: "if I start streaming then warn me it'll disrupt the recording"). The recording then waits until
     /// nothing is watched; the PC never takes the stream back from a viewer.
     @Published private(set) var recordingAsk: String?
-    private var recordingOK = false
+    private var conflict: String?
+    private var preferred: String?
+    private var pending: String?
+    private var access: [URLQueryItem] = []
+    private var growStart = 0.0
+    private var clock = MediaClock()
+    private var itemSince = Date()
+    var route: (() -> URL?)?
+
+    private func cancelPending() {
+        guard let token = pending, let base else { return }
+        pending = nil
+        Task { _ = try? await RTXAPI(base: base, quick: true).get("play/cancel", [URLQueryItem(name: "attempt", value: token)]) }
+    }
+
+    private func ask(_ body: String) {
+        guard !Task.isCancelled, !closed else { return }
+        let j = (try? JSON.parse(Data(body.utf8))) ?? .null
+        notice = nil
+        recovering = false
+        if let id = j["conflict"].string {
+            conflict = id
+            recordingAsk = j["error"].string ?? "Another screen is watching. Play here?"
+        } else { error = "Playback changed. Try again." }
+    }
+
+    func wake() async {
+        guard let p = player, !p.isExternalPlaybackActive, p.timeControlStatus != .paused,
+              let next = route?(), !recovering, !closed else { return }
+        if next != base { base = next; dropped(); return }
+        guard let session, session.hasPrefix("tv-") else { return }
+        do {
+            let j = try await RTXAPI(base: next, quick: true).get("tv/session", [URLQueryItem(name: "session", value: session)])
+            if player === p, j["ended"]["reason"].string != nil { dropped() }
+        } catch APIError.server(404, _) { if player === p { dropped() } } catch {}
+    }
     private var request: LiveRequest?
     private var recovery = Recovery()
     private var recovering = false
@@ -917,16 +952,37 @@ final class LivePlayerModel: ObservableObject {
 
     /// Asks the PC to start the channel (answered once the first seconds are ready), trying spare feeds in turn,
     /// or the On Demand title from where it was left.
-    func tune(_ request: LiveRequest, base: URL?) async {
+    func tune(_ request: LiveRequest, base: URL?, confirm: String? = nil) async {
+        guard !closed else { return }
+        work?.cancel()
+        cancelPending()
+        recovery.reset()
+        recovering = false
+        notice = nil
         error = nil
         taken = nil
-        if self.request == nil { self.request = request }
+        recordingAsk = nil
+        self.request = request
         self.base = base
         guard let base else { error = "The PC's address isn't set. Open Settings."; return }
-        if request.rec == nil, request.grow == nil, !recordingOK, let ask = await recordingInTheWay(request, base: base) {
-            recordingAsk = ask
-            return
+        let task = Task { await self.open(request, base: base, confirm: confirm) }
+        work = task
+        await task.value
+    }
+
+    private func open(_ request: LiveRequest, base: URL, confirm: String? = nil) async {
+        guard !Task.isCancelled, !closed else { return }
+        preferred = nil
+        if request.rec == nil, request.grow == nil, confirm == nil {
+            let ask = await recordingInTheWay(request, base: base)
+            guard !Task.isCancelled, !closed else { return }
+            if let ask { recordingAsk = ask; return }
         }
+        let token = UUID().uuidString
+        pending = token
+        defer { if pending == token { pending = nil } }
+        access = Viewer.start(token, confirm: confirm, retry: recovering)
+        if let session { access.append(URLQueryItem(name: "prior", value: session)) }
         if let vod = request.vod {
             await tuneVOD(vod, title: request.title, base: base)
             return
@@ -936,6 +992,7 @@ final class LivePlayerModel: ObservableObject {
                 var q = [URLQueryItem(name: "id", value: rec)]
                 if let t = recResume { q.append(URLQueryItem(name: "t", value: String(format: "%.1f", t))) }
                 let j = try await RTXAPI(base: base).get("rec/play", q)
+                guard !Task.isCancelled, !closed else { return }
                 guard let u = j["url"].string, let url = URL(string: u, relativeTo: base)?.absoluteURL else {
                     error = "The PC didn't send the recording."
                     return
@@ -948,54 +1005,61 @@ final class LivePlayerModel: ObservableObject {
                 session = nil  // nothing to stop: the recording carries on
                 start(url)
             } catch APIError.server(_, let body) {
+                guard !Task.isCancelled, !closed else { return }
                 error = (try? JSON.parse(Data(body.utf8)))?["error"].string ?? "The PC couldn't play the recording."
             } catch {
+                guard !Task.isCancelled, !closed else { return }
                 self.error = "Couldn't reach the PC."
             }
             return
         }
         if let grow = request.grow {
             do {
-                let j = try await RTXAPI(base: base).get("grow/play", [URLQueryItem(name: "name", value: grow),
+                let j = try await RTXAPI(base: base).get("grow/play", access + [URLQueryItem(name: "t", value: String(growStart)), URLQueryItem(name: "name", value: grow),
                                                                     URLQueryItem(name: "title", value: request.title)])
+                guard !Task.isCancelled, !closed else { return }
                 guard let u = j["url"].string, let url = URL(string: u, relativeTo: base)?.absoluteURL else {
                     error = "The PC didn't send a stream."
                     return
                 }
                 session = j["session"].string
+                growStart = j["start_s"].double ?? growStart
                 start(url)
             } catch APIError.server(let code, let body) {
                 // 409: not far enough along yet; 404: no video file yet; 503: the PC couldn't start it
+                guard !Task.isCancelled, !closed else { return }
                 error = (try? JSON.parse(Data(body.utf8)))?["error"].string ?? (code == 409 ? "Not far enough along to play yet." : "The PC couldn't start it.")
             } catch {
+                guard !Task.isCancelled, !closed else { return }
                 self.error = "Couldn't reach the PC."
             }
             return
         }
-        var busy = false
-        for stream in [request.stream] + request.alt {
+        let first = preferred ?? request.stream
+        let rest = ([request.stream] + request.alt).filter { $0 != first }
+        var reason: String?
+        for stream in [first] + (recovering || preferred != nil ? [] : rest) {
             do {
-                let j = try await RTXAPI(base: base).get("tv/play", [URLQueryItem(name: "stream", value: stream),
-                                                                  URLQueryItem(name: "where", value: Self.here)])
+                let j = try await RTXAPI(base: base).get("tv/play", access + [URLQueryItem(name: "stream", value: stream),
+                                                                    URLQueryItem(name: "where", value: Self.here)])
+                guard !Task.isCancelled, !closed else { return }
                 guard let u = j["url"].string, let url = URL(string: u, relativeTo: base)?.absoluteURL else { continue }
                 session = j["session"].string
                 currentFeed = stream
                 start(url)
                 return
-            } catch APIError.server(let code, let body) where code == 503 {
-                if let why = (try? JSON.parse(Data(body.utf8)))?["recording"]["title"].string, !why.isEmpty,
-                   let text = (try? JSON.parse(Data(body.utf8)))?["error"].string {
-                    error = text  // the PC is recording a game on the plan's one stream: said, not retried
+            } catch APIError.server(409, let body) { ask(body); return }
+            catch APIError.server(_, let body) {
+                guard !Task.isCancelled, !closed else { return }
+                let j = (try? JSON.parse(Data(body.utf8))) ?? .null
+                reason = "The channel didn't start. Try another feed or try again."
+                if j["recording"]["title"].string != nil || j["reason"].string == "preparing" {
+                    error = j["error"].string ?? reason
                     return
                 }
-                busy = true
-            } catch {
-                continue
-            }
+            } catch { if Task.isCancelled || closed { return } }
         }
-        error = busy
-            ? "The channel didn't start. Your plan plays one channel at a time: if it's on another screen, stop it there and try again."
-            : "Couldn't reach Live TV on the PC."
+        error = reason ?? "Couldn't reach Live TV on the PC."
     }
 
     private func tuneVOD(_ vod: VODRef, title: String, base: URL) async {
@@ -1005,7 +1069,8 @@ final class LivePlayerModel: ObservableObject {
                  // HDR titles stay HDR on a screen that shows HDR; the PC converts them only for one that can't
                  URLQueryItem(name: "hdr", value: AVPlayer.eligibleForHDRPlayback ? "1" : "0")]
         do {
-            let j = try await RTXAPI(base: base).get("tv/ondemand/play", q)
+            let j = try await RTXAPI(base: base).get("tv/ondemand/play", q + access)
+            guard !Task.isCancelled, !closed else { return }
             guard let u = j["url"].string, let url = URL(string: u, relativeTo: base)?.absoluteURL else {
                 error = "The PC didn't send a stream."
                 return
@@ -1017,9 +1082,12 @@ final class LivePlayerModel: ObservableObject {
             self.vod = v
             start(url)
             if let tmdb = request?.upgrade, upgradeID == nil { followUpgrade(tmdb: tmdb, vod: v, title: title, base: base) }
-        } catch APIError.server(let code, _) where code == 503 {
-            error = "It didn't start. Your plan plays one stream at a time: if live TV is on another screen, stop it there and try again."
+        } catch APIError.server(409, let body) { ask(body) }
+        catch APIError.server(503, _) {
+            guard !Task.isCancelled, !closed else { return }
+            error = "The PC couldn't start this title. Try again."
         } catch {
+            guard !Task.isCancelled, !closed else { return }
             self.error = "Couldn't reach On Demand on the PC."
         }
     }
@@ -1040,19 +1108,22 @@ final class LivePlayerModel: ObservableObject {
         }
     }
     private var upgradeID: String?
-    private var film: (id: String, session: String)?
+    @Published private(set) var upgraded: PlaybackModel?
+    private(set) var upgradeRequest: PlayRequest?
+    private var upgradeTask: Task<Void, Never>?
+    private var candidate: PlaybackModel?
 
     private func followUpgrade(tmdb: String, vod: VODRef, title: String, base: URL) {
-        Task { [weak self] in
+        upgradeTask = Task { [weak self] in
             guard let self else { return }
             let q = [URLQueryItem(name: "tmdb", value: tmdb), URLQueryItem(name: "title", value: title),
                      URLQueryItem(name: "kind", value: vod.kind), URLQueryItem(name: "id", value: vod.id),
                      URLQueryItem(name: "ext", value: vod.ext), URLQueryItem(name: "session", value: self.session ?? "")]
-            guard let j = try? await RTXAPI(base: base).get("upgrade/start", q), let uid = j["upgrade"]["id"].string else { return }
+            guard let j = try? await RTXAPI(base: base).get("upgrade/start", q), let uid = j["upgrade"]["id"].string, !Task.isCancelled else { return }
             self.upgradeID = uid
-            while !self.closed, self.film == nil {
+            while !self.closed, !Task.isCancelled, self.upgraded == nil {
                 try? await Task.sleep(nanoseconds: 20_000_000_000)
-                guard !self.closed, let s = try? await RTXAPI(base: base, quick: true).get("upgrade/status", [URLQueryItem(name: "id", value: uid)]) else { continue }
+                guard !self.closed, !Task.isCancelled, let s = try? await RTXAPI(base: base, quick: true).get("upgrade/status", [URLQueryItem(name: "id", value: uid)]) else { continue }
                 let u = s["upgrade"]
                 switch u["state"].string ?? "" {
                 case "downloading":
@@ -1070,33 +1141,52 @@ final class LivePlayerModel: ObservableObject {
     }
 
     private func switchToFilm(_ fid: String, offset upOffset: Double, base: URL) async {
-        guard let p = player, !closed else { return }
-        let now = p.currentTime().seconds
-        guard now.isFinite else { return }
-        let asked = Date()
-        let at = max(0, now + offset + upOffset)
-        guard let (url, filmSession) = try? await RTXAPI(base: base).play(film: fid, seconds: at, ask: true, force: false), !closed else { return }
-        let caughtUp = min(30, Date().timeIntervalSince(asked))  // the seconds On Demand played while the 4K film started
-        let odSession = session
-        teardown()  // saves the On Demand spot one last time
-        if let odSession { _ = try? await RTXAPI(base: base).get("tv/stop", [URLQueryItem(name: "session", value: odSession)]) }
-        let duration = vod?.duration ?? 0
-        vod = nil
-        offset = 0
-        session = nil
-        film = (fid, filmSession)
-        upgradeNote = nil
-        start(url)
-        if caughtUp > 1, let np = player {
-            _ = await np.seek(to: CMTime(seconds: at + caughtUp, preferredTimescale: 600), toleranceBefore: .zero,
-                    toleranceAfter: CMTime(seconds: 1, preferredTimescale: 600))
+        guard let p = player, !closed, !Task.isCancelled, !Away.shared.active, !p.isExternalPlaybackActive,
+              let vod, let at = vodNow, let request else { return }
+        let film = RTXFilm(.object(["id": .string(fid), "title": .string(request.title)]))
+        let next = PlayRequest(label: request.title, film: film, seconds: max(0, at + upOffset))
+        let staged = PlaybackModel()
+        candidate = staged
+        staged.staging = true
+        staged.startPaused = true
+        defer {
+            if upgraded !== staged { staged.close() }
+            if candidate === staged { candidate = nil }
         }
-        filmDuration = duration
+        await staged.load(request: next, rtx: base, cookies: [])
+        guard let fresh = staged.player, let item = fresh.currentItem else { return }
+        for _ in 0..<75 where item.status == .unknown {
+            guard !closed, !Task.isCancelled, player === p else { return }
+            try? await Task.sleep(nanoseconds: 200_000_000)
+        }
+        guard item.status == .readyToPlay, !closed, !Task.isCancelled, player === p, let time = vodNow else { return }
+        let target = max(0, time + upOffset)
+        guard await fresh.seek(to: CMTime(seconds: target, preferredTimescale: 600), toleranceBefore: .zero,
+                               toleranceAfter: CMTime(seconds: 1, preferredTimescale: 600)),
+              !closed, !Task.isCancelled, player === p, !p.isExternalPlaybackActive, item.status == .readyToPlay,
+              let latest = vodNow, abs(latest - time) < 2 else { return }
+        staged.startPaused = p.timeControlStatus == .paused
+        let old = session
+        teardown()
+        self.vod = nil
+        session = nil
+        upgradeNote = nil
+        staged.staging = false
+        upgradeRequest = next
+        upgraded = staged
+        let clear = [Viewer.timestamp, URLQueryItem(name: "key", value: vod.positionKey), URLQueryItem(name: "t", value: "0")]
+        Task {
+            if let old { _ = try? await RTXAPI(base: base).get("tv/stop", [URLQueryItem(name: "session", value: old)]) }
+            _ = try? await RTXAPI(base: base).get("tv/ondemand/position", clear)
+        }
     }
 
-    private var filmDuration: Double = 0
-
     private func start(_ url: URL) {
+        played = false
+        lastT = -1
+        clock = MediaClock()
+        itemSince = Date()
+        error = nil
         let p = AVPlayer(url: url)
         #if os(iOS)
         p.allowsExternalPlayback = true
@@ -1106,7 +1196,7 @@ final class LivePlayerModel: ObservableObject {
         rateObserver = p.observe(\.timeControlStatus, options: [.new]) { [weak self] player, _ in
             let status = player.timeControlStatus
             Task { @MainActor in
-                guard let self else { return }
+                guard let self, self.player === player else { return }
                 self.paused = status == .paused
                 if status == .playing {
                     self.played = true
@@ -1122,36 +1212,34 @@ final class LivePlayerModel: ObservableObject {
         // Release 3: a failed or stalled stream (over 15 s) is noticed, and handled by why it stopped.
         if let item = p.currentItem {
             failObserver = NotificationCenter.default.addObserver(forName: .AVPlayerItemFailedToPlayToEndTime, object: item, queue: .main) { [weak self] _ in
-                Task { @MainActor in self?.dropped() }
+                Task { @MainActor in if self?.player === p { self?.dropped() } }
             }
-            itemObserver = item.observe(\.status, options: [.new]) { [weak self] item, _ in
+            itemObserver = item.observe(\.status, options: [.initial, .new]) { [weak self] item, _ in
                 let failed = item.status == .failed
-                Task { @MainActor in if failed { self?.dropped() } }
+                Task { @MainActor in if failed, self?.player === p { self?.dropped() } }
             }
         }
         watchTimer = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { [weak self] _ in
             Task { @MainActor in
-                guard let self else { return }
+                guard let self, self.player === p else { return }
+                if self.clock.stalled(p.currentTime().seconds, playing: p.timeControlStatus == .playing) { self.dropped(); return }
+                if !self.played, p.timeControlStatus != .paused, Recovery.startTimedOut(since: self.itemSince) {
+                    self.dropped()
+                    return
+                }
                 if let since = self.playingSince, Date().timeIntervalSince(since) > Recovery.healthy { self.recovery.reset() }
                 if Recovery.stalled(since: self.waitingSince) { self.waitingSince = nil; self.dropped() }
             }
         }
         recovering = false
         notice = nil
-        if let film {  // the 4K film after Watch now: its spot goes to the PC every 15 s, as in the film player
-            timeObserver = p.addPeriodicTimeObserver(forInterval: CMTime(seconds: 15, preferredTimescale: 1), queue: .main) { [weak self] t in
-                MainActor.assumeIsolated {
-                    guard let self, self.played, t.seconds.isFinite, t.seconds > 1 else { return }
-                    Resume.send(film.id, t.seconds, duration: self.filmDuration)
-                }
-            }
-        } else if recID != nil {  // a recording: ad breaks skipped as play reaches them, the spot saved every 15 s
+        if recID != nil {  // a recording: ad breaks skipped as play reaches them, the spot saved every 15 s
             timeObserver = p.addPeriodicTimeObserver(forInterval: CMTime(seconds: 0.5, preferredTimescale: 10), queue: .main) { [weak self] t in
-                MainActor.assumeIsolated { self?.recTick(t.seconds) }
+                MainActor.assumeIsolated { if self?.player === p { self?.recTick(t.seconds) } }
             }
         } else if vod != nil {  // On Demand: every 15 s the PC hears where it is, so any screen resumes it
             timeObserver = p.addPeriodicTimeObserver(forInterval: CMTime(seconds: 15, preferredTimescale: 1), queue: .main) { [weak self] _ in
-                MainActor.assumeIsolated { self?.savePosition() }
+                MainActor.assumeIsolated { if self?.player === p { self?.savePosition() } }
             }
         }
         player = p  // SystemPlayer starts it
@@ -1202,7 +1290,7 @@ final class LivePlayerModel: ObservableObject {
         guard let vod, let base, let p = player else { return }
         let t = p.currentTime().seconds
         guard played, t.isFinite, t > 1 else { return }  // never a 0 from a stream that hasn't played (it would clear)
-        var q = [URLQueryItem(name: "key", value: vod.positionKey), URLQueryItem(name: "t", value: String(format: "%.1f", t + offset)),
+        var q = [Viewer.timestamp, URLQueryItem(name: "key", value: vod.positionKey), URLQueryItem(name: "t", value: String(format: "%.1f", t + offset)),
                  URLQueryItem(name: "d", value: String(format: "%.1f", vod.duration ?? 0)),
                  URLQueryItem(name: "where", value: Device.isTV ? "apple-tv" : "iphone"),
                  URLQueryItem(name: "ext", value: vod.ext)]
@@ -1216,6 +1304,7 @@ final class LivePlayerModel: ObservableObject {
     /// Other feeds: plays this feed instead (the PC hands over the plan's one stream). If it won't start, the others
     /// are tried in order, and Other feeds marks the one that played.
     func switchFeed(_ feed: String, request: LiveRequest, base: URL?) async {
+        guard feed != currentFeed || player == nil else { return }
         work?.cancel()
         recovering = false
         teardown()
@@ -1238,13 +1327,23 @@ final class LivePlayerModel: ObservableObject {
         if let session, let base {
             Task { _ = try? await RTXAPI(base: base).get("tv/stop", [URLQueryItem(name: "session", value: session)]) }
         }
-        if let film, let base { Task { await RTXAPI(base: base).stop(session: film.session) } }
+        cancelPending()
         session = nil
     }
 
     /// Drops the player here (not the PC's session).
     private func teardown() {
+        upgradeTask?.cancel()
+        upgradeTask = nil
+        upgradeID = nil
+        candidate?.close()
+        candidate = nil
         savePosition()
+        if let recID, let t = recResume, let base, played {
+            let q = [URLQueryItem(name: "id", value: recID), URLQueryItem(name: "t", value: String(t)),
+                     URLQueryItem(name: "where", value: Self.here)]
+            Task { _ = try? await RTXAPI(base: base).get("rec/position", q) }
+        }
         if let o = timeObserver { player?.removeTimeObserver(o) }
         timeObserver = nil
         if let o = failObserver { NotificationCenter.default.removeObserver(o) }
@@ -1269,61 +1368,54 @@ final class LivePlayerModel: ObservableObject {
     /// Take it back, never retry into it), or it dropped: On Demand comes back where it was (three tries), a channel
     /// or game tries its feed once more and then the next of Other feeds, saying which.
     private func dropped() {
-        guard played, !recovering, !closed, let base, let request else { return }
+        guard !recovering, !closed, let base, let request, let player else { return }
         recovering = true
-        played = false
         let sid = session
-        let at = vodNow
-        if var v = vod, let at { v.start = max(0, at - 2); vod = v }
+        let started = played
+        if var v = vod, let at = vodNow { v.start = max(0, at - 2); vod = v }
+        let now = player.currentTime().seconds
+        if request.grow != nil, now.isFinite { growStart = max(0, growStart + now - 2) }
         teardown()
         notice = "The stream stopped. Checking with the PC..."
         work?.cancel()
         work = Task { [weak self] in
             guard let self else { return }
-            if let sid, let j = try? await RTXAPI(base: base, quick: true).get("tv/session", [URLQueryItem(name: "session", value: sid)]),
-               j["ended"]["reason"].string == "taken" {
+            if let sid, sid.hasPrefix("tv-"),
+               let j = try? await RTXAPI(base: base, quick: true).get("tv/session", [URLQueryItem(name: "session", value: sid)]),
+               j["ended"]["reason"].string == "taken", !Task.isCancelled, !self.closed {
                 let by = j["ended"]["by"].string ?? "Something else"
                 self.notice = nil
                 self.recovering = false
                 self.taken = "\(LiveTV.clean(by)) started on \(Recovery.screen(j["ended"]["where"].string ?? "")). Your plan plays one stream at a time."
                 return
             }
-            self.session = nil
-            if let v = self.vod {
-                while let wait = self.recovery.next() {
-                    self.notice = Recovery.lost(at: v.start, attempt: self.recovery.tries)
-                    try? await Task.sleep(nanoseconds: UInt64(wait * 1e9))
-                    if Task.isCancelled || self.closed { return }
-                    self.error = nil
-                    await self.tuneVOD(v, title: request.title, base: base)
-                    if self.player != nil { return }
-                }
-                self.recovering = false
-                self.notice = nil
-                self.error = Recovery.gaveUp(at: v.start)
-                return
-            }
-            // A channel or a game: the same feed once, then the others in order (best first), saying which.
+            guard !Task.isCancelled, !self.closed else { return }
             let feeds = request.switchable.map(\.id)
-            let cur = self.currentFeed ?? request.stream
-            let order = [cur] + feeds.filter { $0 != cur }
-            for (i, feed) in order.enumerated() {
-                let n = (feeds.firstIndex(of: feed) ?? 0) + 1
-                self.notice = i == 0 ? "The feed dropped. Trying it again..." : "Switching to Feed \(n)..."
-                try? await Task.sleep(nanoseconds: UInt64((i == 0 ? 3 : 1) * 1e9))
-                if Task.isCancelled || self.closed { return }
-                if let j = try? await RTXAPI(base: base).get("tv/play", [URLQueryItem(name: "stream", value: feed),
-                                                                       URLQueryItem(name: "where", value: Self.here)]),
-                   let u = j["url"].string, let url = URL(string: u, relativeTo: base)?.absoluteURL {
-                    self.session = j["session"].string
-                    self.currentFeed = feed
-                    self.start(url)
-                    return
+            var index = feeds.firstIndex(of: self.currentFeed ?? request.stream) ?? 0
+            var advance = !started || self.recovery.tries > 0
+            while let wait = self.recovery.next() {
+                var again = request
+                again.vod = self.vod ?? request.vod
+                if !feeds.isEmpty {
+                    if advance { index = (index + 1) % feeds.count }
+                    advance = true
+                    let feed = feeds[index]
+                    again = LiveRequest(stream: feed, title: request.title, alt: feeds.filter { $0 != feed })
+                    self.notice = feeds.count > 1 ? "Trying feed \(index + 1) of \(feeds.count)…" : "Reconnecting…"
+                } else {
+                    self.notice = Recovery.lost(at: self.vod?.start ?? self.recResume ?? self.growStart, attempt: self.recovery.tries)
                 }
+                do { try await Task.sleep(nanoseconds: UInt64(wait * 1e9)) } catch { return }
+                guard !Task.isCancelled, !self.closed else { return }
+                let next = self.route?() ?? base
+                self.base = next
+                await self.open(again, base: next)
+                guard !Task.isCancelled, !self.closed, self.player == nil, self.recordingAsk == nil else { return }
+                self.error = nil
             }
             self.recovering = false
             self.notice = nil
-            self.error = "The channel dropped and no feed came back."
+            self.error = self.vod.map { Recovery.gaveUp(at: $0.start) } ?? "The stream didn't come back. Try again or go back."
         }
     }
 
@@ -1331,19 +1423,27 @@ final class LivePlayerModel: ObservableObject {
     /// The same game joins the recording on the PC, so it is never in the way.
     private func recordingInTheWay(_ request: LiveRequest, base: URL) async -> String? {
         guard let j = try? await RTXAPI(base: base, quick: true).get("tv/active") else { return nil }
+        guard !Task.isCancelled, !closed else { return nil }
         let rec = j["recording"]
         guard let title = rec["title"].string, rec["auto"].bool else { return nil }
         let feeds = Set(rec["feeds"].array.compactMap(\.string))
-        if request.vod == nil, feeds.contains(request.stream) || !feeds.isDisjoint(with: request.alt) { return nil }
+        if request.vod == nil, let match = ([request.stream] + request.alt).first(where: { feeds.contains($0) }) {
+            preferred = match
+            return nil
+        }
+        conflict = rec["id"].string.map { "rec-" + $0 }
         return "The PC is recording \(LiveTV.clean(title)). Watching this pauses the recording until you stop; your plan plays one stream at a time."
     }
 
     /// Play anyway: the viewer chose to pause the recording.
     func playAnyway(base: URL?) async {
-        recordingOK = true
+        let consent = conflict
+        conflict = nil
         recordingAsk = nil
         guard let request else { return }
-        await tune(request, base: base)
+        var next = request
+        next.vod = vod ?? request.vod
+        await tune(next, base: base, confirm: consent)
     }
 
     /// Take it back: the viewer chose to take the plan's one stream from the other screen.
@@ -1377,6 +1477,7 @@ struct LivePlayerScreen: View {
     let request: LiveRequest
     @EnvironmentObject private var rtx: RTXServer
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var phase
     @StateObject private var model = LivePlayerModel()
     @State private var attempt = 0
     @State private var casting = false
@@ -1390,7 +1491,9 @@ struct LivePlayerScreen: View {
     var body: some View {
         ZStack {
             Color.black.ignoresSafeArea()
-            if let player = model.player {
+            if let film = model.upgraded, let next = model.upgradeRequest {
+                PlayerCore(request: next, prepared: film)
+            } else if let player = model.player {
                 SystemPlayer(player: player, menu: feedActions, onTap: { toggleControls() }).ignoresSafeArea()
                 #if os(iOS)
                 if model.paused || controls { closeBar(playing: true).transition(.opacity) }
@@ -1427,7 +1530,12 @@ struct LivePlayerScreen: View {
                 #endif
             }
         }
-        .task(id: attempt) { await model.tune(request, base: rtx.base) }
+        .task(id: attempt) {
+            model.route = { rtx.base }
+            await model.tune(request, base: rtx.base)
+        }
+        .onChange(of: phase) { _, value in if value == .active { Task { await Away.shared.check(home: rtx.homeBase); await model.wake() } } }
+        .onChange(of: rtx.base) { _, _ in Task { await model.wake() } }
         .onDisappear { model.close() }
         .fullScreenPlayer()  // background trailers wait while this plays
         #if os(iOS)
@@ -1462,8 +1570,8 @@ struct LivePlayerScreen: View {
     private func feedName(_ i: Int, _ f: LiveFeed) -> String {
         let game = !request.feeds.isEmpty
         let what = f.quality ?? (game ? "not measured yet" : (i == 0 ? "main" : "spare"))
-        if let c = f.channel { return c + (f.quality.map { " \u{00B7} " + $0 } ?? "") + (game && i == 0 ? " (best)" : "") }
-        return "Feed \(i + 1) \u{00B7} " + what + (game && i == 0 ? " (best)" : "")
+        if let c = f.channel { return c + (f.quality.map { " \u{00B7} " + $0 } ?? "") + (game && i == 0 && f.quality != nil ? " (recommended)" : "") }
+        return "Feed \(i + 1) \u{00B7} " + what + (game && i == 0 && f.quality != nil ? " (recommended)" : "")
     }
 
     /// Other feeds in the Apple TV player's menu, shown with its controls; nothing when there is only one feed.
@@ -1503,7 +1611,7 @@ struct LivePlayerScreen: View {
                     }
                     .accessibilityLabel("Other feeds")
                 }
-                if request.grow == nil {
+                if playing, request.grow == nil, request.rec == nil {
                     Button { casting = true } label: {
                         Label("Cast", systemImage: "tv.badge.wifi").font(.subheadline.weight(.semibold))
                             .padding(.horizontal, 14).padding(.vertical, 8)

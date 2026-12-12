@@ -96,8 +96,8 @@ final class OfflineStore: NSObject, ObservableObject, URLSessionDownloadDelegate
         load()
         // Downloads still running from before the app was last closed: show their progress again.
         session.getAllTasks { tasks in
-            let running = tasks.compactMap { t in Self.job(t).map { ($0.id, t.progress.fractionCompleted) } }
-            Task { @MainActor in for (id, p) in running { OfflineStore.shared.phases[id] = .downloading(p) } }
+            let running = tasks.compactMap { t in Self.job(t).map { ($0, t.progress.fractionCompleted) } }
+            Task { @MainActor in for (job, p) in running where OfflineStore.shared.active(job) { OfflineStore.shared.phases[job.id] = .downloading(p) } }
         }
     }
 
@@ -134,7 +134,7 @@ final class OfflineStore: NSObject, ObservableObject, URLSessionDownloadDelegate
         guard !preparing.contains(film.id) else { return }
         if case .downloading = phases[film.id] { return }
         if let old = wanted.first(where: { $0.id == film.id }), (old.quality ?? .high) == quality {
-            await fetch(old, rtx: rtx)
+            Task { await fetch(old, rtx: rtx) }
             return
         }
         try? FileManager.default.removeItem(at: resumeData(film.id))
@@ -142,15 +142,17 @@ final class OfflineStore: NSObject, ObservableObject, URLSessionDownloadDelegate
                       episodeOf: episodeOf)
         wanted = wanted.filter { $0.id != job.id } + [job]
         phases[film.id] = .preparing(0)
-        await fetch(job, rtx: rtx)
+        Task { await fetch(job, rtx: rtx) }
     }
 
     /// Picks up every asked-for download that isn't running (app opened again, back on the home network).
     func resumeWanted(rtx: URL?) async {
         guard rtx != nil else { return }
+        let running = await session.allTasks.compactMap { Self.job($0) }
         for job in wanted {
+            if running.contains(where: { $0.id == job.id && $0.nonce == job.nonce }) { continue }
             if case .downloading = phases[job.id] { continue }
-            await fetch(job, rtx: rtx)
+            Task { await fetch(job, rtx: rtx) }
         }
     }
 
@@ -202,6 +204,7 @@ final class OfflineStore: NSObject, ObservableObject, URLSessionDownloadDelegate
                 guard active(job) else { return }
                 try? r.0.write(to: poster(job.id))
             }
+            guard active(job), !Away.shared.active else { throw CancellationError() }
             phases[job.id] = .downloading(0)
             let suffix = quality == .high ? "" : "-" + quality.rawValue
             let task = session.downloadTask(with: rtx.appendingPathComponent("offline/file/\(job.id)\(suffix).mp4"))

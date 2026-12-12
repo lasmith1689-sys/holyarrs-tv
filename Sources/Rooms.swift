@@ -55,8 +55,18 @@ struct PhonePlayerBar: View {
             HStack(spacing: 14) {
                 Button(action: close) { Image(systemName: "xmark") }.accessibilityLabel("Close")
                 Button { showStats.toggle() } label: { Image(systemName: "chart.bar.xaxis") }.accessibilityLabel("Stats")
+                if model.canSelectQuality {
+                    Menu {
+                        ForEach(PlaybackModel.qualities, id: \.self) { q in
+                            Button { model.selectQuality(q) } label: {
+                                if q == model.quality { Label(q, systemImage: "checkmark") } else { Text(q) }
+                            }
+                        }
+                    } label: { Label(model.quality, systemImage: "slider.horizontal.3") }
+                    .accessibilityLabel("Streaming quality, " + model.quality)
+                }
                 if let outside {
-                    Button(action: outside) { Label("Continue outside", systemImage: "sun.max").labelStyle(.titleAndIcon) }
+                    Button(action: outside) { Label("Continue outside", systemImage: "sun.max").labelStyle(.iconOnly) }
                 }
             }
             .font(.subheadline.weight(.semibold))

@@ -69,6 +69,9 @@ struct CastSheet: View {
                         Text("The PC tells the TV to play its own stream, so nothing needs installing on the TV.")
                     }
                     if busy { HStack { ProgressView(); Text("Starting it (it can take half a minute)...") } }
+                    if let d = pending, let conflict {
+                        Button("Cast anyway") { Task { await cast(to: d, confirm: conflict) } }
+                    }
                     if let note { Text(note).foregroundStyle(.red) }
                     Button("Look again") { Task { await load(fresh: true) } }.disabled(busy || looking)
                 }
@@ -95,17 +98,27 @@ struct CastSheet: View {
         }
     }
 
-    private func cast(to device: CastDevice) async {
+    @State private var pending: CastDevice?
+    @State private var conflict: String?
+
+    private func cast(to device: CastDevice, confirm: String? = nil) async {
+        pending = nil
         guard let base = rtx.base else { return }
         busy = true
         note = nil
         defer { busy = false }
         do {
-            _ = try await RTXAPI(base: base).get(target.path, target.query + [URLQueryItem(name: "device", value: device.name)])
+            _ = try await RTXAPI(base: base).get(target.path, target.query + Viewer.start(UUID().uuidString, confirm: confirm) + [URLQueryItem(name: "device", value: device.name)])
             playingOn = device.name
             started()
         } catch APIError.server(_, let body) {
             let j = (try? JSON.parse(Data(body.utf8))) ?? .null
+            if let id = j["conflict"].string {
+                conflict = id
+                pending = device
+                note = j["busy"]["title"].string.map { "Casting will stop " + $0 + " on another screen." } ?? j["error"].string
+                return
+            }
             note = "\(device.name) didn't start: " + (j["error"].string ?? j["status"]["error"].string ?? "no answer from the TV.")
         } catch {
             note = "Couldn't reach the PC."
