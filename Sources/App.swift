@@ -63,15 +63,14 @@ struct TextSizeRoot: View {
     }
 }
 
-/// Signs in first, then the tab bar. iPhone: Home, Sports, TV, Downloads, Search (five, so no More); Settings opens
-/// from the gear on Home. Apple TV: Home, Sports, TV, Downloads, then Search and Settings as icons. Explore's rows
-/// are on Home (Browse); Requests and Calendar are inside Downloads.
+/// iPhone keeps five destinations. PC requests stay under Home and local copies get their own tab.
 struct RootView: View {
     @EnvironmentObject private var api: HolyArrs
     @EnvironmentObject private var rtx: RTXServer
     @EnvironmentObject private var sportarr: Sportarr
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage("tab") private var tab = "home"
+    @AppStorage("phoneLibrary") private var librarySection = "movies"
     @AppStorage("downloadsPage") private var downloadsPage = "downloads"
     /// iPhone: Settings open on Home's stack (it was a tab).
     @AppStorage("homeSettings") private var homeSettings = false
@@ -124,7 +123,9 @@ struct RootView: View {
         case "tv": return rtx.liveTV ? t : "home"
         case "sports": return sportarr.enabled || rtx.liveTV ? t : "home"
         case "search", "settings": return Device.isTV ? t : "home"
-        case "home", "shows", "movies": return t
+        case "shows", "movies": return Device.isTV ? t : "library"
+        case "library", "phoneDownloads": return Device.isTV ? "home" : t
+        case "home": return t
         default: return "home"
         }
     }
@@ -136,18 +137,22 @@ struct RootView: View {
                 ProgressView()
             } else if let me = api.me, !awayWithDownloads {
                 TabView(selection: Binding(get: { shown(RootView.current(tab)) }, set: { tab = $0 })) {
-                    // Release 6 (Luke 2026-11-25): Home; Live & On Demand (everything streaming from the IPTV plan);
-                    // TV Shows and Movies (what is downloaded); Sports. On iPhone that is five, so Search, Downloads and
-                    // Settings are buttons at the top of Home; on Apple TV they stay at the right of the tab bar.
                     Tab("Home", systemImage: "house", value: "home") { Stack { HomeView() } }
                     if rtx.liveTV {
                         Tab("Live", systemImage: "dot.radiowaves.left.and.right", value: "tv") { Stack { TVView() } }
                     }
+                    #if os(iOS)
+                    Tab("Library", systemImage: "books.vertical", value: "library") { Stack { PhoneLibrary() } }
+                    #else
                     Tab("TV Shows", systemImage: "tv", value: "shows") { Stack { LibraryKindView(kind: .show) } }
                     Tab("Movies", systemImage: "film", value: "movies") { Stack { LibraryKindView(kind: .movie) } }
+                    #endif
                     if sportarr.enabled || rtx.liveTV {
                         Tab("Sports", systemImage: "sportscourt", value: "sports") { Stack { SportsView() } }
                     }
+                    #if os(iOS)
+                    Tab("Downloads", systemImage: "arrow.down.circle", value: "phoneDownloads") { Stack { PhoneDownloads() } }
+                    #endif
                     if Device.isTV {
                         Tab(value: "search", role: .search) { Stack { SearchView() } } label: {
                             Image(systemName: "magnifyingglass").accessibilityLabel("Search")
@@ -175,6 +180,12 @@ struct RootView: View {
         }
         .fullScreenCover(item: $linkedOD) { req in
             LivePlayerScreen(request: req).onDisappear { Task { await rtx.syncPositions() } }
+        }
+        .onChange(of: tab, initial: true) { _, value in
+            if !Device.isTV && ["movies", "shows"].contains(value) {
+                librarySection = value
+                tab = "library"
+            }
         }
         .onAppear {
             // Saved places from older layouts. Explore is on Home now. Requests was a tab (showing the page kept in
@@ -219,6 +230,9 @@ struct RootView: View {
             OfflineStore.shared.sweep()  // episodes finished a day ago leave this iPhone
             #endif
             while !Task.isCancelled {
+                #if os(iOS)
+                await MovieRequests.shared.resolve(api: api, rtx: rtx)
+                #endif
                 try? await Task.sleep(nanoseconds: 180_000_000_000)
                 await rtx.refreshIfStale()
             }
@@ -236,6 +250,7 @@ struct RootView: View {
                     #if os(iOS)
                     await OfflineStore.shared.resumeWanted(rtx: rtx.error == nil ? rtx.base : nil)
                     OfflineStore.shared.sweep()
+                    await MovieRequests.shared.resolve(api: api, rtx: rtx)
                     #endif
                 }
             }

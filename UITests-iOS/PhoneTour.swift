@@ -150,6 +150,14 @@ final class PhoneTour: XCTestCase {
         shot("large-text-title")
     }
 
+    func testDownloadsTab() {
+        launch(tab: "phoneDownloads")
+        check(app.buttons["Find movies to download"].waitForExistence(timeout: 20), "Downloads works without a saved file")
+        app.buttons["Find movies to download"].tap()
+        check(app.staticTexts["New Release Fixture"].waitForExistence(timeout: 10), "Latest movies feed")
+        check(app.buttons["Request & download"].firstMatch.exists, "Can schedule a future phone copy")
+    }
+
     /// Release 6: TV Shows and Movies are what is downloaded (HolyArrs' titles with files, plus films only on the
     /// PC); the Guide grid lists each channel's programmes, and a tapped one shows with Watch.
     func testLibraryAndGuide() {
@@ -206,8 +214,8 @@ final class PhoneTour: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Runs out in 9 days'")).firstMatch.exists,
                       "subscription warning on Home")
         let tabs = tabLabels()
-        check(tabs == ["Home", "Live", "TV Shows", "Movies", "Sports"] && !app.tabBars.firstMatch.buttons["More"].exists,
-              "iPhone tab bar has exactly 5 items, Home, Live, TV Shows, Movies, Sports, and no More (found \(tabs))")
+        check(tabs == ["Home", "Live", "Library", "Sports", "Downloads"] && !app.tabBars.firstMatch.buttons["More"].exists,
+              "iPhone tab bar has exactly 5 items, Home, Live, Library, Sports, Downloads, and no More (found \(tabs))")
         check(app.navigationBars.buttons["Settings"].exists && app.navigationBars.buttons["Search"].exists
               && app.navigationBars.buttons["Downloads"].exists, "Search, Downloads and Settings in Home's toolbar")
         let card = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Resume The Matrix'")).firstMatch

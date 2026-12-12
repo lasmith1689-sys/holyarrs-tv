@@ -5,11 +5,11 @@ name: Screen check
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, afterglow-playback]
     paths: ["Sources/**", "UITests/**", "UITests-iOS/**", "ci/**", "project.yml", ".github/workflows/ui-check.yml"]
 
 concurrency:
-  group: ui-check
+  group: ui-check-${{ github.ref_name }}
   cancel-in-progress: true
 # Each job pushes its screenshots to its own branch: ci-screens (Apple TV), ci-screens-phone (iPhone).
 
@@ -85,7 +85,7 @@ jobs:
           if [ -n "$dup" ]; then echo "NOTE identical screenshots: $(cd "$RUNNER_TEMP/shots" && shasum *.png | grep "$dup" | awk '{print $2}' | tr '\n' ' ')"; fi
           exit $code
       - name: Push the screenshots to the ci-screens branch
-        if: always()
+        if: always() && github.ref_name != 'afterglow-playback'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -161,7 +161,7 @@ jobs:
           cp "$RUNNER_TEMP/test.log" "$RUNNER_TEMP/fx/requests.log" "$RUNNER_TEMP/mock.log" "$RUNNER_TEMP/shots/" 2>/dev/null || true
           exit $code
       - name: Push the screenshots to the ci-screens-phone branch
-        if: always()
+        if: always() && github.ref_name != 'afterglow-playback'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

@@ -408,6 +408,9 @@ class Handler(BaseHTTPRequestHandler):
             want = q.get("title", "").lower()
             film = next((f for f in fixture("rtx_library")["films"] if f["title"].lower() == want), None)
             return self._send(200, {"film": film}) if film else self._send(404, {"error": "no match"})
+        if path.endswith("/explore/new"):
+            movie = {"name": "New Release Fixture", "year": 2026, "kind": "movie", "tmdb_id": "919191"}
+            return self._send(200, {"hero": [movie], "rows": [{"items": [movie]}], "more": False})
         if path == "/play" and q.get("id") in EPISODE_IDS:
             # An episode plays a 4 s stream that ends (episode_playlist), so the screen check sees the Up next card
             # (Sources/UpNext.swift). The PC's busy question is told with films (below), as the PC never asks it of

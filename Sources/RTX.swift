@@ -338,6 +338,7 @@ struct RTXFilm: Identifiable, Hashable {
     let title: String
     let year: Int?
     let duration: Double
+    let canDownloadUHD: Bool
     let upscale: Bool
     let range: String?
     /// The PC's poster for it (a path on the RTX server), if it has one.
@@ -349,6 +350,7 @@ struct RTXFilm: Identifiable, Hashable {
         self.title = title
         year = j["year"].int
         duration = j["duration_s"].double ?? 0
+        canDownloadUHD = (j["width"].int ?? 0) > 1920 || (j["height"].int ?? 0) > 1080
         upscale = j["upscale"].bool
         range = j["range"].string
         poster = j["poster"].string

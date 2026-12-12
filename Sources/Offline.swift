@@ -5,6 +5,16 @@ import SwiftUI
 // the iPhone to watch with no connection. The PC makes the copy (GET /offline/make, /offline/status), the phone
 // downloads it (/offline/file/<id>.mp4) over the home network. Apple TV has no offline use, so it shows nothing.
 
+enum CopyQuality: String, Codable, CaseIterable, Identifiable {
+    case compact = "720p", high = "1080p", ultra = "2160p"
+    var id: String { rawValue }
+    var label: String { self == .ultra ? "4K" : rawValue }
+    func estimate(_ seconds: Double) -> String {
+        let rate = self == .compact ? 2360 : self == .high ? 4660 : 14160
+        return seconds > 0 ? " · about " + sizeLabel(Int64(seconds * Double(rate) * 125)) : ""
+    }
+}
+
 struct OfflineItem: Codable, Identifiable, Hashable {
     let id: String
     let title: String
@@ -18,6 +28,7 @@ struct OfflineItem: Codable, Identifiable, Hashable {
     /// Played to its end on this iPhone: removed a day later (OfflineStore.sweep) unless kept or played again.
     var finishedAt: Date? = nil
     var keep: Bool? = nil
+    var quality: CopyQuality? = nil
 }
 
 /// Which show and episode a download is (HolyArrs' title id when known).
@@ -44,6 +55,9 @@ final class OfflineStore: NSObject, ObservableObject, URLSessionDownloadDelegate
         let title: String
         let subtitle: String?
         let duration: Double
+        var quality: CopyQuality? = nil
+        var nonce: UUID? = nil
+        var bytes: Int64? = nil
         var poster: String? = nil
         var episodeOf: OfflineEpisode? = nil
     }
@@ -73,6 +87,7 @@ final class OfflineStore: NSObject, ObservableObject, URLSessionDownloadDelegate
         let c = URLSessionConfiguration.background(withIdentifier: Self.sessionID)
         c.sessionSendsLaunchEvents = true
         c.isDiscretionary = false
+        c.allowsCellularAccess = false
         #else
         let c = URLSessionConfiguration.default
         #endif
@@ -109,27 +124,43 @@ final class OfflineStore: NSObject, ObservableObject, URLSessionDownloadDelegate
         set { UserDefaults.standard.set(try? JSONEncoder().encode(newValue), forKey: "offline.wanted") }
     }
 
+    var queue: [Job] { wanted }
+    private func active(_ job: Job) -> Bool { wanted.contains { $0.id == job.id && $0.nonce == job.nonce } }
+
     private func forget(_ id: String) { wanted = wanted.filter { $0.id != id } }
 
     /// Asks the PC for the copy, waits while it is made, then downloads it.
-    func download(_ film: RTXFilm, title: String, subtitle: String?, rtx: URL?, episodeOf: OfflineEpisode? = nil) async {
-        let job = Job(id: film.id, title: title, subtitle: subtitle, duration: film.duration, poster: film.poster,
+    func download(_ film: RTXFilm, title: String, subtitle: String?, rtx: URL?, episodeOf: OfflineEpisode? = nil, quality: CopyQuality = .high) async {
+        guard !preparing.contains(film.id) else { return }
+        if case .downloading = phases[film.id] { return }
+        if let old = wanted.first(where: { $0.id == film.id }), (old.quality ?? .high) == quality {
+            await fetch(old, rtx: rtx)
+            return
+        }
+        try? FileManager.default.removeItem(at: resumeData(film.id))
+        let job = Job(id: film.id, title: title, subtitle: subtitle, duration: film.duration, quality: quality, nonce: UUID(), poster: film.poster,
                       episodeOf: episodeOf)
         wanted = wanted.filter { $0.id != job.id } + [job]
+        phases[film.id] = .preparing(0)
         await fetch(job, rtx: rtx)
     }
 
     /// Picks up every asked-for download that isn't running (app opened again, back on the home network).
     func resumeWanted(rtx: URL?) async {
         guard rtx != nil else { return }
-        for job in wanted where !has(job.id) {
+        for job in wanted {
             if case .downloading = phases[job.id] { continue }
             await fetch(job, rtx: rtx)
         }
     }
 
-    private func fetch(_ job: Job, rtx: URL?) async {
-        guard let rtx, !has(job.id), !preparing.contains(job.id) else { return }
+    func fetch(_ requested: Job, rtx: URL?) async {
+        var job = requested
+        guard active(job), !preparing.contains(job.id) else { return }
+        guard let rtx, !Away.shared.active else {
+            phases[job.id] = .failed("Waiting for home Wi-Fi.")
+            return
+        }
         if case .downloading = phases[job.id] { return }
         preparing.insert(job.id)
         defer { preparing.remove(job.id) }
@@ -144,33 +175,61 @@ final class OfflineStore: NSObject, ObservableObject, URLSessionDownloadDelegate
         }
         phases[job.id] = .preparing(0)
         let api = RTXAPI(base: rtx)
+        let quality = job.quality ?? .high
+        let q = [URLQueryItem(name: "id", value: job.id), URLQueryItem(name: "quality", value: quality.rawValue)]
         do {
-            var st = try await api.get("offline/make", [URLQueryItem(name: "id", value: job.id)])
+            var st = try await api.get("offline/make", q)
+            guard active(job) else { return }
             while st["state"].string != "ready" {
                 if st["state"].string == "failed" { throw OfflineError(st["error"].string ?? "The PC couldn't make the copy.") }
                 if st["state"].string == "none" { throw OfflineError("The PC dropped the copy. Try again.") }
                 phases[job.id] = .preparing(st["progress"].double ?? 0)
                 try await Task.sleep(nanoseconds: 3_000_000_000)
-                st = try await api.get("offline/status", [URLQueryItem(name: "id", value: job.id)])
+                guard active(job), !Away.shared.active else { throw CancellationError() }
+                st = try await api.get("offline/status", q)
+                guard active(job) else { return }
+            }
+            guard (st["quality"].string ?? "1080p") == quality.rawValue else {
+                throw OfflineError("Update the PC server to use this quality.")
+            }
+            job.bytes = st["bytes"].int.map { Int64($0) }
+            if let bytes = job.bytes,
+               let capacity = try? folder.resourceValues(forKeys: [.volumeAvailableCapacityKey]).volumeAvailableCapacity,
+               Int64(capacity) < bytes + 100_000_000 {
+                throw OfflineError("Free up space on this iPhone. The current copy is safe.")
             }
             if let p = job.poster, let u = URL(string: p, relativeTo: rtx), let r = try? await URLSession.shared.data(from: u) {
+                guard active(job) else { return }
                 try? r.0.write(to: poster(job.id))
             }
             phases[job.id] = .downloading(0)
-            let task = session.downloadTask(with: rtx.appendingPathComponent("offline/file/\(job.id).mp4"))
+            let suffix = quality == .high ? "" : "-" + quality.rawValue
+            let task = session.downloadTask(with: rtx.appendingPathComponent("offline/file/\(job.id)\(suffix).mp4"))
             task.taskDescription = Self.describe(job)
             task.resume()
         } catch is CancellationError {
+            guard active(job) else { return }
             phases[job.id] = nil  // the app went away while the PC was making it: carries on next time
         } catch {
+            guard active(job) else { return }
             phases[job.id] = .failed((error as? OfflineError)?.text ?? "Couldn't reach the PC: \(error.localizedDescription)")
         }
     }
 
     func isFailed(_ id: String) -> Bool { if case .failed = phases[id] { return true }; return false }
 
+    func cancel(_ id: String) {
+        let nonce = wanted.first { $0.id == id }?.nonce
+        forget(id)
+        session.getAllTasks { tasks in
+            tasks.filter { Self.job($0)?.id == id && Self.job($0)?.nonce == nonce }.forEach { $0.cancel() }
+        }
+        try? FileManager.default.removeItem(at: resumeData(id))
+        phases[id] = nil
+    }
+
     func remove(_ id: String) {
-        session.getAllTasks { tasks in tasks.filter { Self.job($0)?.id == id }.forEach { $0.cancel() } }
+        cancel(id)
         try? FileManager.default.removeItem(at: file(id))
         try? FileManager.default.removeItem(at: poster(id))
         try? FileManager.default.removeItem(at: resumeData(id))
@@ -252,7 +311,7 @@ final class OfflineStore: NSObject, ObservableObject, URLSessionDownloadDelegate
                                 totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64) {
         let p = totalBytesExpectedToWrite > 0 ? Double(totalBytesWritten) / Double(totalBytesExpectedToWrite) : 0
         guard let job = Self.job(downloadTask) else { return }
-        MainActor.assumeIsolated { phases[job.id] = .downloading(p) }
+        MainActor.assumeIsolated { if active(job) { phases[job.id] = .downloading(p) } }
     }
 
     nonisolated func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
@@ -262,20 +321,26 @@ final class OfflineStore: NSObject, ObservableObject, URLSessionDownloadDelegate
         let code = (downloadTask.response as? HTTPURLResponse)?.statusCode ?? 0
         guard let job = Self.job(downloadTask) else { try? FileManager.default.removeItem(at: tmp); return }
         MainActor.assumeIsolated {
-            guard code == 200 || code == 206 else {
-                try? FileManager.default.removeItem(at: tmp)
-                phases[job.id] = .failed("The PC answered \(code).")
+            defer { try? FileManager.default.removeItem(at: tmp) }
+            guard active(job) else { return }
+            let size = (try? FileManager.default.attributesOfItem(atPath: tmp.path)[.size] as? Int64) ?? 0
+            guard (code == 200 || code == 206), size > 0, job.bytes == nil || job.bytes == size else {
+                phases[job.id] = .failed("Incomplete copy. Try again on home Wi-Fi.")
                 return
             }
             let dest = file(job.id)
-            try? FileManager.default.removeItem(at: dest)
+            let previous = item(job.id)
             do {
-                try FileManager.default.moveItem(at: tmp, to: dest)
-                let size = (try? FileManager.default.attributesOfItem(atPath: dest.path)[.size] as? Int64) ?? 0
+                if FileManager.default.fileExists(atPath: dest.path) {
+                    _ = try FileManager.default.replaceItemAt(dest, withItemAt: tmp)
+                } else {
+                    try FileManager.default.moveItem(at: tmp, to: dest)
+                }
                 items.removeAll { $0.id == job.id }
                 items.insert(OfflineItem(id: job.id, title: job.title, subtitle: job.subtitle, duration: job.duration, bytes: size,
                                          savedAt: Date(), hasPoster: FileManager.default.fileExists(atPath: poster(job.id).path),
-                                         episodeOf: job.episodeOf), at: 0)
+                                         episodeOf: job.episodeOf, finishedAt: previous?.finishedAt,
+                                         keep: previous?.keep, quality: job.quality), at: 0)
                 phases[job.id] = nil
                 forget(job.id)
                 save()
@@ -290,8 +355,9 @@ final class OfflineStore: NSObject, ObservableObject, URLSessionDownloadDelegate
         let resume = (error as NSError).userInfo[NSURLSessionDownloadTaskResumeData] as? Data
         let cancelled = (error as NSError).code == NSURLErrorCancelled && resume == nil
         MainActor.assumeIsolated {
-            if cancelled { return }  // removed by Luke
+            guard active(job), !cancelled else { return }
             if let resume {
+                wanted = wanted.map { $0.id == job.id ? job : $0 }
                 try? resume.write(to: resumeData(job.id))
                 phases[job.id] = .failed("Paused part-way. It carries on by itself next time the app is open at home.")
             } else {
@@ -348,10 +414,8 @@ struct OfflineButton: View {
                         }
                         Text(why).font(.caption).foregroundStyle(Theme.dim)
                     case nil:
-                        Button { Task { await store.download(film, title: title, subtitle: subtitle, rtx: rtx.base, episodeOf: episodeOf) } } label: {
-                            Label("Download", systemImage: "arrow.down.circle")
-                        }
-                        Text("For watching with no connection: about \(estimate) on this iPhone.").font(.caption).foregroundStyle(Theme.dim)
+                        DownloadMenu(film: film, title: title, subtitle: subtitle, episodeOf: episodeOf)
+                        Text("Choose a quality to save for offline playback.").font(.caption).foregroundStyle(Theme.dim)
                     }
                 }
             }
@@ -359,8 +423,33 @@ struct OfflineButton: View {
         }
     }
 
-    /// 4.5 Mbps video + 160 kbps audio, about 2 GB an hour.
-    private var estimate: String { sizeLabel(Int64(film.duration * 4_660_000 / 8)) }
+}
+
+struct DownloadMenu: View {
+    let film: RTXFilm
+    let title: String
+    var subtitle: String? = nil
+    var episodeOf: OfflineEpisode? = nil
+    var replacing = false
+    @EnvironmentObject private var rtx: RTXServer
+    var body: some View {
+        #if os(iOS)
+        Menu {
+            ForEach(CopyQuality.allCases.filter { $0 != .ultra || film.canDownloadUHD }) { quality in
+                Button(quality.label + quality.estimate(film.duration)) {
+                    Task {
+                        await OfflineStore.shared.download(film, title: title, subtitle: subtitle, rtx: rtx.base,
+                                                           episodeOf: episodeOf, quality: quality)
+                    }
+                }
+            }
+        } label: {
+            Label(replacing ? "Change quality" : "Download", systemImage: "arrow.down.circle")
+        }
+        #else
+        EmptyView()
+        #endif
+    }
 }
 
 extension View {
@@ -427,16 +516,37 @@ struct OfflineView: View {
     var retry: (() -> Void)? = nil
     @ObservedObject private var store = OfflineStore.shared
     @State private var playing: PlayRequest?
+    @EnvironmentObject private var rtx: RTXServer
+    var embedded = false
 
     var body: some View {
         List {
+            if !store.queue.isEmpty {
+                Section("In progress") {
+                    ForEach(store.queue, id: \.id) { job in
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text(job.title).font(.headline)
+                            Text((job.quality ?? .high).label).font(.caption)
+                            switch store.phases[job.id] {
+                            case .preparing(let pct): ProgressView("Preparing on PC", value: pct)
+                            case .downloading(let pct): ProgressView("Saving to iPhone", value: pct)
+                            case .failed(let why):
+                                Text(why).font(.caption)
+                                Button("Retry") { Task { await store.fetch(job, rtx: rtx.base) } }
+                            case nil: Text("Waiting for home Wi-Fi").font(.caption)
+                            }
+                            Button("Cancel download", role: .destructive) { store.cancel(job.id) }
+                        }.buttonStyle(.borderless)
+                    }
+                }
+            }
             if offlineBanner {
                 Section {
                     Text("Can't reach home right now. Here's what's downloaded on this iPhone.")
                     if let retry { Button("Try again", action: retry) }
                 }
             }
-            if store.items.isEmpty {
+            if store.items.isEmpty && store.queue.isEmpty {
                 Text("Nothing downloaded yet. On a movie or game page at home, tap Download.").foregroundStyle(.secondary)
             }
             ForEach(store.items) { item in
@@ -452,7 +562,7 @@ struct OfflineView: View {
                         .frame(width: 60, height: 90).clipShape(RoundedRectangle(cornerRadius: 6))
                         VStack(alignment: .leading, spacing: 4) {
                             Text(item.title).font(.headline)
-                            Text([item.subtitle, sizeLabel(item.bytes), Resume.position(item.id).map { "left at \(Resume.label($0))" }]
+                            Text([item.subtitle, (item.quality ?? .high).label, sizeLabel(item.bytes), Resume.position(item.id).map { "left at \(Resume.label($0))" }]
                                     .compactMap { $0 }.joined(separator: " · "))
                                 .font(.caption).foregroundStyle(.secondary)
                             if item.finishedAt != nil {
@@ -461,16 +571,22 @@ struct OfflineView: View {
                         }
                     }
                 }
+                .contextMenu {
+                    if let film = rtx.film(id: item.id) {
+                        DownloadMenu(film: film, title: item.title, subtitle: item.subtitle, episodeOf: item.episodeOf, replacing: true)
+                    }
+                    Button("Remove from iPhone", role: .destructive) { store.remove(item.id) }
+                }
                 .swipeActions {
                     Button("Remove", role: .destructive) { store.remove(item.id) }
                     if item.finishedAt != nil { Button("Keep") { store.keep(item.id) }.tint(Theme.accent) }
                 }
             }
             if !store.items.isEmpty {
-                Text("\(sizeLabel(store.totalBytes)) on this iPhone. Swipe left to remove one.").font(.footnote).foregroundStyle(.secondary)
+                Text("\(sizeLabel(store.totalBytes)) on this iPhone. Hold a title for quality options.").font(.footnote).foregroundStyle(.secondary)
             }
         }
-        .navigationTitle("Downloaded")
+        .navigationTitle(embedded ? "Downloads" : "Downloaded")
         .fullScreenCover(item: $playing) { PlayerScreen(request: $0) }
     }
 }
