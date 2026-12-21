@@ -55,7 +55,8 @@ final class PCHealth: ObservableObject {
 
     /// For Home: what needs doing (subscriptions have their own card there; old builds are for Settings).
     var attention: [HealthProblem] {
-        problems.filter { ($0.level == "critical" || $0.level == "warning") && !$0.id.hasPrefix("sub-") }
+        // upgrades-ask: Home's own card asks with Allow and No (UpgradeAsk.swift)
+        problems.filter { ($0.level == "critical" || $0.level == "warning") && !$0.id.hasPrefix("sub-") && $0.id != "upgrades-ask" }
     }
 
     /// This screen's name for the watchdog.

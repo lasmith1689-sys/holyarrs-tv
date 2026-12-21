@@ -354,6 +354,7 @@ class Handler(BaseHTTPRequestHandler):
     cast = {"state": "idle", "film": None, "stalls": 0}
     played_here = False
     picked = None  # the clash pick (GET /rec/pick)
+    waiting = []  # automatic upgrades waiting for Luke's OK (GET /upgrades/waiting)
     plays = []  # every /play asked (Release 3 checks: ask=1, where=, force=1 after Play here)
 
     def log_message(self, *a):
@@ -491,6 +492,13 @@ class Handler(BaseHTTPRequestHandler):
                 {"id": ep_id(5, n), "key": f"e:tmdb1396:s05e{n:02d}", "kind": "episode", "title": f"Breaking Bad S5 E{n}",
                  "name": f"Episode {n}", "season": 5, "episode": n, "duration_s": 2820.0, "width": 1920, "height": 1080,
                  "range": "SDR", "upscale": True} for n in range(1, 9)]})
+        if path == "/upgrades/waiting":
+            return self._send(200, {"waiting": Handler.waiting, "free_gb": 139, "drive": "G:"})
+        if path in ("/upgrades/allow", "/upgrades/decline"):
+            left = [w for w in Handler.waiting if w["nzo"] != q.get("nzo")]
+            ok = len(left) < len(Handler.waiting)
+            Handler.waiting = left
+            return self._send(200 if ok else 404, {"ok": ok, "waiting": left})
         if path == "/rec/auto":
             return self._send(200, {"on": True})
         if path == "/health":
