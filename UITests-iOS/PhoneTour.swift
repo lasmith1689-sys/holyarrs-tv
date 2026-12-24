@@ -160,6 +160,23 @@ final class PhoneTour: XCTestCase {
         shot("recording-conflict")
     }
 
+    /// Casting away from home (2026-12-24): the player plays through the iPhone's own address (CastRelay), which is
+    /// what an Apple TV is handed. The simulator has no AirPlay, so this checks a real player on that address.
+    func testPlaysThroughRelay() throws {
+        launch(tab: "sports", more: ["-castRelay", "loopback"])
+        let game = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Saints at Bears'")).firstMatch
+        XCTAssertTrue(game.waitForExistence(timeout: 20))
+        game.tap()
+        waitPlaying()
+        sleep(6)
+        let data = try Data(contentsOf: URL(string: server + "/relayed")!)
+        let paths = (try JSONSerialization.jsonObject(with: data) as? [String: Any])?["paths"] as? [String] ?? []
+        check(paths.contains { $0.hasSuffix(".m3u8") } && Set(paths.filter { $0.hasSuffix(".ts") }).count >= 3,
+              "a stream plays through the iPhone's relay: playlist and segments (\(paths.count) requests)")
+        check(!app.staticTexts["Couldn't reach Live TV on the PC."].exists, "and no error shows")
+        shot("cast-relay")
+    }
+
     func testLiveFallback() {
         launch(tab: "sports", rtx: server + "/fixture/fallback")
         let game = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Saints at Bears'")).firstMatch

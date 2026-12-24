@@ -1010,7 +1010,9 @@ final class LivePlayerModel: ObservableObject {
                     return x.count == 2 ? (x[0], x[1]) : nil
                 }
                 session = nil  // nothing to stop: the recording carries on
-                start(url)
+                let playable = await Away.shared.playable(url)  // away from home: an address an Apple TV can be handed
+                guard !Task.isCancelled, !closed else { return }
+                start(playable)
             } catch APIError.server(_, let body) {
                 guard !Task.isCancelled, !closed else { return }
                 error = (try? JSON.parse(Data(body.utf8)))?["error"].string ?? "The PC couldn't play the recording."
@@ -1032,7 +1034,9 @@ final class LivePlayerModel: ObservableObject {
                 lease = token
                 session = j["session"].string
                 growStart = j["start_s"].double ?? growStart
-                start(url)
+                let playable = await Away.shared.playable(url)  // away from home: an address an Apple TV can be handed
+                guard !Task.isCancelled, !closed else { return }
+                start(playable)
             } catch APIError.server(let code, let body) {
                 // 409: not far enough along yet; 404: no video file yet; 503: the PC couldn't start it
                 guard !Task.isCancelled, !closed else { return }
@@ -1057,7 +1061,9 @@ final class LivePlayerModel: ObservableObject {
                 session = j["session"].string
                 currentFeed = stream
                 if let index = self.request?.switchable.firstIndex(where: { $0.id == stream }) { metrics.selected(index + 1) }
-                start(url)
+                let playable = await Away.shared.playable(url)  // away from home: an address an Apple TV can be handed
+                guard !Task.isCancelled, !closed else { return }
+                start(playable)
                 return
             } catch APIError.server(409, let body) { ask(body); return }
             catch APIError.server(_, let body) {
@@ -1092,7 +1098,9 @@ final class LivePlayerModel: ObservableObject {
             var v = vod
             if v.duration == nil { v.duration = j["duration_s"].double }
             self.vod = v
-            start(url)
+            let playable = await Away.shared.playable(url)  // away from home: an address an Apple TV can be handed
+            guard !Task.isCancelled, !closed else { return }
+            start(playable)
             if let tmdb = request?.upgrade, upgradeID == nil { followUpgrade(tmdb: tmdb, vod: v, title: title, base: base) }
         } catch APIError.server(409, let body) { ask(body) }
         catch APIError.server(503, _) {
@@ -1240,6 +1248,7 @@ final class LivePlayerModel: ObservableObject {
             Task { @MainActor in
                 guard let self, self.player === p else { return }
                 self.metrics.sample(p, live: self.currentFeed != nil)
+                Away.shared.keepAwake(casting: p.isExternalPlaybackActive)
                 if self.clock.stalled(p.currentTime().seconds, playing: p.timeControlStatus == .playing) { self.dropped(); return }
                 if p.timeControlStatus == .paused { self.itemSince = Date() }
                 if (!self.played || !self.metrics.pictureReady), !p.isExternalPlaybackActive,
@@ -1350,6 +1359,7 @@ final class LivePlayerModel: ObservableObject {
         }
         cancelPending()
         session = nil
+        Away.shared.keepAwake(casting: false)
     }
 
     /// Drops the player here (not the PC's session).

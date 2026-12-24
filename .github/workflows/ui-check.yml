@@ -135,6 +135,12 @@ jobs:
             -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO > "$RUNNER_TEMP/build.log" 2>&1 \
             || { grep -E "error:" "$RUNNER_TEMP/build.log" | sort -u | head -n 60; tail -n 30 "$RUNNER_TEMP/build.log"; exit 1; }
           grep -E "warning:" "$RUNNER_TEMP/build.log" | grep -v "appintents" | sort -u | head -n 30 || true
+      - name: Casting away from home (the relay against a stand-in PC)
+        run: |
+          python3 ci/relay/upstream.py 8801 &
+          sleep 2
+          xcrun swiftc -o "$RUNNER_TEMP/relay" Sources/CastRelay.swift ci/relay/main.swift
+          "$RUNNER_TEMP/relay" http://127.0.0.1:8801
       - name: Run the screens in the simulator
         run: |
           dev=$(xcrun simctl list devices available -j | python3 -c '

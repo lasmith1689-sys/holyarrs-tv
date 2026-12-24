@@ -865,7 +865,11 @@ final class PlaybackModel: ObservableObject {
             if let claimed { access.append(URLQueryItem(name: "prior", value: claimed)) }
             if staging && away { pending = nil; return false }
             let r = try await RTXAPI(base: base).start(film: film.id, seconds: t, force: force, away: away, ownership: access)
-            let (url, id) = (r.url, r.session)
+            // Away from home: an address on this iPhone, which an Apple TV can be handed (CastRelay). If the stream
+            // twice failed to start on the iPhone itself, the PC's own address.
+            var url = r.url
+            if failedStarts < 2 || castSeen { url = await Away.shared.playable(url) }
+            let id = r.session
             if Task.isCancelled || closed || token != attempt { await RTXAPI(base: base).stop(session: id, attempt: attempt); return false }
             pending = nil
             conflict = nil
@@ -937,6 +941,8 @@ final class PlaybackModel: ObservableObject {
     private var hdrFailed = false
     /// The 4K stream never started on this screen: play the 1080p one (the away stream) for the rest of this film.
     private var smallStream = false
+    /// This film has been on an Apple TV by AirPlay (which can only use the iPhone's address away from home).
+    private var castSeen = false
     /// Streams of this film that never started here.
     private var failedStarts = 0
     /// When the player got the PC's current stream (for the never-started watchdog in tick).
@@ -1022,7 +1028,7 @@ final class PlaybackModel: ObservableObject {
         itemPlayed = false
         #if os(iOS)
         // On iPhone the system player's AirPlay button sends the stream itself to an Apple TV (the TV fetches the
-        // PC's 4K stream directly), not a mirror of the phone's screen.
+        // PC's 4K stream directly; away from home through this iPhone, CastRelay), not a mirror of the phone's screen.
         p.allowsExternalPlayback = true
         p.usesExternalPlaybackWhileExternalScreenIsActive = true
         try? AVAudioSession.sharedInstance().setActive(true)
@@ -1079,6 +1085,8 @@ final class PlaybackModel: ObservableObject {
     private func tick() {
         updateStats()
         guard session != nil, let p = player, !staging else { return }
+        if p.isExternalPlaybackActive { castSeen = true }
+        Away.shared.keepAwake(casting: p.isExternalPlaybackActive)
         let t = p.currentTime().seconds
         if clock.stalled(t, playing: p.timeControlStatus == .playing) { recover(); return }
         if p.timeControlStatus == .playing, t.isFinite, t > 0 { lastGood = t + offset }
@@ -1189,6 +1197,7 @@ final class PlaybackModel: ObservableObject {
         }
         session = nil
         pending = nil
+        Away.shared.keepAwake(casting: false)
     }
 }
 

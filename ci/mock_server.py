@@ -354,6 +354,7 @@ class Handler(BaseHTTPRequestHandler):
     cast = {"state": "idle", "film": None, "stalls": 0}
     played_here = False
     picked = None  # the clash pick (GET /rec/pick)
+    relayed = []  # playlists and segments that came through the iPhone's relay (Sources/CastRelay.swift)
     waiting = []  # automatic upgrades waiting for Luke's OK (GET /upgrades/waiting)
     plays = []  # every /play asked (Release 3 checks: ask=1, where=, force=1 after Play here)
 
@@ -404,6 +405,10 @@ class Handler(BaseHTTPRequestHandler):
             _, _, scenario, route = path.split("/", 3)
             path = "/" + route
         q = {k: v[0] for k, v in parse_qs(u.query).items()}
+        if self.headers.get("X-Afterglow-Relay"):
+            Handler.relayed.append(path)
+        if path == "/relayed":
+            return self._send(200, {"paths": Handler.relayed})
         # The RTX 4K server.
         if path.startswith("/poster/"):
             return self._send(200, png(200, 300, (90, 70, 60)), "image/png")
