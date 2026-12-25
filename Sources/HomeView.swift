@@ -56,7 +56,8 @@ final class FullScreenPlayers: ObservableObject {
 extension View {
     /// Marks a full-screen player: background trailers stop while it is up.
     func fullScreenPlayer() -> some View {
-        onAppear { FullScreenPlayers.shared.began() }.onDisappear { FullScreenPlayers.shared.ended() }
+        readableButtons()  // a full-screen cover doesn't take the app's button style from the page under it
+            .onAppear { FullScreenPlayers.shared.began() }.onDisappear { FullScreenPlayers.shared.ended() }
     }
 }
 
@@ -244,7 +245,6 @@ struct HomeView: View {
     @Environment(\.openHomePage) private var openPage  // Search and Downloads (App.swift HomePage)
     /// A saved tab from the old layout (search, downloads): opened from Home once.
     @AppStorage("homeOpen") private var homeOpen = ""
-    @AppStorage("downloadsPage") private var downloadsPage = "downloads"
     @State private var hero: [Card] = []
     @State private var rows: [(String, String?, [Card], Bool)] = []
     @State private var approvals = 0
@@ -332,7 +332,6 @@ struct HomeView: View {
     /// Something waiting for an answer: opens Requests on the list that has it (it was only text, 2026-12-25).
     private func ask(_ text: String, _ icon: String, _ part: RequestsView.Part) -> some View {
         Button {
-            downloadsPage = "requests"
             RequestsView.openOn = part
             openPage(.downloads)
         } label: {

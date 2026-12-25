@@ -6,6 +6,8 @@ import SwiftUI
 struct RequestsHub: View {
     let canManage: Bool
     @AppStorage("downloadsPage") private var page = "downloads"
+    /// Opened from one of Home's questions: Requests this time, without changing the page Downloads opens on.
+    @State private var once: String? = RequestsView.openOn == nil ? nil : "requests"
 
     private var pages: [(id: String, name: String)] {
         canManage ? [("downloads", "Downloads"), ("requests", "Requests"), ("calendar", "Calendar"), ("watched", "Watched")]
@@ -14,7 +16,7 @@ struct RequestsHub: View {
 
     /// The page to show: the saved one if this person has it, else the first (Downloads for a manager).
     private var shown: Binding<String> {
-        Binding(get: { pages.contains { $0.id == page } ? page : pages[0].id }, set: { page = $0 })
+        Binding(get: { once ?? (pages.contains { $0.id == page } ? page : pages[0].id) }, set: { once = nil; page = $0 })
     }
 
     var body: some View {

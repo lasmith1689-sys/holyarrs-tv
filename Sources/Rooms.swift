@@ -280,6 +280,7 @@ struct RoomsSection: View {
             NavigationStack {
                 SetupGuideView().toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { guide = false } } }
             }
+            .readableButtons()
         }
     }
 

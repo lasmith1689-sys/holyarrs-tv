@@ -557,6 +557,7 @@ struct TeamPicker: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
             }
         }
+        .readableButtons()
         .task { await load() }
     }
 

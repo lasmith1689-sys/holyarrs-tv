@@ -139,6 +139,9 @@ final class ScreenTour: XCTestCase {
         // The stand-in PC answers that another screen has its one 4K film: proof the player started for this one.
         check(app.staticTexts["The PC is upscaling Dune for the Apple TV."].waitForExistence(timeout: 20),
               "a Top Shelf link opens the film's player straight from the Home Screen")
+        let here = app.buttons["Play here"]
+        if !here.hasFocus { _ = focus(here, .left, limit: 2) }
+        check(here.hasFocus && darkInk(here) > 0.004, "Play here can be read while focused, inside the player (dark share \(String(format: "%.3f", darkInk(here))))")
         shot("top-shelf-link")
     }
 
@@ -173,7 +176,9 @@ final class ScreenTour: XCTestCase {
         let allow = app.buttons["Allow"]
         check(allow.waitForExistence(timeout: 10) && app.staticTexts.matching(NSPredicate(format: "label CONTAINS '82 GB free'")).firstMatch.exists,
               "an upgrade waits for an OK on Home, with the free space")
-        if focus(allow, .down, limit: 8) { shot("home-upgrade") }
+        if !focus(allow, .down, limit: 8) { _ = focus(allow, .left, limit: 2) }
+        readable(allow, "Allow (gold)")
+        shot("home-upgrade")
         if focus(app.buttons["No thanks"], .right, limit: 2) { readable(app.buttons["No thanks"], "No thanks (bordered)"); shot("home-upgrade-no") }
 
         launch(tab: "home")
@@ -193,11 +198,13 @@ final class ScreenTour: XCTestCase {
             check(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS '139 GB free'")).firstMatch.waitForExistence(timeout: 5),
                   "Requests shows the free space next to Approve")
             let down = app.buttons["Turn down"].firstMatch
-            if focus(down, .down, limit: 3) || focus(down, .right, limit: 3) { readable(down, "Turn down (destructive)"); shot("requests-turn-down") }
+            if focus(app.buttons["Open Dune: Part Two"], .down, limit: 5) && focus(down, .right, limit: 4) { readable(down, "Turn down (destructive)"); shot("requests-turn-down") }
         } else {
             check(false, "waiting for your OK can take the focus")
         }
-        launch(tab: "downloads", page: "downloads")
+        launch(tab: "downloads")
+        check(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'The Last of Us'")).firstMatch.waitForExistence(timeout: 10),
+              "Downloads still opens on the downloads list after a question was opened from Home")
         let play = app.buttons["Play now while it downloads"].firstMatch
         if play.waitForExistence(timeout: 15) {
             check(play.frame.width > play.frame.height * 1.5 && play.frame.height < 120, "Downloads: Play now keeps its shape (\(play.frame.size))")

@@ -682,6 +682,7 @@ struct SeasonPicker: View {
             }
             .navigationTitle(info.name)
         }
+        .readableButtons()
     }
 }
 
