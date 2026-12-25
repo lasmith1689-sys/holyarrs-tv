@@ -25,6 +25,8 @@ final class Away: ObservableObject {
     /// The Tailscale host that answered last (the name, or the address when the name doesn't resolve).
     @Published private(set) var reached: String?
     private var checking: Task<Void, Never>?
+    /// When the PC was last found through Tailscale.
+    private var checkedAt: Date?
 
     private init() {
         host = UserDefaults.standard.string(forKey: "awayHost") ?? Away.defaultHost
@@ -64,6 +66,8 @@ final class Away: ObservableObject {
     /// the one running.
     func check(home: URL?) async {
         if let checking { return await checking.value }
+        // Just found to be away: a start asks from several places in a row, 3 s each time.
+        if active, let checkedAt, Date().timeIntervalSince(checkedAt) < 5 { return }
         let hosts = candidates
         let task = Task { @MainActor in
             defer { self.checking = nil }
@@ -77,6 +81,7 @@ final class Away: ObservableObject {
                 SessionKeep.spreadSaved(home: home)  // the saved sign-in on every address (SessionKeep.swift)
                 self.reached = h
                 self.active = true
+                self.checkedAt = Date()
             } else {
                 self.active = false
             }

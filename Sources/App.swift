@@ -263,6 +263,7 @@ struct RootView: View {
         }
         .task(id: rtx.address) {
             // The PC watchdog's report for Home and Settings, every 5 minutes while the app is open.
+            await Away.shared.check(home: rtx.homeBase)  // which address answers, before anything is asked of it
             while !Task.isCancelled {
                 await PCHealth.shared.refresh(base: rtx.base)
                 await UpgradeAsks.shared.refresh(base: rtx.base)  // upgrades waiting for Luke's OK, and the free space

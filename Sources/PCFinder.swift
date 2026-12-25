@@ -23,25 +23,47 @@ enum PCFinder {
                   let saved = PCAddress.prefix(of: oldHost) else { return false }
             // On cellular (no Wi-Fi or Ethernet address) there is no home network to look over: go straight to the
             // away check instead of waiting on the home address and the PC's local name (2026-12-02).
-            guard localPrefix() != nil else { return false }
-            if await Away.answers(home, timeout: 3) { return false }
-            let port = home.port ?? 8787
-            // By name first: the PC announces afterglow-pc.local (2026-11-28), so no sweep is needed.
-            if let found = await byName(port: port), found != oldHost {
-                move(rtx: rtx, api: api, sportarr: sportarr, from: oldHost, to: found)
-                return true
+            guard let local = localPrefix() else { return false }
+            // Another network than the PC's, and the PC answers through Tailscale: go on with that at once, and look
+            // over this network behind the app. Searching first (3 + 4 + 6 s and 253 addresses) held the sign-in back
+            // on every fresh start in another house: 45 s of spinner (Florida, 2026-12-25).
+            if local != saved {
+                await Away.shared.check(home: home)
+                if Away.shared.active {
+                    if behind == nil, PCAddress.shouldScan(local: local, saved: saved, lastScan: scanned[local]) {
+                        behind = Task { @MainActor in
+                            defer { behind = nil }
+                            if let found = await search(home: home, oldHost: oldHost, saved: saved) {
+                                move(rtx: rtx, api: api, sportarr: sportarr, from: oldHost, to: found)
+                            }
+                        }
+                    }
+                    return false
+                }
             }
-            guard let local = localPrefix(),
-                  PCAddress.shouldScan(local: local, saved: saved, lastScan: scanned[local]) else { return false }
-            // A second, longer look before sweeping 253 addresses: a PC that is busy or waking answers late.
-            if await Away.answers(home, timeout: 6) { return false }
-            if local != saved { scanned[local] = Date() }
-            guard let found = await scan(prefix: local, port: port, skip: oldHost) else { return false }
+            guard let found = await search(home: home, oldHost: oldHost, saved: saved) else { return false }
             move(rtx: rtx, api: api, sportarr: sportarr, from: oldHost, to: found)
             return true
         }
         running = task
         return await task.value
+    }
+
+    /// The search that goes on behind the app while the PC is reached through Tailscale.
+    private static var behind: Task<Void, Never>?
+
+    /// The PC's new address on this device's network, or nil when it still answers at the saved one or isn't here.
+    private static func search(home: URL, oldHost: String, saved: String) async -> String? {
+        if await Away.answers(home, timeout: 3) { return nil }
+        let port = home.port ?? 8787
+        // By name first: the PC announces afterglow-pc.local (2026-11-28), so no sweep is needed.
+        if let found = await byName(port: port), found != oldHost { return found }
+        guard let local = localPrefix(),
+              PCAddress.shouldScan(local: local, saved: saved, lastScan: scanned[local]) else { return nil }
+        // A second, longer look before sweeping 253 addresses: a PC that is busy or waking answers late.
+        if await Away.answers(home, timeout: 6) { return nil }
+        if local != saved { scanned[local] = Date() }
+        return await scan(prefix: local, port: port, skip: oldHost)
     }
 
     private static func move(rtx: RTXServer, api: HolyArrs, sportarr: Sportarr, from oldHost: String, to found: String) {
