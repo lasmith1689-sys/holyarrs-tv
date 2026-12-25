@@ -317,7 +317,7 @@ struct SportarrKeyCard: View {
             Text("Sportarr needs its key").font(.system(size: F(34), weight: .bold))
             Text("Sportarr has a login turned on, so it doesn't share its key with apps on its own. Copy the key from Sportarr's Settings > General and paste it here (on Apple TV, the iPhone keyboard prompt can paste).")
                 .foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true)
-            SecureField("Sportarr API key", text: $key)
+            SecureField("Sportarr API key", text: $key).fieldInk()
                 .autocorrectionDisabled().textInputAutocapitalization(.never)
                 .frame(maxWidth: W(900))
             Button("Use this key") { Task { await sportarr.useKey(key) } }
@@ -393,6 +393,7 @@ struct EventPage: View {
                 } label: {
                     Label(rtx.continuingHere(film) ? "Continue here" : rtx.startPoint(film) != nil ? "Resume in 4K" : "Play in 4K", systemImage: "play.fill")
                 }
+                .prominentButton()
                 OutsideButton(film: film, label: event.matchup ?? event.title)
                 OfflineButton(film: film, title: event.matchup ?? event.title, subtitle: event.league)
             } else if event.hasFile {
@@ -596,7 +597,7 @@ struct AddLeagueView: View {
             VStack(alignment: .leading, spacing: S(30)) {
                 Text("Add a league").font(.system(size: F(64), weight: .bold))
                 AdaptiveStack(spacing: S(24)) {
-                    TextField("League or sport, e.g. NBA, MotoGP, UFC", text: $query)
+                    TextField("League or sport, e.g. NBA, MotoGP, UFC", text: $query).fieldInk()
                         .autocorrectionDisabled().textInputAutocapitalization(.never)
                         .onSubmit { Task { await search() } }
                         .frame(maxWidth: W(1000))

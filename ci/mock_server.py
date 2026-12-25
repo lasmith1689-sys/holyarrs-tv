@@ -498,7 +498,10 @@ class Handler(BaseHTTPRequestHandler):
                  "name": f"Episode {n}", "season": 5, "episode": n, "duration_s": 2820.0, "width": 1920, "height": 1080,
                  "range": "SDR", "upscale": True} for n in range(1, 9)]})
         if path == "/upgrades/waiting":
-            return self._send(200, {"waiting": Handler.waiting, "free_gb": 139, "drive": "G:"})
+            # /fixture/upgrade: one upgrade waits and the drive is nearly full
+            ask = [{"nzo": "nzo-heat", "title": "Heat", "year": 1995, "old_quality": "720p", "old_gb": 4.2, "new_quality": "2160p",
+                    "new_gb": 22.6, "change_gb": 18.4}] if scenario == "upgrade" else []
+            return self._send(200, {"waiting": Handler.waiting + ask, "free_gb": 82 if ask else 139, "drive": "G:"})
         if path in ("/upgrades/allow", "/upgrades/decline"):
             left = [w for w in Handler.waiting if w["nzo"] != q.get("nzo")]
             ok = len(left) < len(Handler.waiting)
@@ -676,6 +679,8 @@ class Handler(BaseHTTPRequestHandler):
             if scenario == "join":
                 return self._send(200, {"active": [], "recording": {"id": "game", "title": "Game", "feeds": ["9101"], "auto": True}})
             return self._send(200, {"active": [], "recording": None})
+        if path == "/rec/conflicts":
+            return self._send(200, {"conflicts": tv_sports()["conflicts"], "now": time.time()})
         if path == "/rec/pick":
             if q.get("id") not in ("r1clash", "r2clash"):
                 return self._send(404, {"ok": False})

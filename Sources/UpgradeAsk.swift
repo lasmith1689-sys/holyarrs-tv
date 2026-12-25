@@ -77,6 +77,22 @@ final class UpgradeAsks: ObservableObject {
     }
 }
 
+/// "146 GB free on the movie drive", wherever a download is chosen or approved (2026-12-25); gold when it is getting full.
+struct FreeSpaceLine: View {
+    static let lowGB = 100.0
+    @ObservedObject private var asks = UpgradeAsks.shared
+
+    var body: some View {
+        if let gb = asks.freeGB {
+            Label(FreeSpaceLine.text(gb), systemImage: "externaldrive")
+                .font(.system(size: F(24), weight: .semibold))
+                .foregroundStyle(gb < FreeSpaceLine.lowGB ? Theme.accent : Theme.dim)
+        }
+    }
+
+    static func text(_ gb: Double) -> String { (gb < lowGB ? "Only " : "") + "\(Int(gb)) GB free on the movie drive" }
+}
+
 /// Home: the upgrades waiting for Luke's answer. Never over playback.
 struct UpgradeAskCard: View {
     @ObservedObject private var asks = UpgradeAsks.shared
@@ -97,9 +113,9 @@ struct UpgradeAskCard: View {
                         Text(item.line).font(.system(size: F(22))).foregroundStyle(Theme.dim)
                         HStack(spacing: S(24)) {
                             Button("Allow") { Task { await asks.answer(item, allow: true, base: rtx.base) } }
-                                .buttonStyle(.borderedProminent)
+                                .prominentButton()
                             Button("No thanks", role: .destructive) { Task { await asks.answer(item, allow: false, base: rtx.base) } }
-                                .buttonStyle(.bordered)
+                                .softButton()
                         }
                         .font(.system(size: F(24), weight: .semibold))
                         .disabled(asks.busy.contains(item.id))

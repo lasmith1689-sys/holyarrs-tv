@@ -150,6 +150,37 @@ final class PhoneTour: XCTestCase {
         shot("large-text-title")
     }
 
+    /// 2026-12-25: Home's questions are answered from Home, with both games' names whole and the free space shown.
+    func testHomeAsks() {
+        launch(tab: "home", rtx: server + "/fixture/upgrade")
+        let allow = app.buttons["Allow"]
+        if scrollTo(allow) { shot("home-upgrade") } else { check(false, "an upgrade waits for an OK on Home") }
+        launch(tab: "home")
+        let bucs = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Chargers at Buccaneers'")).firstMatch
+        let bears = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Jaguars at Bears'")).firstMatch
+        check(scrollTo(bucs), "Home asks which of two overlapping games records")
+        check(bucs.frame.minY >= bears.frame.maxY && bucs.frame.width > app.frame.width * 0.7,
+              "the games are one under the other, each the width of the page (\(bucs.frame))")
+        shot("home-clash")
+        let waiting = app.buttons["home-waiting"]
+        if scrollTo(waiting) {
+            waiting.tap()
+            check(app.buttons["Approve"].firstMatch.waitForExistence(timeout: 10), "waiting for your OK opens Requests on Waiting")
+            check(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS '139 GB free'")).firstMatch.waitForExistence(timeout: 5),
+                  "Requests shows the free space next to Approve")
+            shot("home-to-requests")
+            app.buttons["BackButton"].tap()
+        }
+        let stuck = app.buttons["home-stuck"]
+        if scrollTo(stuck) {
+            stuck.tap()
+            check(app.buttons["Search again"].firstMatch.waitForExistence(timeout: 10), "needs a decision opens Requests on Stuck")
+            shot("home-to-stuck")
+        } else {
+            check(false, "Home: what needs a decision is a button")
+        }
+    }
+
     func testLiveConflict() {
         launch(tab: "sports", rtx: server + "/fixture/conflict")
         let game = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Saints at Bears'")).firstMatch

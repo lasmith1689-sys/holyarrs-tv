@@ -587,6 +587,7 @@ struct LiveSportsSection: View {
         if (try? await RTXAPI(base: base).get("rec/pick", [URLQueryItem(name: "id", value: id)])) != nil {
             let name = c.games.first { $0.id == id }?.title ?? "That game"
             message = "\(name) will record. The other records only after it ends."
+            await ClashAsks.shared.refresh(base: base)  // Home stops asking
         } else {
             message = "Couldn't reach the PC."
         }
@@ -1542,22 +1543,19 @@ struct LivePlayerScreen: View {
                         Text(ask).foregroundStyle(Color.white.opacity(0.75)).multilineTextAlignment(.center).frame(maxWidth: W(1300))
                         HStack(spacing: S(40)) {
                             Button("Play anyway") { Task { await model.playAnyway(base: rtx.base) } }
-                            Button("Back") { dismiss() }.buttonStyle(.bordered)
+                            Button("Back") { dismiss() }.softButton()
                         }
                     } else if let taken = model.taken {
                         Text(taken).foregroundStyle(Color.white.opacity(0.75)).multilineTextAlignment(.center).frame(maxWidth: W(1300))
                         HStack(spacing: S(40)) {
                             Button("Take it back") { Task { await model.takeBack(base: rtx.base) } }
-                            Button("Back") { dismiss() }.buttonStyle(.bordered)
+                            Button("Back") { dismiss() }.softButton()
                         }
                     } else if let error = model.error {
                         Text(error).foregroundStyle(Color.white.opacity(0.65)).multilineTextAlignment(.center).frame(maxWidth: W(1300))
                         HStack(spacing: S(40)) {
                             Button("Try again") { Task { await model.retry(base: rtx.base) } }
-                                .buttonStyle(.borderedProminent)
-                                #if os(iOS)
-                                .foregroundStyle(.black)
-                                #endif
+                                .prominentButton()
                             #if os(tvOS)
                             if request.switchable.count > 1 {
                                 Button("Other feeds") { choosingFeed = true }
@@ -1568,7 +1566,7 @@ struct LivePlayerScreen: View {
                                     }
                             }
                             #endif
-                            Button("Back") { dismiss() }.buttonStyle(.bordered)
+                            Button("Back") { dismiss() }.softButton()
                         }
                     } else {
                         ProgressView()

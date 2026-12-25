@@ -261,7 +261,7 @@ struct RoomsSection: View {
 
     var body: some View {
         Section {
-            Toggle("Play outside buttons", isOn: $outsideOn)
+            SettingToggle("Play outside buttons", isOn: $outsideOn)
             LabeledContent("Outside TV", value: outsideLabel)
             Button(looking ? "Looking..." : "Find the outside TV") { Task { await find() } }.disabled(looking)
             if let found { Text(found).font(.footnote).foregroundStyle(.secondary) }

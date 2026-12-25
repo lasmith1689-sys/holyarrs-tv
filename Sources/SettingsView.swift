@@ -38,7 +38,7 @@ struct SignInView: View {
                     plexWaiting(plexLink)
                 } else if needsCode {
                     Text("Enter the 6-digit code from your authenticator app.").foregroundStyle(Theme.dim)
-                    TextField("Code", text: $code).keyboardType(.numberPad)
+                    TextField("Code", text: $code).fieldInk().keyboardType(.numberPad)
                     Button(busy ? "Checking..." : "Continue") { Task { await finish() } }.disabled(busy || code.count < 6)
                 } else {
                     if plexOn {
@@ -51,10 +51,10 @@ struct SignInView: View {
                     }
                     if !needsSetup && ways.contains("password") {
                         if showPassword || !plexOn {
-                            TextField("Name", text: $name).autocorrectionDisabled().textInputAutocapitalization(.never)
+                            TextField("Name", text: $name).fieldInk().autocorrectionDisabled().textInputAutocapitalization(.never)
                                 .textContentType(.username)
-                            SecureField("Password", text: $password).textContentType(.password)
-                            Toggle("Stay signed in", isOn: $remember)
+                            SecureField("Password", text: $password).fieldInk().textContentType(.password)
+                            SettingToggle("Stay signed in", isOn: $remember)
                             Button(busy ? "Signing in..." : "Sign in") { Task { await signIn() } }
                                 .disabled(busy || name.isEmpty || password.isEmpty)
                         } else {
@@ -64,7 +64,7 @@ struct SignInView: View {
                     if needsSetup && !plexOn {
                         Text("Open \(api.address) on the PC to make the owner account, then sign in here.").foregroundStyle(Theme.dim)
                     }
-                    TextField("HolyArrs address", text: $api.address)
+                    TextField("HolyArrs address", text: $api.address).fieldInk()
                         .keyboardType(.URL).autocorrectionDisabled().textInputAutocapitalization(.never)
                 }
                 if let error { Text(error).foregroundStyle(.red.opacity(0.9)).frame(maxWidth: W(700), alignment: .leading) }
@@ -209,12 +209,12 @@ struct SettingsView: View {
         Form {
             Section("HolyArrs") {
                 LabeledContent("Signed in as", value: api.me.map { "\($0.name) (\($0.role))" } ?? "-")
-                TextField(HolyArrs.defaultAddress, text: $api.address)
+                TextField(HolyArrs.defaultAddress, text: $api.address).fieldInk()
                     .keyboardType(.URL).autocorrectionDisabled().textInputAutocapitalization(.never)
                 Button("Sign out", role: .destructive) { Task { await api.signOut() } }
             }
             Section {
-                TextField(RTXServer.defaultAddress, text: $rtx.address)
+                TextField(RTXServer.defaultAddress, text: $rtx.address).fieldInk()
                     .keyboardType(.URL).autocorrectionDisabled().textInputAutocapitalization(.never)
                 LabeledContent("Films on the PC", value: rtx.films.isEmpty ? (rtx.error ?? "none found") : "\(rtx.films.count)")
                 Button("Check again") { Task { await rtx.refresh() } }
@@ -225,7 +225,7 @@ struct SettingsView: View {
             }
             #if os(iOS)
             Section {
-                TextField(Away.defaultHost, text: $away.host)
+                TextField(Away.defaultHost, text: $away.host).fieldInk()
                     .keyboardType(.URL).autocorrectionDisabled().textInputAutocapitalization(.never)
                 LabeledContent("Now", value: away.active ? "Away: through Tailscale" : "At home")
             } header: {
@@ -238,14 +238,14 @@ struct SettingsView: View {
             SubscriptionsSection()
             RoomsSection()
             Section {
-                Toggle("Watch now, 4K when ready", isOn: $watchNow4K)
+                SettingToggle("Watch now, 4K when ready", isOn: $watchNow4K)
             } footer: {
                 Text("A film your plan has On Demand plays at once while HolyArrs fetches the standard 4K copy (never Ultra); the picture switches to 4K at the same moment once the PC has it.")
             }
             AutoRecordSection()
             Section {
-                Toggle("Show the Sports tab", isOn: $sportarr.enabled)
-                TextField(Sportarr.defaultAddress, text: $sportarr.address)
+                SettingToggle("Show the Sports tab", isOn: $sportarr.enabled)
+                TextField(Sportarr.defaultAddress, text: $sportarr.address).fieldInk()
                     .keyboardType(.URL).autocorrectionDisabled().textInputAutocapitalization(.never)
                 LabeledContent("Status", value: sportarrStatus)
                 Button("Check again") { Task { await sportarr.connect() } }

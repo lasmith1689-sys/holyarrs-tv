@@ -222,9 +222,10 @@ struct ODMoviePage: View {
                                 Button { play(resume) } label: {
                                     Label("Resume \u{00B7} \(OnDemand.minutes(resume)) in", systemImage: "play.fill")
                                 }
+                                .prominentButton()
                                 Button { play(0) } label: { Label("Start over", systemImage: "backward.end.fill") }
                             } else {
-                                Button { play(0) } label: { Label("Play", systemImage: "play.fill") }
+                                Button { play(0) } label: { Label("Play", systemImage: "play.fill") }.prominentButton()
                             }
                             #if os(iOS)
                             Button { casting = true } label: { Label("Cast", systemImage: "tv.badge.wifi") }

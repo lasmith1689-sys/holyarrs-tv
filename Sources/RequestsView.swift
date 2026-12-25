@@ -45,7 +45,11 @@ struct RequestsView: View {
         var id: String { rawValue }
     }
 
+    /// The list Home's "waiting for your OK" or "needs a decision" asked for, used once.
+    static var openOn: Part?
+
     @EnvironmentObject private var api: HolyArrs
+    @EnvironmentObject private var rtx: RTXServer
     @State private var part: Part = .mine
     @State private var asks: [AskItem] = []
     @State private var decisions: [JSON] = []
@@ -79,6 +83,7 @@ struct RequestsView: View {
                 }
                 .tvFocusSection()
                 if let note { Text(note).foregroundStyle(Theme.accent) }
+                if part == .stuck || (part == .waiting && !asks.isEmpty) { FreeSpaceLine() }
                 if part == .stuck {
                     ForEach(decisions.indices, id: \.self) { i in DecisionRow(d: decisions[i]) { action in Task { await decide(decisions[i], action) } } }
                     if decisions.isEmpty { LoadState(loading: loading, error: error, empty: "Nothing is stuck.") }
@@ -97,7 +102,15 @@ struct RequestsView: View {
         }
         .refreshable { await load() }
         .task(id: part) { await load() }
-        .onAppear { if api.me?.canApprove == true, counts.isEmpty { part = .waiting } }
+        .task { await UpgradeAsks.shared.refresh(base: rtx.base) }  // the free space next to Approve
+        .onAppear {
+            if let p = RequestsView.openOn, parts.contains(p) {
+                part = p
+            } else if api.me?.canApprove == true, counts.isEmpty {
+                part = .waiting
+            }
+            RequestsView.openOn = nil
+        }
         .confirmationDialog("Turn down \(turningDown?.name ?? "")?", isPresented: Binding(get: { turningDown != nil }, set: { if !$0 { turningDown = nil } }), titleVisibility: .visible) {
             Button("Turn down", role: .destructive) { if let a = turningDown { Task { await turnDown(a) } } }
             Button("Cancel", role: .cancel) {}

@@ -161,6 +161,74 @@ final class ScreenTour: XCTestCase {
         shot("guide")
     }
 
+    /// 2026-12-25: Home's questions are answered from Home, and a focused button can be read. The focused element's own
+    /// picture is measured: dark text on the white platter (cream on white was the fault).
+    func testAsksAndFocus() {
+        func readable(_ e: XCUIElement, _ what: String) {
+            check(e.hasFocus, "\(what) has the focus")
+            check(darkInk(e) > 0.004, "\(what) can be read while focused (dark share \(String(format: "%.3f", darkInk(e))))")
+        }
+        launch(tab: "home", rtx: server + "/fixture/upgrade")
+        _ = app.buttons["More info"].waitForExistence(timeout: 15)
+        let allow = app.buttons["Allow"]
+        check(allow.waitForExistence(timeout: 10) && app.staticTexts.matching(NSPredicate(format: "label CONTAINS '82 GB free'")).firstMatch.exists,
+              "an upgrade waits for an OK on Home, with the free space")
+        if focus(allow, .down, limit: 8) { shot("home-upgrade") }
+        if focus(app.buttons["No thanks"], .right, limit: 2) { readable(app.buttons["No thanks"], "No thanks (bordered)"); shot("home-upgrade-no") }
+
+        launch(tab: "home")
+        _ = app.buttons["More info"].waitForExistence(timeout: 15)
+        let clash = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Jaguars at Bears'")).firstMatch
+        check(clash.waitForExistence(timeout: 10), "Home asks which of two overlapping games records")
+        let shortcut = app.buttons["shortcut-Guide"]
+        press(.down)
+        if focus(shortcut, .right, limit: 3) || focus(shortcut, .left, limit: 3) { readable(shortcut, "Guide shortcut (glass)") }
+        let waiting = app.buttons["home-waiting"]
+        check(waiting.waitForExistence(timeout: 10), "Home: asks waiting for an OK are a button")
+        if focus(waiting, .down, limit: 8) || focus(waiting, .left, limit: 2) {
+            readable(waiting, "waiting for your OK")
+            shot("home-asks")
+            press(.select)
+            check(app.buttons["Approve"].firstMatch.waitForExistence(timeout: 10), "waiting for your OK opens Requests on Waiting")
+            check(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS '139 GB free'")).firstMatch.waitForExistence(timeout: 5),
+                  "Requests shows the free space next to Approve")
+            let down = app.buttons["Turn down"].firstMatch
+            if focus(down, .down, limit: 3) || focus(down, .right, limit: 3) { readable(down, "Turn down (destructive)"); shot("requests-turn-down") }
+        } else {
+            check(false, "waiting for your OK can take the focus")
+        }
+        launch(tab: "downloads", page: "downloads")
+        let play = app.buttons["Play now while it downloads"].firstMatch
+        if play.waitForExistence(timeout: 15) {
+            check(play.frame.width > play.frame.height * 1.5 && play.frame.height < 120, "Downloads: Play now keeps its shape (\(play.frame.size))")
+            if focus(play, .down, limit: 4) || focus(play, .left, limit: 4) { readable(play, "Play now (unstyled)") }
+            shot("downloads-play-now")
+        } else {
+            check(false, "Downloads offers Play now while a film downloads")
+        }
+    }
+
+    /// The share of an element's picture that is dark, sampled inside its middle (its text on the focus platter).
+    private func darkInk(_ e: XCUIElement) -> Double {
+        guard let cg = e.screenshot().image.cgImage else { return 0 }
+        let w = 200, h = 60
+        var px = [UInt8](repeating: 255, count: w * h * 4)
+        px.withUnsafeMutableBytes { buf in
+            CGContext(data: buf.baseAddress, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4, space: CGColorSpaceCreateDeviceRGB(),
+                      bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)?.draw(cg, in: CGRect(x: 0, y: 0, width: w, height: h))
+        }
+        var dark = 0, light = 0
+        for y in (h / 4)..<(h * 3 / 4) {
+            for x in (w / 10)..<(w * 9 / 10) {
+                let i = (y * w + x) * 4
+                let v = (Int(px[i]) + Int(px[i + 1]) + Int(px[i + 2])) / 3
+                if v < 110 { dark += 1 } else if v > 190 { light += 1 }
+            }
+        }
+        // Only a light platter counts: dark pixels on an unlit button prove nothing.
+        return light > dark ? Double(dark) / Double(dark + light) : 0
+    }
+
     func testTour() {
         // Signed out: the sign-in screen. First, wait for the simulator to show the app at all (up to 8 minutes):
         // a first boot can keep its progress screen up for minutes after the app is running.
@@ -213,8 +281,8 @@ final class ScreenTour: XCTestCase {
         press(.down)
         check(app.buttons["shortcut-Guide"].hasFocus || app.buttons["shortcut-Live & On Demand"].hasFocus,
               "Down from Continue Watching: the Home shortcuts")
-        press(.down)
-        sleep(1)
+        // Under the shortcuts come the questions (overlapping games, asks waiting), then Just arrived.
+        _ = reachRow(["The Matrix", "Breaking Bad"], limit: 10)
         if focus(matrix, .left, limit: 3) {
             press(.select)
             // The stand-in PC has The Matrix part-watched, so it offers Resume (and Start over) instead of Play.
@@ -250,8 +318,7 @@ final class ScreenTour: XCTestCase {
         // (build 331 drew the episode list over the page, Nov 26 2026). Breaking Bad sits next to The Matrix.
         launch(tab: "home")
         let show = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Breaking Bad'")).firstMatch
-        press(.down, 2)
-        sleep(1)
+        _ = reachRow(["The Matrix", "Breaking Bad"], limit: 10)
         if focus(show, .right, limit: 4) {
             press(.select)
             check(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Resume S5 E3'")).firstMatch.waitForExistence(timeout: 10),
@@ -319,7 +386,7 @@ final class ScreenTour: XCTestCase {
         _ = app.buttons["More info"].waitForExistence(timeout: 15)
         let kinds = ["all", "movies", "shows", "music"].map { app.buttons["browse-\($0)"] }
         var reached = false
-        for _ in 0..<16 {
+        for _ in 0..<24 {
             if kinds.contains(where: { $0.exists && $0.hasFocus }) { reached = true; break }
             press(.down)
             usleep(400_000)
@@ -332,7 +399,7 @@ final class ScreenTour: XCTestCase {
         shot("explore-rows")
         launch(tab: "home")
         _ = app.buttons["More info"].waitForExistence(timeout: 15)
-        for _ in 0..<16 where !kinds.contains(where: { $0.exists && $0.hasFocus }) {
+        for _ in 0..<24 where !kinds.contains(where: { $0.exists && $0.hasFocus }) {
             press(.down)
             usleep(400_000)
         }

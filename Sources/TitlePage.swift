@@ -91,6 +91,16 @@ struct TitlePage: View {
     @AppStorage("watchNow4K") private var watchNow4K = true
     /// IMDb rating and link (the PC's copy of IMDb's datasets).
     @State private var imdbInfo: IMDbInfo?
+    @ObservedObject private var space = UpgradeAsks.shared  // the movie drive's free space
+
+    /// What each quality is, about how big a film gets, and the room there is for it.
+    private var qualityNote: String {
+        let film = info?.kind == .movie
+        let what = qualities.contains { $0.id == "own-ultra" }
+            ? "1080p: a good copy\(film ? ", often 5 to 15 GB" : ""), upscaled to 4K by the PC. 4K: a standard 4K HDR copy\(film ? ", often 15 to 40 GB" : ""). Ultra: the full-quality remux, \(film ? "often 60 GB or more" : "several times bigger")."
+            : "1080p: a good Blu-ray copy, upscaled to 4K by the PC. 4K: the best real 4K HDR copy there is."
+        return what + (space.freeGB.map { "\n\n\(FreeSpaceLine.text($0))." } ?? "")
+    }
 
     var body: some View {
         ZStack {
@@ -130,9 +140,7 @@ struct TitlePage: View {
             }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text(qualities.contains { $0.id == "own-ultra" }
-                 ? "1080p: a good copy, upscaled to 4K by the PC. 4K: a standard 4K HDR copy. Ultra: the full-quality remux, several times bigger."
-                 : "1080p: a good Blu-ray copy, upscaled to 4K by the PC. 4K: the best real 4K HDR copy there is.")
+            Text(qualityNote)
         }
         .sheet(isPresented: $choosingSeasons) {
             if let info { SeasonPicker(info: info) { seasons, futureOnly in startAsk(seasons: seasons, futureOnly: futureOnly) } }
@@ -411,7 +419,7 @@ struct TitlePage: View {
                         Button { openSeason = s.number } label: {
                             VStack(alignment: .leading, spacing: S(8)) {
                                 Text(s.name).font(.system(size: F(28), weight: .bold))
-                                Text(seasonLine(s)).font(.system(size: F(22))).foregroundStyle(Theme.dim)
+                                Text(seasonLine(s)).font(.system(size: F(22))).foregroundStyle(.secondary)
                             }
                             .frame(width: W(300), alignment: .leading)
                             .padding(S(24))

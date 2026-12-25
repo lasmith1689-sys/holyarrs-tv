@@ -244,6 +244,7 @@ struct HomeView: View {
     @Environment(\.openHomePage) private var openPage  // Search and Downloads (App.swift HomePage)
     /// A saved tab from the old layout (search, downloads): opened from Home once.
     @AppStorage("homeOpen") private var homeOpen = ""
+    @AppStorage("downloadsPage") private var downloadsPage = "downloads"
     @State private var hero: [Card] = []
     @State private var rows: [(String, String?, [Card], Bool)] = []
     @State private var approvals = 0
@@ -267,17 +268,16 @@ struct HomeView: View {
                 HomeShortcuts(liveTV: rtx.liveTV, open: { tab = $0 }, downloads: { openPage(.downloads) })
                 HealthWarning()
                 UpgradeAskCard()
-                SubscriptionWarning()
+                ClashAskCard()
                 if approvals > 0 || stuck > 0 {
                     AdaptiveStack(spacing: S(30)) {
-                        if approvals > 0 { Label("\(approvals) waiting for your OK", systemImage: "hand.raised") }
-                        if stuck > 0 { Label("\(stuck) need a decision", systemImage: "exclamationmark.triangle") }
-                        Text("See Requests in Downloads").foregroundStyle(Theme.dim)
+                        if approvals > 0 { ask("\(approvals) waiting for your OK", "hand.raised", .waiting) }
+                        if stuck > 0 { ask(stuck == 1 ? "1 needs a decision" : "\(stuck) need a decision", "exclamationmark.triangle", .stuck) }
                     }
-                    .font(.title3)
-                    .foregroundStyle(Theme.accent)
                     .padding(.horizontal, Theme.sidePadding)
+                    .tvFocusSection()
                 }
+                SubscriptionWarning()
                 #if os(iOS)
                 if !offline.items.isEmpty {
                     NavigationLink { OfflineView() } label: {
@@ -327,6 +327,27 @@ struct HomeView: View {
             if homeOpen == "search", !Device.isTV { openPage(.search) } else if homeOpen == "downloads" { openPage(.downloads) }
             homeOpen = ""
         }
+    }
+
+    /// Something waiting for an answer: opens Requests on the list that has it (it was only text, 2026-12-25).
+    private func ask(_ text: String, _ icon: String, _ part: RequestsView.Part) -> some View {
+        Button {
+            downloadsPage = "requests"
+            RequestsView.openOn = part
+            openPage(.downloads)
+        } label: {
+            HStack(spacing: S(14)) {
+                Image(systemName: icon)
+                Text(text)
+                Image(systemName: "chevron.right").font(.system(size: F(20), weight: .bold))
+            }
+            .font(.system(size: F(28), weight: .semibold))
+            .padding(.horizontal, S(14)).padding(.vertical, S(8))
+        }
+        .glassButton()
+        .foregroundStyle(Theme.accent)
+        .accessibilityLabel(text)
+        .accessibilityIdentifier("home-\(part == .stuck ? "stuck" : "waiting")")
     }
 
     private func load() async {

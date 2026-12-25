@@ -4,6 +4,7 @@ import SwiftUI
 /// 5 s; pause, resume and remove one, or pause and resume everything.
 struct DownloadsView: View {
     @EnvironmentObject private var api: HolyArrs
+    @EnvironmentObject private var rtx: RTXServer
     @State private var rows: [JSON] = []
     @State private var loading = true
     @State private var error: String?
@@ -23,6 +24,7 @@ struct DownloadsView: View {
                     }
                 }
                 .tvFocusSection()
+                FreeSpaceLine()
                 if let note { Text(note).foregroundStyle(Theme.accent) }
                 let waiting = queuedRows
                 ForEach(rows.indices, id: \.self) { i in
@@ -36,6 +38,7 @@ struct DownloadsView: View {
             .padding(.horizontal, Theme.sidePadding)
             .padding(.vertical, S(40))
         }
+        .task { await UpgradeAsks.shared.refresh(base: rtx.base) }  // the free space
         .task {
             while !Task.isCancelled {
                 await load()
@@ -121,10 +124,10 @@ struct DownloadRowView: View {
                 ZStack(alignment: .leading) {
                     Capsule().fill(Color.white.opacity(0.12))
                     Capsule().fill(phase == "failed" || phase == "stalled" ? Color.red.opacity(0.8) : Theme.accent)
-                        .frame(width: max(S(10), W(900) * progress))
+                        .frame(width: max(S(10), W(820) * progress))
                 }
-                .frame(width: W(900), height: S(10))
-                Text(line).font(.callout).foregroundStyle(Theme.dim).lineLimit(1).frame(width: W(1000), alignment: .leading)
+                .frame(width: W(820), height: S(10))
+                Text(line).font(.callout).foregroundStyle(Theme.dim).lineLimit(1).frame(maxWidth: W(1000), alignment: .leading)
                 if release != nil, let wait = grow["playable_in_s"].int, wait > 0 {
                     Label("Playable in about \(TitleDownloadCard.minutes(wait))", systemImage: "clock")
                         .font(.callout.weight(.semibold)).foregroundStyle(Theme.accent)
@@ -135,7 +138,7 @@ struct DownloadRowView: View {
                 if let release, grow["playable"].bool {
                     Button {
                         watching = LiveRequest(stream: release, title: d["title"].string ?? release, grow: release)
-                    } label: { Label("Play now", systemImage: "play.fill") }
+                    } label: { Label("Play now", systemImage: "play.fill").lineLimit(1).fixedSize() }
                     .accessibilityLabel("Play now while it downloads")
                 }
                 Badge(text: queued ? "QUEUED" : (d["label"].string ?? phase.replacingOccurrences(of: "_", with: " ")).uppercased())
@@ -148,6 +151,7 @@ struct DownloadRowView: View {
                     Button(role: .destructive, action: remove) { Image(systemName: "trash") }.accessibilityLabel("Remove")
                 }
             }
+            .layoutPriority(1)  // the buttons keep their size; the text beside them gives way
         }
         .padding(.vertical, S(12))
         .tvFocusSection()

@@ -32,6 +32,13 @@ struct Recording: Identifiable, Hashable {
     var recording: Bool { state == "recording" }
     var playable: Bool { (state == "recording" || state == "done") && madeS > 30 }
 
+    /// "Today 1:00 PM"
+    var kickoff: String {
+        let f = DateFormatter()
+        f.dateFormat = Calendar.current.isDateInToday(start) ? "'Today' h:mm a" : Calendar.current.isDateInTomorrow(start) ? "'Tomorrow' h:mm a" : "EEE h:mm a"
+        return f.string(from: start)
+    }
+
     /// "Recording now · 1:12 so far", "Thu 1:00 PM · will record", "2:58 · watched to 1:05".
     var line: String {
         func hm(_ s: Double) -> String {
@@ -40,10 +47,7 @@ struct Recording: Identifiable, Hashable {
         }
         switch state {
         case "recording": return "Recording now · \(hm(madeS)) so far" + (resumeS > 60 ? " · watched to \(hm(resumeS))" : "")
-        case "scheduled":
-            let f = DateFormatter()
-            f.dateFormat = Calendar.current.isDateInToday(start) ? "'Today' h:mm a" : Calendar.current.isDateInTomorrow(start) ? "'Tomorrow' h:mm a" : "EEE h:mm a"
-            return "\(f.string(from: start)) · will record"
+        case "scheduled": return "\(kickoff) · will record"
         default: return hm(madeS) + (resumeS > 60 ? " · watched to \(hm(resumeS))" : "")
         }
     }
@@ -76,16 +80,22 @@ struct ClashCard: View {
             Text(clash.picked == nil ? "Pick which game records" : "Recording your pick")
                 .font(.system(size: F(34), weight: .bold))
             Text(line).font(.system(size: F(24))).foregroundStyle(Theme.dim)
-            HStack(spacing: S(30)) {
+            // iPhone: one under the other, so both names are whole ("Chargers at Bu..." side by side, 2026-12-25).
+            AdaptiveStack(spacing: S(30)) {
                 ForEach(clash.games) { g in
                     Button { pick(g.id) } label: {
-                        HStack(spacing: S(12)) {
+                        HStack(spacing: S(16)) {
                             Image(systemName: clash.picked == g.id ? "checkmark.circle.fill" : "circle")
-                            Text(g.title).lineLimit(1)
+                            VStack(alignment: .leading, spacing: S(4)) {
+                                Text(g.title).font(.system(size: F(26), weight: .semibold))
+                                    .lineLimit(Device.isTV ? 1 : 2).multilineTextAlignment(.leading)
+                                Text(g.kickoff).font(.system(size: F(22))).foregroundStyle(.secondary)
+                            }
                         }
                         .font(.system(size: F(26), weight: .semibold))
+                        .frame(maxWidth: Device.isTV ? nil : .infinity, alignment: .leading)
                     }
-                    .buttonStyle(.bordered)
+                    .softButton()
                 }
             }
             .tvFocusSection()
@@ -98,6 +108,48 @@ struct ClashCard: View {
         return clash.picked == nil
             ? "These overlap from \(t) and your plan records one game at a time. Without a pick, the first to start records."
             : "The other game records only after your pick ends. Pick again to change."
+    }
+}
+
+/// Overlapping games that still need Luke's pick (the PC's GET /rec/conflicts), for Home: he had to open Sports to find
+/// the question. Read on opening the app and every 5 minutes, with the upgrades waiting for his OK.
+@MainActor
+final class ClashAsks: ObservableObject {
+    static let shared = ClashAsks()
+    @Published private(set) var items: [RecordingClash] = []
+    @Published private(set) var note: String?
+
+    func refresh(base: URL?) async {
+        guard let base, let j = try? await RTXAPI(base: base, quick: true).get("rec/conflicts") else { return }
+        items = j["conflicts"].array.compactMap(RecordingClash.init).filter { $0.picked == nil }
+    }
+
+    func pick(_ id: String, in c: RecordingClash, base: URL?) async {
+        guard let base else { return }
+        if (try? await RTXAPI(base: base).get("rec/pick", [URLQueryItem(name: "id", value: id)])) != nil {
+            note = "\(c.games.first { $0.id == id }?.title ?? "That game") will record. Change it in Sports."
+        } else {
+            note = "Couldn't reach the PC. Try again."
+        }
+        await refresh(base: base)
+    }
+}
+
+struct ClashAskCard: View {
+    @ObservedObject private var asks = ClashAsks.shared
+    @EnvironmentObject private var rtx: RTXServer
+
+    var body: some View {
+        if !asks.items.isEmpty || asks.note != nil {
+            VStack(alignment: .leading, spacing: S(30)) {
+                ForEach(asks.items) { c in
+                    ClashCard(clash: c) { id in Task { await asks.pick(id, in: c, base: rtx.base) } }
+                }
+                if let note = asks.note {
+                    Text(note).font(.system(size: F(22))).foregroundStyle(Theme.accent).padding(.horizontal, Theme.sidePadding)
+                }
+            }
+        }
     }
 }
 
@@ -188,7 +240,7 @@ struct AutoRecordSection: View {
 
     var body: some View {
         Section {
-            Toggle("Record my teams' games", isOn: Binding(get: { on ?? true }, set: { v in
+            SettingToggle("Record my teams' games", isOn: Binding(get: { on ?? true }, set: { v in
                 on = v
                 Task { await set(v) }
             }))

@@ -47,6 +47,7 @@ struct HolyArrsTVApp: App {
                 .preferredColorScheme(.dark)
                 .tint(Theme.accent)
                 .foregroundStyle(Theme.cream)
+                .readableButtons()
         }
     }
 }
@@ -246,7 +247,8 @@ struct RootView: View {
                     if api.unreachable || wasAway != Away.shared.active { await api.restore() }
                     await rtx.refreshIfStale(maxAge: 30)
                     await PCHealth.shared.refresh(base: rtx.base)
-                    await UpgradeAsks.shared.refresh(base: rtx.base)  // upgrades waiting for Luke's OK
+                    await UpgradeAsks.shared.refresh(base: rtx.base)  // upgrades waiting for Luke's OK, and the free space
+                    await ClashAsks.shared.refresh(base: rtx.base)  // games that overlap and need his pick
                     await AutoDelete.run(rtx: rtx, api: api)
                     #if os(iOS)
                     await OfflineStore.shared.resumeWanted(rtx: rtx.error == nil ? rtx.base : nil)
@@ -263,7 +265,8 @@ struct RootView: View {
             // The PC watchdog's report for Home and Settings, every 5 minutes while the app is open.
             while !Task.isCancelled {
                 await PCHealth.shared.refresh(base: rtx.base)
-                await UpgradeAsks.shared.refresh(base: rtx.base)  // upgrades waiting for Luke's OK
+                await UpgradeAsks.shared.refresh(base: rtx.base)  // upgrades waiting for Luke's OK, and the free space
+                await ClashAsks.shared.refresh(base: rtx.base)  // games that overlap and need his pick
                 try? await Task.sleep(nanoseconds: 300_000_000_000)
             }
         }

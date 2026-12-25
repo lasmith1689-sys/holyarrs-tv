@@ -35,11 +35,42 @@ extension View {
     /// A secondary action: clear glass with cream text (the app's gold tint made it muddy amber glass). On a container it
     /// styles the buttons inside that set no style of their own (tvOS draws those in the gold tint otherwise).
     @ViewBuilder func glassButton() -> some View {
-        if #available(iOS 26.0, tvOS 26.0, *) {
+        #if os(tvOS)
+        self.buttonStyle(InkButtonStyle(look: .glass)).tint(Theme.cream)
+        #else
+        if #available(iOS 26.0, *) {
             self.buttonStyle(.glass).tint(Theme.cream)
         } else {
             self.buttonStyle(.bordered).tint(Theme.cream)
         }
+        #endif
+    }
+
+    /// The system's bordered button, readable when focused on Apple TV (InkButtonStyle).
+    @ViewBuilder func softButton() -> some View {
+        #if os(tvOS)
+        self.buttonStyle(InkButtonStyle(look: .bordered))
+        #else
+        self.buttonStyle(.bordered)
+        #endif
+    }
+
+    /// On the whole app: buttons that set no style of their own stay readable when focused on Apple TV.
+    @ViewBuilder func readableButtons() -> some View {
+        #if os(tvOS)
+        self.buttonStyle(InkButtonStyle())
+        #else
+        self
+        #endif
+    }
+
+    /// A text field whose text stays readable on the white focus platter of Apple TV; as it is on iPhone.
+    @ViewBuilder func fieldInk() -> some View {
+        #if os(tvOS)
+        modifier(FieldInk())
+        #else
+        self
+        #endif
     }
 
     /// glassButton() on Apple TV only: on iPhone the taller glass buttons pushed a show's Seasons row under the tab bar.
@@ -58,6 +89,78 @@ extension View {
         } else {
             self.background(.ultraThinMaterial, in: shape)
         }
+    }
+}
+
+#if os(tvOS)
+/// tvOS lights the focused button white, but the app's cream text (set once for every screen in App.swift) stayed cream
+/// on it: "Play in 4K", "Cancel", a season and Settings' rows couldn't be read while selected (screen check of build 521,
+/// 2026-12-25). The system's own look, with petrol text while focused.
+struct InkButtonStyle: PrimitiveButtonStyle {
+    enum Look { case automatic, bordered, glass }
+    var look: Look = .automatic
+
+    @ViewBuilder func makeBody(configuration: Configuration) -> some View {
+        switch look {
+        case .automatic: button(configuration).buttonStyle(.automatic)
+        case .bordered: button(configuration).buttonStyle(.bordered)
+        case .glass:
+            if #available(tvOS 26.0, *) {
+                button(configuration).buttonStyle(.glass)
+            } else {
+                button(configuration).buttonStyle(.bordered)
+            }
+        }
+    }
+
+    private func button(_ c: Configuration) -> some View {
+        Button(role: c.role) { c.trigger() } label: { FocusInk { c.label } }
+    }
+}
+
+private struct FocusInk<Content: View>: View {
+    @Environment(\.isFocused) private var focused
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        content.foregroundStyle(focused ? AnyShapeStyle(Theme.petrol) : AnyShapeStyle(.foreground))
+    }
+}
+
+private struct FieldInk: ViewModifier {
+    @FocusState private var focused: Bool
+
+    func body(content: Content) -> some View {
+        content.focused($focused).foregroundStyle(focused ? Theme.petrol : Theme.cream)
+    }
+}
+#endif
+
+/// A switch in Settings. On Apple TV the system's row drew "On" in cream on the white focus platter, out of reach of
+/// the label's own colour, so there it is a row button that says On or Off.
+struct SettingToggle: View {
+    let title: String
+    @Binding var isOn: Bool
+
+    init(_ title: String, isOn: Binding<Bool>) {
+        self.title = title
+        _isOn = isOn
+    }
+
+    var body: some View {
+        #if os(tvOS)
+        Button { isOn.toggle() } label: {
+            HStack {
+                Text(title)
+                Spacer()
+                Text(isOn ? "On" : "Off")
+            }
+        }
+        .accessibilityLabel(title)
+        .accessibilityValue(isOn ? "On" : "Off")
+        #else
+        Toggle(title, isOn: $isOn)
+        #endif
     }
 }
 
