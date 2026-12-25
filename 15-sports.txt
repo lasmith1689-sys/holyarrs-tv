@@ -1,0 +1,249 @@
+Optional(Attributes: Application, 0x10d5b8760, pid: 23729, label: 'Afterglow'
+Element subtree:
+ →Application, 0x10d5b8760, pid: 23729, label: 'Afterglow'
+    Window (Main), 0x10d5b8880, {{0.0, 0.0}, {1920.0, 1080.0}}
+      Other, 0x10d5b8c40, {{0.0, 0.0}, {1920.0, 1080.0}}
+        Other, 0x10d5b8d60, {{0.0, 0.0}, {1920.0, 1080.0}}
+          Other, 0x10d5b89a0, {{0.0, 0.0}, {1920.0, 1080.0}}
+            Other, 0x10d5b8ac0, {{0.0, 0.0}, {1920.0, 1080.0}}
+              Image, 0x10d5b8e80, {{980.0, -170.0}, {940.0, 640.0}}, label: 'Rays'
+              Other, 0x10d5b8fa0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                Other, 0x10d5b90c0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                  Other, 0x10d5b91e0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                    Other, 0x10d5b9300, {{0.0, 0.0}, {1920.0, 1080.0}}
+                      Other, 0x10d5b9420, {{0.0, 0.0}, {1920.0, 1080.0}}
+                        Other, 0x10d5b9540, {{0.0, 0.0}, {1920.0, 1080.0}}
+                          Other, 0x10d5b9660, {{0.0, 0.0}, {1920.0, 1080.0}}
+                            Other, 0x10d5b9780, {{0.0, 0.0}, {1920.0, 1080.0}}
+                              Other, 0x10d5b98a0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                Other, 0x10d5b99c0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                  Other, 0x10d5b9ae0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                    Image, 0x10d5b9c00, {{980.0, -170.0}, {940.0, 640.0}}, label: 'Rays'
+                                    ScrollView, 0x10d5b9d20, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                      Other, 0x10d5b9e40, {{0.0, 157.0}, {1760.0, 6410.0}}
+                                        StaticText, 0x10d5b9f60, {{160.0, 197.0}, {197.0, 77.0}}, label: 'Sports'
+                                        StaticText, 0x10d5ba080, {{387.0, 207.0}, {415.0, 58.0}}, label: 'Sportarr 4.1.12.1122'
+                                        StaticText, 0x10d5ba1a0, {{160.0, 320.0}, {394.0, 41.0}}, label: 'Pick which game records'
+                                        StaticText, 0x10d5ba2c0, {{160.0, 379.0}, {1312.0, 29.0}}, label: 'These overlap from Dec 26, 2026 at 11:45 AM and your plan records one game at a time. Without a pick, the first to start records.'
+                                        Button, 0x10d5ba500, {{160.0, 426.0}, {322.0, 89.0}}, label: 'Jaguars at Bears, Tomorrow 11:45 AM'
+                                          Image, 0x10d5ba620, {{201.0, 457.0}, {27.0, 27.0}}, identifier: 'circle', label: 'circle'
+                                          StaticText, 0x10d5ba740, {{246.0, 439.0}, {197.0, 32.0}}, label: 'Jaguars at Bears'
+                                          StaticText, 0x10d5ba860, {{246.0, 475.0}, {189.0, 27.0}}, label: 'Tomorrow 11:45 AM'
+                                        Button, 0x10d5ba980, {{512.0, 426.0}, {409.0, 89.0}}, label: 'Chargers at Buccaneers, Tomorrow 11:45 AM'
+                                          Image, 0x10d5baaa0, {{553.0, 457.0}, {27.0, 27.0}}, identifier: 'circle', label: 'circle'
+                                          StaticText, 0x10d5babc0, {{598.0, 439.0}, {284.0, 32.0}}, label: 'Chargers at Buccaneers'
+                                          StaticText, 0x10d5bace0, {{598.0, 475.0}, {189.0, 27.0}}, label: 'Tomorrow 11:45 AM'
+                                        StaticText, 0x10d5bae00, {{160.0, 561.0}, {178.0, 41.0}}, label: 'Your teams'
+                                        ScrollView, 0x10d5baf20, {{0.0, 620.0}, {1920.0, 395.0}}
+                                          Other, 0x10d5bb040, {{80.0, 620.0}, {1680.0, 395.0}}
+                                            Other, 0x10d5bb160, {{159.5, 649.5}, {1521.0, 337.5}}
+                                              Button, 0x10d5bb280, {{159.5, 649.5}, {481.0, 335.5}}, label: 'NFL RedZone, RedZone, pinned'
+                                                Image, 0x10d5bb3a0, {{231.0, 690.0}, {338.0, 190.0}}
+                                                Image, 0x10d5bb4c0, {{180.0, 668.0}, {16.0, 24.0}}, identifier: 'pin.fill', label: 'Pin'
+                                                StaticText, 0x10d5bb5e0, {{160.0, 930.0}, {135.0, 27.0}}, label: 'NFL RedZone'
+                                                StaticText, 0x10d5bb700, {{160.0, 961.0}, {80.0, 24.0}}, label: 'RedZone'
+                                              Button, 0x10d5bb820, {{679.5, 649.5}, {481.0, 337.5}}, label: 'Saints at Bears, Live now'
+                                                Image, 0x10d5bb940, {{735.0, 719.0}, {132.0, 132.0}}
+                                                StaticText, 0x10d5bba60, {{905.0, 773.0}, {30.0, 24.0}}, label: 'AT'
+                                                Image, 0x10d5bbb80, {{974.0, 719.0}, {132.0, 132.0}}
+                                                StaticText, 0x10d5bbca0, {{698.0, 668.0}, {38.0, 22.0}}, label: 'NFL'
+                                                Image, 0x10d5bbdc0, {{1022.0, 670.0}, {25.0, 23.0}}, identifier: 'star.fill', label: 'Favorite'
+                                                StaticText, 0x10d5bbee0, {{1089.0, 670.0}, {45.0, 22.0}}, label: 'LIVE'
+                                                StaticText, 0x10d5bc000, {{680.0, 930.0}, {149.0, 27.0}}, label: 'Saints at Bears'
+                                                StaticText, 0x10d5bc120, {{680.0, 961.0}, {81.0, 26.0}}, label: 'Live now'
+                                              Button, 0x10d5bc240, {{1199.5, 649.5}, {481.0, 337.5}}, label: 'Liverpool vs Manchester United, Tomorrow 5:45 PM'
+                                                Image, 0x10d5bc360, {{1254.0, 719.0}, {132.0, 132.0}}
+                                                StaticText, 0x10d5bc480, {{1424.0, 773.0}, {32.0, 24.0}}, label: 'VS'
+                                                Image, 0x10d5bc5a0, {{1494.0, 719.0}, {132.0, 132.0}}
+                                                StaticText, 0x10d5bc6c0, {{1218.0, 668.0}, {170.0, 22.0}}, label: 'PREMIER LEAGUE'
+                                                Image, 0x10d5bc7e0, {{1639.0, 666.0}, {25.0, 23.0}}, identifier: 'star.fill', label: 'Favorite'
+                                                StaticText, 0x10d5bc900, {{1200.0, 930.0}, {315.0, 27.0}}, label: 'Liverpool vs Manchester United'
+                                                StaticText, 0x10d5bca20, {{1200.0, 961.0}, {175.0, 26.0}}, label: 'Tomorrow 5:45 PM'
+                                        StaticText, 0x10d5bcb40, {{160.0, 1061.0}, {139.0, 41.0}}, label: 'Live now'
+                                        ScrollView, 0x10d5bcc60, {{0.0, 1120.0}, {1920.0, 397.0}}
+                                          Other, 0x10d5bcd80, {{80.0, 1120.0}, {640.0, 397.0}}
+                                            Other, 0x10d5bcea0, {{159.5, 1149.5}, {481.0, 337.5}}
+                                              Button, 0x10d5bcfc0, {{159.5, 1149.5}, {481.0, 337.5}}, label: 'Titans at Cowboys, Live now'
+                                                Image, 0x10d5bd0e0, {{215.0, 1219.0}, {132.0, 132.0}}
+                                                StaticText, 0x10d5bd200, {{385.0, 1273.0}, {30.0, 24.0}}, label: 'AT'
+                                                Image, 0x10d5bd320, {{454.0, 1219.0}, {132.0, 132.0}}
+                                                StaticText, 0x10d5bd440, {{178.0, 1168.0}, {38.0, 22.0}}, label: 'NFL'
+                                                StaticText, 0x10d5bd560, {{569.0, 1170.0}, {45.0, 22.0}}, label: 'LIVE'
+                                                StaticText, 0x10d5bd680, {{160.0, 1430.0}, {184.0, 27.0}}, label: 'Titans at Cowboys'
+                                                StaticText, 0x10d5bd7a0, {{160.0, 1461.0}, {81.0, 26.0}}, label: 'Live now'
+                                        StaticText, 0x10d5bd8c0, {{160.0, 1563.0}, {180.0, 41.0}}, label: 'Later today'
+                                        ScrollView, 0x10d5bd9e0, {{0.0, 1622.0}, {1920.0, 397.0}}
+                                          Other, 0x10d5bdb00, {{80.0, 1622.0}, {640.0, 397.0}}
+                                            Other, 0x10d5bdc20, {{159.5, 1651.5}, {481.0, 337.5}}
+                                              Button, 0x10d5bdd40, {{159.5, 1651.5}, {481.0, 337.5}}, label: 'Raiders at Broncos, Today 6:57 PM'
+                                                Image, 0x10d5bde60, {{215.0, 1721.0}, {132.0, 132.0}}
+                                                StaticText, 0x10d5bdf80, {{385.0, 1775.0}, {30.0, 24.0}}, label: 'AT'
+                                                Image, 0x10d5be0a0, {{454.0, 1721.0}, {132.0, 132.0}}
+                                                StaticText, 0x10d5be1c0, {{178.0, 1670.0}, {38.0, 22.0}}, label: 'NFL'
+                                                StaticText, 0x10d5be2e0, {{160.0, 1932.0}, {188.0, 27.0}}, label: 'Raiders at Broncos'
+                                                StaticText, 0x10d5be400, {{160.0, 1963.0}, {138.0, 26.0}}, label: 'Today 6:57 PM'
+                                        StaticText, 0x10d5be520, {{160.0, 2065.0}, {67.0, 41.0}}, label: 'Golf'
+                                        ScrollView, 0x10d5be640, {{0.0, 2124.0}, {1920.0, 366.0}}
+                                          Other, 0x10d5be760, {{80.0, 2124.0}, {1160.0, 366.0}}
+                                            Other, 0x10d5be880, {{159.5, 2153.5}, {1001.0, 335.5}}
+                                              Button, 0x10d5be9a0, {{159.5, 2153.5}, {481.0, 306.5}}, label: 'CME Group Tour Championship: Round 4, Today 4:45 PM'
+                                                Image, 0x10d5beac0, {{494.0, 2193.0}, {104.0, 193.0}}, identifier: 'figure.golf', label: 'figure.golf'
+                                                StaticText, 0x10d5bebe0, {{180.0, 2332.0}, {347.0, 72.0}}, label: 'CME Group Tour Championship: Round 4'
+                                                StaticText, 0x10d5bed00, {{178.0, 2172.0}, {53.0, 22.0}}, label: 'GOLF'
+                                                StaticText, 0x10d5bee20, {{160.0, 2434.0}, {139.0, 26.0}}, label: 'Today 4:45 PM'
+                                              Button, 0x10d5bef40, {{679.5, 2153.5}, {481.0, 335.5}}, label: 'Golf Channel, Golf Central'
+                                                Image, 0x10d5bf060, {{751.0, 2194.0}, {338.0, 190.0}}
+                                                StaticText, 0x10d5bf180, {{680.0, 2434.0}, {130.0, 27.0}}, label: 'Golf Channel'
+                                                StaticText, 0x10d5bf2a0, {{680.0, 2465.0}, {105.0, 24.0}}, label: 'Golf Central'
+                                        StaticText, 0x10d5bf3c0, {{160.0, 2536.0}, {109.0, 41.0}}, label: 'Racing'
+                                        ScrollView, 0x10d5bf4e0, {{0.0, 2595.0}, {1920.0, 366.0}}
+                                          Other, 0x10d5bf600, {{80.0, 2595.0}, {1160.0, 366.0}}
+                                            Other, 0x10d5bf720, {{159.5, 2624.5}, {1001.0, 335.5}}
+                                              Button, 0x10d5bf840, {{159.5, 2624.5}, {481.0, 306.5}}, label: 'Qatar Grand Prix · Race, Thu, Dec 31 9:45 PM'
+                                                Image, 0x10d5bf960, {{475.0, 2690.0}, {126.0, 140.0}}, identifier: 'flag.checkered', label: 'flag.checkered'
+                                                StaticText, 0x10d5bfa80, {{180.0, 2839.0}, {334.0, 36.0}}, label: 'Qatar Grand Prix · Race'
+                                                StaticText, 0x10d5bfba0, {{178.0, 2643.0}, {22.0, 22.0}}, label: 'F1'
+                                                StaticText, 0x10d5bfcc0, {{160.0, 2905.0}, {192.0, 26.0}}, label: 'Thu, Dec 31 9:45 PM'
+                                              Button, 0x10d5bfde0, {{679.5, 2624.5}, {481.0, 335.5}}, label: 'F1 TV, Qatar Grand Prix build-up'
+                                                Image, 0x10d5bff00, {{751.0, 2665.0}, {338.0, 190.0}}
+                                                StaticText, 0x10d5c0020, {{680.0, 2905.0}, {56.0, 27.0}}, label: 'F1 TV'
+                                                StaticText, 0x10d5c0140, {{680.0, 2936.0}, {224.0, 24.0}}, label: 'Qatar Grand Prix build-up'
+                                        StaticText, 0x10d5c0260, {{160.0, 3007.0}, {257.0, 41.0}}, label: 'Sports channels'
+                                        ScrollView, 0x10d5c0380, {{0.0, 3066.0}, {1920.0, 395.0}}
+                                          Other, 0x10d5c04a0, {{80.0, 3066.0}, {1680.0, 395.0}}
+                                            Other, 0x10d5c05c0, {{159.5, 3095.5}, {1521.0, 335.5}}
+                                              Button, 0x10d5c06e0, {{159.5, 3095.5}, {481.0, 335.5}}, label: 'ESPN, SportsCenter'
+                                                Image, 0x10d5c0800, {{231.0, 3136.0}, {338.0, 190.0}}
+                                                StaticText, 0x10d5c0920, {{160.0, 3376.0}, {56.0, 27.0}}, label: 'ESPN'
+                                                StaticText, 0x10d5c0a40, {{160.0, 3407.0}, {118.0, 24.0}}, label: 'SportsCenter'
+                                              Button, 0x10d5c0b60, {{679.5, 3095.5}, {481.0, 335.5}}, label: 'NFL RedZone, RedZone'
+                                                Image, 0x10d5c0c80, {{751.0, 3136.0}, {338.0, 190.0}}
+                                                StaticText, 0x10d5c0da0, {{680.0, 3376.0}, {135.0, 27.0}}, label: 'NFL RedZone'
+                                                StaticText, 0x10d5c0ec0, {{680.0, 3407.0}, {80.0, 24.0}}, label: 'RedZone'
+                                              Button, 0x10d5c0fe0, {{1199.5, 3095.5}, {481.0, 335.5}}, label: 'Sky Sports Premier League, Super Sunday'
+                                                Image, 0x10d5c1100, {{1271.0, 3136.0}, {338.0, 190.0}}
+                                                StaticText, 0x10d5c1220, {{1200.0, 3376.0}, {270.0, 27.0}}, label: 'Sky Sports Premier League'
+                                                StaticText, 0x10d5c1340, {{1200.0, 3407.0}, {123.0, 24.0}}, label: 'Super Sunday'
+                                        StaticText, 0x10d5c1460, {{160.0, 3507.0}, {243.0, 41.0}}, label: 'Ready to watch'
+                                        ScrollView, 0x10d5c1580, {{0.0, 3566.0}, {1920.0, 366.0}}
+                                          Other, 0x10d5c16a0, {{80.0, 3566.0}, {1160.0, 366.0}}
+                                            Other, 0x10d5c17c0, {{159.5, 3595.5}, {1001.0, 306.5}}
+                                              Button, 0x10d5c18e0, {{159.5, 3595.5}, {481.0, 306.5}}, label: 'Las Vegas Grand Prix - Race, Thu Dec 24, 4:00 AM'
+                                                Image, 0x10d5c1a00, {{160.0, 3596.0}, {480.0, 270.0}}
+                                                Image, 0x10d5c1b20, {{178.0, 3750.0}, {40.0, 60.0}}
+                                                StaticText, 0x10d5c1c40, {{178.0, 3816.0}, {351.0, 32.0}}, label: 'Las Vegas Grand Prix - Race'
+                                                StaticText, 0x10d5c1d60, {{558.0, 3615.0}, {58.0, 18.0}}, label: 'READY'
+                                                StaticText, 0x10d5c1e80, {{160.0, 3876.0}, {299.0, 26.0}}, label: 'Formula 1 · Thu Dec 24, 4:00 AM'
+                                              Button, 0x10d5c1fa0, {{679.5, 3595.5}, {481.0, 306.5}}, label: 'Las Vegas Grand Prix - Qualifying, Wed Dec 23, 4:00 AM'
+                                                Image, 0x10d5c20c0, {{680.0, 3596.0}, {480.0, 270.0}}
+                                                Image, 0x10d5c21e0, {{698.0, 3750.0}, {40.0, 60.0}}
+                                                StaticText, 0x10d5c2300, {{698.0, 3816.0}, {419.0, 32.0}}, label: 'Las Vegas Grand Prix - Qualifying'
+                                                StaticText, 0x10d5c2420, {{1078.0, 3615.0}, {58.0, 18.0}}, label: 'READY'
+                                                StaticText, 0x10d5c2540, {{680.0, 3876.0}, {305.0, 26.0}}, label: 'Formula 1 · Wed Dec 23, 4:00 AM'
+                                        StaticText, 0x10d5c2660, {{160.0, 3978.0}, {209.0, 41.0}}, label: 'Downloading'
+                                        StaticText, 0x10d5c2780, {{182.0, 4055.0}, {339.0, 32.0}}, label: 'Qatar Grand Prix - Qualifying'
+                                        StaticText, 0x10d5c28a0, {{1685.0, 4057.0}, {53.0, 29.0}}, label: '42%'
+                                        ProgressIndicator, 0x10d5c29c0, {{182.0, 4095.0}, {1556.0, 10.0}}, value: 42%
+                                          ProgressIndicator, 0x10d5c2ae0, {{182.0, 4085.0}, {1556.0, 30.0}}, value: 42%
+                                        StaticText, 0x10d5c2c00, {{182.0, 4113.0}, {104.0, 24.0}}, label: 'WEB 1080p'
+                                        StaticText, 0x10d5c2d20, {{160.0, 4205.0}, {159.0, 41.0}}, label: 'Tomorrow'
+                                        ScrollView, 0x10d5c2e40, {{0.0, 4264.0}, {1920.0, 366.0}}
+                                          Other, 0x10d5c2f60, {{80.0, 4264.0}, {640.0, 366.0}}
+                                            Other, 0x10d5c3080, {{159.5, 4293.5}, {481.0, 306.5}}
+                                              Button, 0x10d5c31a0, {{159.5, 4293.5}, {481.0, 306.5}}, label: 'Philadelphia Eagles at New York Giants, Sat Dec 26, 6:00 PM'
+                                                Image, 0x10d5c32c0, {{222.0, 4370.0}, {118.0, 118.0}}
+                                                StaticText, 0x10d5c33e0, {{385.0, 4417.0}, {30.0, 24.0}}, label: 'AT'
+                                                Image, 0x10d5c3500, {{461.0, 4370.0}, {118.0, 118.0}}
+                                                StaticText, 0x10d5c3620, {{178.0, 4517.0}, {441.0, 29.0}}, label: 'Philadelphia Eagles at New York Giants'
+                                                Image, 0x10d5c3740, {{182.0, 4308.0}, {34.0, 50.0}}
+                                                StaticText, 0x10d5c3860, {{536.0, 4313.0}, {80.0, 18.0}}, label: 'WILL GET'
+                                                StaticText, 0x10d5c3980, {{160.0, 4574.0}, {242.0, 26.0}}, label: 'NFL · Sat Dec 26, 6:00 PM'
+                                        StaticText, 0x10d5c3bf0, {{160.0, 4676.0}, {344.0, 41.0}}, label: 'Sunday, December 27'
+                                        ScrollView, 0x10d5c3d10, {{0.0, 4735.0}, {1920.0, 366.0}}
+                                          Other, 0x10d5c3e30, {{80.0, 4735.0}, {640.0, 366.0}}
+                                            Other, 0x10d5c3f50, {{159.5, 4764.5}, {481.0, 306.5}}
+                                              Button, 0x10d5c4070, {{159.5, 4764.5}, {481.0, 306.5}}, label: 'Chelsea at Arsenal, Sun Dec 27, 4:00 PM'
+                                                Image, 0x10d5c4190, {{222.0, 4841.0}, {118.0, 118.0}}
+                                                StaticText, 0x10d5c42b0, {{385.0, 4888.0}, {30.0, 24.0}}, label: 'AT'
+                                                Image, 0x10d5c43d0, {{461.0, 4841.0}, {118.0, 118.0}}
+                                                StaticText, 0x10d5c44f0, {{178.0, 4988.0}, {218.0, 29.0}}, label: 'Chelsea at Arsenal'
+                                                Image, 0x10d5c4610, {{182.0, 4779.0}, {34.0, 50.0}}
+                                                StaticText, 0x10d5c4730, {{160.0, 5045.0}, {421.0, 26.0}}, label: 'English Premier League · Sun Dec 27, 4:00 PM'
+                                        StaticText, 0x10d5c4850, {{160.0, 5147.0}, {354.0, 41.0}}, label: 'Monday, December 28'
+                                        ScrollView, 0x10d5c4970, {{0.0, 5206.0}, {1920.0, 366.0}}
+                                          Other, 0x10d5c4a90, {{80.0, 5206.0}, {640.0, 366.0}}
+                                            Other, 0x10d5c4bb0, {{159.5, 5235.5}, {481.0, 306.5}}
+                                              Button, 0x10d5c4cd0, {{159.5, 5235.5}, {481.0, 306.5}}, label: 'The RSM Classic - Round 1, Mon Dec 28'
+                                                Image, 0x10d5c4df0, {{160.0, 5236.0}, {480.0, 270.0}}
+                                                Image, 0x10d5c4f10, {{178.0, 5390.0}, {40.0, 60.0}}
+                                                StaticText, 0x10d5c5030, {{178.0, 5456.0}, {332.0, 32.0}}, label: 'The RSM Classic - Round 1'
+                                                StaticText, 0x10d5c5150, {{160.0, 5516.0}, {213.0, 26.0}}, label: 'PGA Tour · Mon Dec 28'
+                                        StaticText, 0x10d5c5270, {{160.0, 5618.0}, {263.0, 41.0}}, label: 'Friday, January 1'
+                                        ScrollView, 0x10d5c5390, {{0.0, 5677.0}, {1920.0, 366.0}}
+                                          Other, 0x10d5c54b0, {{80.0, 5677.0}, {640.0, 366.0}}
+                                            Other, 0x10d5c55d0, {{159.5, 5706.5}, {481.0, 306.5}}
+                                              Button, 0x10d5c56f0, {{159.5, 5706.5}, {481.0, 306.5}}, label: 'Qatar Grand Prix - Race, Fri Jan 1, 4:00 PM'
+                                                Image, 0x10d5c5810, {{160.0, 5707.0}, {480.0, 270.0}}
+                                                Image, 0x10d5c5930, {{178.0, 5861.0}, {40.0, 60.0}}
+                                                StaticText, 0x10d5c5a50, {{178.0, 5927.0}, {295.0, 32.0}}, label: 'Qatar Grand Prix - Race'
+                                                StaticText, 0x10d5c5b70, {{536.0, 5726.0}, {80.0, 18.0}}, label: 'WILL GET'
+                                                StaticText, 0x10d5c5c90, {{160.0, 5987.0}, {266.0, 26.0}}, label: 'Formula 1 · Fri Jan 1, 4:00 PM'
+                                        StaticText, 0x10d5c5db0, {{160.0, 6089.0}, {204.0, 41.0}}, label: 'Your leagues'
+                                        ScrollView, 0x10d5c5ed0, {{0.0, 6148.0}, {1920.0, 379.0}}
+                                          Other, 0x10d5c5ff0, {{80.0, 6148.0}, {1570.0, 379.0}}
+                                            Other, 0x10d5c6110, {{159.5, 6177.0}, {1411.5, 320.0}}
+                                              Button, 0x10d5c6230, {{159.5, 6177.5}, {251.0, 319.5}}, label: 'English Premier League'
+                                                Image, 0x10d5c6350, {{219.0, 6204.0}, {132.0, 198.0}}
+                                                StaticText, 0x10d5c6470, {{160.0, 6438.0}, {234.0, 27.0}}, label: 'English Premier League'
+                                                StaticText, 0x10d5c6590, {{160.0, 6475.0}, {114.0, 22.0}}, label: 'Schedule only'
+                                              Button, 0x10d5c66b0, {{449.5, 6177.5}, {251.0, 319.5}}, label: 'Formula 1'
+                                                Image, 0x10d5c67d0, {{509.0, 6204.0}, {132.0, 198.0}}
+                                                StaticText, 0x10d5c68f0, {{450.0, 6438.0}, {97.0, 27.0}}, label: 'Formula 1'
+                                                StaticText, 0x10d5c6a10, {{450.0, 6475.0}, {201.0, 22.0}}, label: 'Downloads automatically'
+                                              Button, 0x10d5c6b30, {{739.5, 6177.5}, {251.0, 319.5}}, label: 'NFL'
+                                                Image, 0x10d5c6c50, {{799.0, 6204.0}, {132.0, 198.0}}
+                                                StaticText, 0x10d5c6d70, {{740.0, 6438.0}, {41.0, 27.0}}, label: 'NFL'
+                                                StaticText, 0x10d5c6e90, {{740.0, 6475.0}, {114.0, 22.0}}, label: 'Schedule only'
+                                              Button, 0x10d5c6fb0, {{1029.5, 6177.5}, {251.0, 319.5}}, label: 'PGA Tour'
+                                                Image, 0x10d5c70d0, {{1089.0, 6204.0}, {132.0, 198.0}}
+                                                StaticText, 0x10d5c71f0, {{1030.0, 6438.0}, {94.0, 27.0}}, label: 'PGA Tour'
+                                                StaticText, 0x10d5c7310, {{1030.0, 6475.0}, {114.0, 22.0}}, label: 'Schedule only'
+                                              Button, 0x10d5c7430, {{1319.0, 6177.0}, {252.0, 288.0}}, label: 'Add a league'
+                                                Image, 0x10d5c7550, {{1417.0, 6275.0}, {56.0, 56.0}}, identifier: 'plus', label: 'Add'
+                                                StaticText, 0x10d5c7670, {{1320.0, 6438.0}, {130.0, 27.0}}, label: 'Add a league'
+                                      Other, 0x10d5c7990, {{0.0, 0.0}, {0.0, 0.0}}, label: '0 pages', value: 0%
+                                        Other, 0x10d5c7ab0, {{1914.0, 368.0}, {3.0, 649.0}}
+                                      Other, 0x10d5c7bd0, {{0.0, 0.0}, {0.0, 0.0}}, label: '0 pages', value: 0%
+                                        Other, 0x10d5c7cf0, {{1914.0, 368.0}, {3.0, 649.0}}
+                Other, 0x10d5c7e10, {{0.0, 46.0}, {1920.0, 68.0}}
+                  TabBar, 0x10d5c7f30, {{0.0, 46.0}, {1920.0, 68.0}}, label: 'Menu'
+                    Other, 0x10d5c8050, {{80.0, 46.0}, {200.0, 68.0}}
+                      Other, 0x10d5c8170, {{80.0, 46.0}, {200.0, 68.0}}
+                    Other, 0x10d5c8290, {{280.0, 46.0}, {1360.0, 68.0}}
+                      Other, 0x10d5c83b0, {{1179.0, 43.0}, {236.0, 74.0}}
+                    Other, 0x10d5c84d0, {{330.0, 46.0}, {1260.0, 68.0}}
+                      ScrollView, 0x10d5c85f0, {{330.0, 46.0}, {1260.0, 68.0}}
+                        Button, 0x10d5c8710, {{371.0, 61.5}, {136.0, 37.0}}, identifier: 'house', label: 'Home'
+                          Image, 0x10d5c8830, {{371.0, 61.5}, {43.0, 37.0}}, identifier: 'house', label: 'home'
+                        Button, 0x10d5c8950, {{572.0, 62.5}, {112.0, 35.0}}, identifier: 'dot.radiowaves.left.and.right', label: 'Live'
+                          Image, 0x10d5c8a70, {{572.0, 63.5}, {44.0, 32.0}}, identifier: 'dot.radiowaves.left.and.right', label: 'radio'
+                        Button, 0x10d5c8b90, {{749.0, 62.0}, {192.0, 36.0}}, identifier: 'tv', label: 'TV Shows'
+                          Image, 0x10d5c8cb0, {{749.0, 62.0}, {44.0, 36.0}}, identifier: 'tv', label: 'tv'
+                        Button, 0x10d5c8dd0, {{1006.0, 62.5}, {151.0, 35.0}}, identifier: 'film', label: 'Movies'
+                          Image, 0x10d5c8ef0, {{1006.0, 63.5}, {42.0, 33.0}}, identifier: 'film', label: 'movie'
+                        Button, 0x10d5c9010, {{1215.4, 61.0}, {163.2, 38.1}}, identifier: 'sportscourt', label: 'Sports', Focused
+                          Image, 0x10d5c9130, {{1215.4, 62.0}, {51.1, 35.9}}, identifier: 'sportscourt', label: 'sportscourt'
+                        Button, 0x10d5c9250, {{1437.0, 62.5}, {38.0, 35.0}}, identifier: 'magnifyingglass', label: 'Search'
+                          Image, 0x10d5c9370, {{1437.0, 62.5}, {34.0, 35.0}}, identifier: 'magnifyingglass', label: 'Search'
+                        Button, 0x10d5c9490, {{1540.0, 61.5}, {41.0, 37.0}}, identifier: 'gearshape', label: 'Settings'
+                          Image, 0x10d5c95b0, {{1540.0, 61.5}, {37.0, 37.0}}, identifier: 'gearshape', label: 'gearshape'
+                    Other, 0x10d5c96d0, {{1640.0, 46.0}, {200.0, 68.0}}
+                      Other, 0x10d5c97f0, {{1640.0, 46.0}, {200.0, 68.0}}
+Path to element:
+ →Application, 0x10d5b8760, pid: 23729, label: 'Afterglow'
+Query chain:
+ →Find: Target Application 'com.lasmith1689.slot03'
+  Output: {
+    Application, 0x10c3c4150, pid: 23729, label: 'Afterglow'
+  }
+)

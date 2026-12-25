@@ -1,0 +1,128 @@
+Optional(Attributes: Application, 0x106de68c0, pid: 20101, label: 'Afterglow'
+Element subtree:
+ →Application, 0x106de68c0, pid: 20101, label: 'Afterglow'
+    Window (Main), 0x106de7f60, {{0.0, 0.0}, {1920.0, 1080.0}}
+      Other, 0x106de70e0, {{0.0, 0.0}, {1920.0, 1080.0}}
+        Other, 0x106de6cc0, {{0.0, 0.0}, {1920.0, 1080.0}}
+          Other, 0x106de7500, {{0.0, 0.0}, {1920.0, 1080.0}}
+            Other, 0x106de7920, {{0.0, 0.0}, {1920.0, 1080.0}}
+              Image, 0x106de6280, {{980.0, -170.0}, {940.0, 640.0}}, label: 'Rays'
+              Other, 0x106de5e60, {{0.0, 0.0}, {1920.0, 1080.0}}
+                Other, 0x106de5a40, {{0.0, 0.0}, {1920.0, 1080.0}}
+                  Other, 0x106de5620, {{0.0, 0.0}, {1920.0, 1080.0}}
+                    Other, 0x106de5200, {{0.0, 0.0}, {1920.0, 1080.0}}
+                      Other, 0x106de2920, {{0.0, 0.0}, {1920.0, 1080.0}}
+                        Other, 0x106de8380, {{0.0, 0.0}, {1920.0, 1080.0}}
+                          Other, 0x106de84a0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                            Other, 0x106de85c0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                              Other, 0x106de86e0, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                Other, 0x106de8800, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                  Other, 0x106de8920, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                    Image, 0x106de8a40, {{980.0, -170.0}, {940.0, 640.0}}, label: 'Rays'
+                                    ScrollView, 0x106de8b60, {{0.0, 0.0}, {1920.0, 1080.0}}
+                                      Other, 0x106de8c80, {{0.0, 0.0}, {1760.0, 2238.0}}
+                                        Other, 0x106de8da0, {{159.2, 199.2}, {1601.5, 90.5}}, identifier: 'connection-line'
+                                          Image, 0x106de8ec0, {{191.0, 229.0}, {34.0, 30.0}}, identifier: 'wifi.exclamationmark', label: 'Wi-Fi Error'
+                                          StaticText, 0x106de8fe0, {{252.0, 228.0}, {275.0, 32.0}}, label: 'HolyArrs not answering'
+                                          StaticText, 0x106de9100, {{551.0, 231.0}, {425.0, 27.0}}, label: 'What's here is from the last time it answered.'
+                                          Button, 0x106de9220, {{1549.0, 216.0}, {183.0, 57.0}}, label: 'Retry'
+                                            Image, 0x106de9340, {{1590.0, 231.0}, {22.0, 26.0}}, identifier: 'arrow.clockwise', label: 'Refresh'
+                                            StaticText, 0x106de9460, {{1549.0, 216.0}, {183.0, 57.0}}, label: 'Retry'
+                                        StaticText, 0x106de9580, {{160.0, 339.0}, {303.0, 41.0}}, label: 'Continue Watching'
+                                        ScrollView, 0x106de96a0, {{0.0, 398.0}, {1920.0, 368.0}}
+                                          Other, 0x106de97c0, {{80.0, 398.0}, {1680.0, 368.0}}
+                                            Other, 0x106de98e0, {{143.5, 417.8}, {1537.0, 330.2}}
+                                              Button, 0x106de9a00, {{143.5, 417.8}, {513.0, 330.2}}, label: 'Resume The Matrix, 1h 24m left', Focused
+                                                StaticText, 0x106de9b20, {{332.2, 546.0}, {136.7, 33.9}}, label: 'The Matrix'
+                                                StaticText, 0x106de9c40, {{166.8, 629.8}, {153.7, 36.0}}, label: 'The Matrix'
+                                                Image, 0x106de9d60, {{598.2, 455.9}, {22.3, 25.4}}, identifier: 'play.fill', label: 'Play'
+                                                StaticText, 0x106de9e80, {{160.0, 722.0}, {208.0, 26.0}}, label: '1h 24m left · on iPhone'
+                                              Button, 0x106de9fa0, {{679.5, 427.5}, {481.0, 308.5}}, label: 'Resume Breaking Bad, S5 E3, 27m left'
+                                                StaticText, 0x106dea0c0, {{700.0, 626.0}, {181.0, 34.0}}, label: 'Breaking Bad'
+                                                Image, 0x106dea1e0, {{1107.0, 462.0}, {21.0, 24.0}}, identifier: 'play.fill', label: 'Play'
+                                                StaticText, 0x106dea300, {{680.0, 710.0}, {272.0, 26.0}}, label: 'S5 E3 · 27m left · on Apple TV'
+                                              Button, 0x106dea420, {{1199.5, 427.5}, {481.0, 308.5}}, label: 'Resume Sicario, 1h 10m left, On Demand'
+                                                StaticText, 0x106dea540, {{1398.0, 547.0}, {84.0, 32.0}}, label: 'Sicario'
+                                                StaticText, 0x106dea660, {{1220.0, 626.0}, {96.0, 34.0}}, label: 'Sicario'
+                                                StaticText, 0x106dea780, {{1200.0, 710.0}, {351.0, 26.0}}, label: '1h 10m left · On Demand · on Apple TV'
+                                        ScrollView, 0x106dea8a0, {{0.0, 816.0}, {1920.0, 114.0}}
+                                          Other, 0x106dea9c0, {{80.0, 816.0}, {1962.0, 114.0}}
+                                            Button, 0x106deaae0, {{160.0, 836.0}, {382.0, 74.0}}, identifier: 'shortcut-Live & On Demand', label: 'Live & On Demand'
+                                              Image, 0x106deac00, {{215.0, 861.0}, {35.0, 24.0}}, identifier: 'dot.radiowaves.left.and.right', label: 'Radio'
+                                              StaticText, 0x106dead20, {{160.0, 836.0}, {382.0, 74.0}}, label: 'Live & On Demand'
+                                            Button, 0x106deae40, {{566.0, 836.0}, {233.0, 74.0}}, identifier: 'shortcut-Guide', label: 'Guide'
+                                              Image, 0x106deaf60, {{622.0, 861.0}, {31.0, 24.0}}, identifier: 'list.bullet.rectangle', label: 'list.bullet.rectangle'
+                                              StaticText, 0x106deb080, {{566.0, 836.0}, {233.0, 74.0}}, label: 'Guide'
+                                            Button, 0x106deb1a0, {{823.0, 836.0}, {284.0, 74.0}}, identifier: 'shortcut-TV Shows', label: 'TV Shows'
+                                              Image, 0x106deb2c0, {{879.0, 859.0}, {33.0, 27.0}}, identifier: 'tv', label: 'Tv'
+                                              StaticText, 0x106deb3e0, {{823.0, 836.0}, {284.0, 74.0}}, label: 'TV Shows'
+                                            Button, 0x106deb500, {{1131.0, 836.0}, {248.0, 74.0}}, identifier: 'shortcut-Movies', label: 'Movies'
+                                              Image, 0x106deb620, {{1187.0, 861.0}, {31.0, 24.0}}, identifier: 'film', label: 'Movie'
+                                              StaticText, 0x106deb740, {{1131.0, 836.0}, {248.0, 74.0}}, label: 'Movies'
+                                            Button, 0x106deb860, {{1403.0, 836.0}, {246.0, 74.0}}, identifier: 'shortcut-Sports', label: 'Sports'
+                                              Image, 0x106deb980, {{1459.0, 861.0}, {35.0, 24.0}}, identifier: 'sportscourt', label: 'sportscourt'
+                                              StaticText, 0x106debaa0, {{1403.0, 836.0}, {246.0, 74.0}}, label: 'Sports'
+                                            Button, 0x106debbc0, {{1673.0, 836.0}, {289.0, 74.0}}, identifier: 'shortcut-Downloads', label: 'Downloads'
+                                              Image, 0x106debce0, {{1728.0, 859.0}, {27.0, 27.0}}, identifier: 'arrow.down.circle', label: 'Arrow Down Circle'
+                                              StaticText, 0x106debe00, {{1673.0, 836.0}, {289.0, 74.0}}, label: 'Downloads'
+                                        StaticText, 0x106debf20, {{160.0, 980.0}, {394.0, 41.0}}, label: 'Pick which game records'
+                                        StaticText, 0x106dec040, {{160.0, 1039.0}, {1313.0, 29.0}}, label: 'These overlap from Dec 26, 2026 at 11:44 AM and your plan records one game at a time. Without a pick, the first to start records.'
+                                        Button, 0x106dec280, {{160.0, 1086.0}, {322.0, 89.0}}, label: 'Jaguars at Bears, Tomorrow 11:44 AM'
+                                          Image, 0x106dec3a0, {{201.0, 1117.0}, {27.0, 27.0}}, identifier: 'circle', label: 'circle'
+                                          StaticText, 0x106dec4c0, {{246.0, 1099.0}, {197.0, 32.0}}, label: 'Jaguars at Bears'
+                                          StaticText, 0x106dec5e0, {{246.0, 1135.0}, {190.0, 27.0}}, label: 'Tomorrow 11:44 AM'
+                                        Button, 0x106dec700, {{512.0, 1086.0}, {409.0, 89.0}}, label: 'Chargers at Buccaneers, Tomorrow 11:44 AM'
+                                          Image, 0x106dec820, {{553.0, 1117.0}, {27.0, 27.0}}, identifier: 'circle', label: 'circle'
+                                          StaticText, 0x106dec940, {{598.0, 1099.0}, {284.0, 32.0}}, label: 'Chargers at Buccaneers'
+                                          StaticText, 0x106deca60, {{598.0, 1135.0}, {190.0, 27.0}}, label: 'Tomorrow 11:44 AM'
+                                        StaticText, 0x106decb80, {{159.5, 1224.5}, {1601.0, 126.0}}, label: 'IPTV: Runs out in 9 days (Jan 3, 2027), Renew to keep Live TV, live sports and On Demand working. Settings lists every subscription.'
+                                          Image, 0x106decca0, {{191.0, 1256.0}, {40.0, 40.0}}, identifier: 'exclamationmark.circle.fill', label: 'exclamationmark.circle.fill'
+                                          StaticText, 0x106decdc0, {{258.0, 1253.0}, {482.0, 34.0}}, label: 'IPTV: Runs out in 9 days (Jan 3, 2027)'
+                                          StaticText, 0x106df2730, {{258.0, 1295.0}, {876.0, 27.0}}, label: 'Renew to keep Live TV, live sports and On Demand working. Settings lists every subscription.'
+                                        Image, 0x106df2850, {{915.0, 1430.0}, {91.0, 81.0}}, identifier: 'wifi.exclamationmark', label: 'Wi-Fi Error'
+                                        StaticText, 0x106df2970, {{756.0, 1542.0}, {408.0, 35.0}}, label: 'Could not connect to the server.'
+                                        Button, 0x106df2a90, {{845.0, 1603.0}, {230.0, 72.0}}, label: 'Try again'
+                                        StaticText, 0x106df2bb0, {{160.0, 1750.0}, {166.0, 58.0}}, label: 'Browse'
+                                        Button, 0x106df2cd0, {{356.0, 1751.0}, {87.0, 56.0}}, identifier: 'browse-all', label: 'All', Selected
+                                        Button, 0x106df2df0, {{461.0, 1751.0}, {141.0, 56.0}}, identifier: 'browse-movies', label: 'Movies'
+                                        Button, 0x106df2f10, {{620.0, 1751.0}, {136.0, 56.0}}, identifier: 'browse-shows', label: 'Shows'
+                                        Button, 0x106df3030, {{774.0, 1751.0}, {127.0, 56.0}}, identifier: 'browse-music', label: 'Music'
+                                        Image, 0x106df3150, {{915.0, 1888.0}, {91.0, 81.0}}, identifier: 'wifi.exclamationmark', label: 'Wi-Fi Error'
+                                        StaticText, 0x106df3270, {{756.0, 2000.0}, {408.0, 35.0}}, label: 'Could not connect to the server.'
+                                        Button, 0x106df3390, {{845.0, 2061.0}, {230.0, 72.0}}, label: 'Try again'
+                                      Other, 0x106df34b0, {{0.0, 0.0}, {0.0, 0.0}}, label: '0 pages', value: 0%
+                                        Other, 0x106df35d0, {{1914.0, 3.0}, {3.0, 533.0}}
+                                      Other, 0x106df36f0, {{0.0, 0.0}, {0.0, 0.0}}, label: '0 pages', value: 0%
+                                        Other, 0x106df3810, {{1914.0, 3.0}, {3.0, 533.0}}
+                Other, 0x106df3930, {{0.0, 46.0}, {1920.0, 68.0}}
+                  TabBar, 0x106df3a50, {{0.0, 46.0}, {1920.0, 68.0}}, label: 'Menu'
+                    Other, 0x106df3b70, {{80.0, 46.0}, {200.0, 68.0}}
+                      Other, 0x106df3c90, {{80.0, 46.0}, {200.0, 68.0}}
+                    Other, 0x106df3db0, {{280.0, 46.0}, {1360.0, 68.0}}
+                      Other, 0x106df7fd0, {{336.0, 52.0}, {206.0, 56.0}}
+                    Other, 0x106df80f0, {{330.0, 46.0}, {1260.0, 68.0}}
+                      ScrollView, 0x106df8210, {{330.0, 46.0}, {1260.0, 68.0}}
+                        Button, 0x106df8330, {{371.0, 61.5}, {136.0, 37.0}}, identifier: 'house', label: 'Home'
+                          Image, 0x106df8450, {{371.0, 61.5}, {43.0, 37.0}}, identifier: 'house', label: 'home'
+                        Button, 0x106df8570, {{572.0, 62.5}, {112.0, 35.0}}, identifier: 'dot.radiowaves.left.and.right', label: 'Live'
+                          Image, 0x106df8690, {{572.0, 63.5}, {44.0, 32.0}}, identifier: 'dot.radiowaves.left.and.right', label: 'radio'
+                        Button, 0x106df87b0, {{749.0, 62.0}, {192.0, 36.0}}, identifier: 'tv', label: 'TV Shows'
+                          Image, 0x106df88d0, {{749.0, 62.0}, {44.0, 36.0}}, identifier: 'tv', label: 'tv'
+                        Button, 0x106df89f0, {{1006.0, 62.5}, {151.0, 35.0}}, identifier: 'film', label: 'Movies'
+                          Image, 0x106d26320, {{1006.0, 63.5}, {42.0, 33.0}}, identifier: 'film', label: 'movie'
+                        Button, 0x106d26440, {{1222.0, 62.5}, {150.0, 35.0}}, identifier: 'sportscourt', label: 'Sports'
+                          Image, 0x106d26560, {{1222.0, 63.5}, {47.0, 33.0}}, identifier: 'sportscourt', label: 'sportscourt'
+                        Button, 0x106d26680, {{1437.0, 62.5}, {38.0, 35.0}}, identifier: 'magnifyingglass', label: 'Search'
+                          Image, 0x106d267a0, {{1437.0, 62.5}, {34.0, 35.0}}, identifier: 'magnifyingglass', label: 'Search'
+                        Button, 0x106d268c0, {{1540.0, 61.5}, {41.0, 37.0}}, identifier: 'gearshape', label: 'Settings'
+                          Image, 0x108f154c0, {{1540.0, 61.5}, {37.0, 37.0}}, identifier: 'gearshape', label: 'gearshape'
+                    Other, 0x108f18340, {{1640.0, 46.0}, {200.0, 68.0}}
+                      Other, 0x108f18460, {{1640.0, 46.0}, {200.0, 68.0}}
+Path to element:
+ →Application, 0x106de68c0, pid: 20101, label: 'Afterglow'
+Query chain:
+ →Find: Target Application 'com.lasmith1689.slot03'
+  Output: {
+    Application, 0x106bcec00, pid: 20101, label: 'Afterglow'
+  }
+)
