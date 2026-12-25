@@ -940,6 +940,9 @@ final class LivePlayerModel: ObservableObject {
     }
     private var request: LiveRequest?
     private var recovery = Recovery()
+    #if os(iOS)
+    private var keeper: CastKeeper?  // a cast goes on when the app leaves the screen (CastAway.swift)
+    #endif
     private var recovering = false
     private var closed = false
     private var waitingSince: Date?
@@ -1249,6 +1252,9 @@ final class LivePlayerModel: ObservableObject {
             Task { @MainActor in
                 guard let self, self.player === p else { return }
                 self.metrics.sample(p, live: self.currentFeed != nil)
+                #if os(iOS)
+                self.keeper?.tick()
+                #endif
                 Away.shared.keepAwake(casting: p.isExternalPlaybackActive)
                 if self.clock.stalled(p.currentTime().seconds, playing: p.timeControlStatus == .playing) { self.dropped(); return }
                 if p.timeControlStatus == .paused { self.itemSince = Date() }
@@ -1272,6 +1278,10 @@ final class LivePlayerModel: ObservableObject {
                 MainActor.assumeIsolated { if self?.player === p { self?.savePosition() } }
             }
         }
+        #if os(iOS)
+        keeper?.stop()
+        keeper = CastKeeper(p, returns: vod != nil || recID != nil, base: { [weak self] in self?.base })
+        #endif
         player = p  // SystemPlayer starts it
     }
 
@@ -1366,6 +1376,10 @@ final class LivePlayerModel: ObservableObject {
     /// Drops the player here (not the PC's session).
     private func teardown() {
         metrics.waiting(false)
+        #if os(iOS)
+        keeper?.stop()
+        keeper = nil
+        #endif
         upgradeTask?.cancel()
         upgradeTask = nil
         upgradeID = nil

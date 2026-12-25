@@ -227,6 +227,39 @@ final class PhoneTour: XCTestCase {
         shot("cast-relay")
     }
 
+    /// A cast goes on when the app leaves the screen (Luke, 2026-12-25). The simulator has no AirPlay, so `-castKeep`
+    /// counts the playback as a cast: "plain" as it was before (only printed), "test" with CastKeeper. With another app
+    /// in front the player's own clock has to keep moving, read from what the app notes to the PC every 30 s.
+    func testCastGoesOnInBackground() throws {
+        func notes() throws -> [[String: String]] {
+            let data = try Data(contentsOf: URL(string: server + "/notes")!)
+            return (try JSONSerialization.jsonObject(with: data) as? [String: Any])?["notes"] as? [[String: String]] ?? []
+        }
+        for mode in ["plain", "test"] {
+            let had = try notes().count
+            launch(tab: "sports", more: ["-castKeep", mode])
+            let game = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Saints at Bears'")).firstMatch
+            XCTAssertTrue(game.waitForExistence(timeout: 20))
+            game.tap()
+            waitPlaying()
+            sleep(4)
+            XCUIDevice.shared.press(.home)
+            sleep(75)
+            let mine = Array(try notes().dropFirst(had))
+            print("NOTES \(mode): " + mine.map { "\($0["cast"] ?? "?") t=\($0["t"] ?? "?") rate=\($0["rate"] ?? "?") away=\($0["away"] ?? "?")" }.joined(separator: " | "))
+            let away = mine.filter { $0["cast"] == "on" && $0["away"] == "1" }
+            let left = Int(mine.first { $0["cast"] == "left" }?["t"] ?? "") ?? -1
+            let last = Int(away.last?["t"] ?? "") ?? -1
+            if mode == "test" {
+                check(left >= 0 && away.count >= 2 && away.allSatisfy { $0["rate"] == "1" } && last >= left + 50,
+                      "a cast goes on with another app in front (left at \(left) s, \(last) s about a minute later)")
+            }
+            app.activate()
+            sleep(3)
+            shot("cast-\(mode)")
+        }
+    }
+
     func testLiveFallback() {
         launch(tab: "sports", rtx: server + "/fixture/fallback")
         let game = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Saints at Bears'")).firstMatch

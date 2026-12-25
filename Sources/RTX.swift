@@ -940,6 +940,9 @@ final class PlaybackModel: ObservableObject {
     private var smallStream = false
     /// This film has been on an Apple TV by AirPlay (which can only use the iPhone's address away from home).
     private var castSeen = false
+    #if os(iOS)
+    private var keeper: CastKeeper?  // a cast goes on when the app leaves the screen (CastAway.swift)
+    #endif
     /// Streams of this film that never started here.
     private var failedStarts = 0
     /// When the player got the PC's current stream (for the never-started watchdog in tick).
@@ -1076,11 +1079,18 @@ final class PlaybackModel: ObservableObject {
         statsTimer = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { [weak self] _ in
             Task { @MainActor in self?.tick() }
         }
+        #if os(iOS)
+        keeper?.stop()
+        keeper = fromPC ? CastKeeper(p, returns: true, base: { [weak self] in self?.base }) : nil
+        #endif
         player = p
     }
 
     private func tick() {
         updateStats()
+        #if os(iOS)
+        keeper?.tick()
+        #endif
         guard session != nil, let p = player, !staging else { return }
         if p.isExternalPlaybackActive { castSeen = true }
         Away.shared.keepAwake(casting: p.isExternalPlaybackActive)
@@ -1151,6 +1161,10 @@ final class PlaybackModel: ObservableObject {
     /// Drops the player (keeping the PC's stream, which a recovery asks for again).
     private func teardown() {
         metrics.waiting(false)
+        #if os(iOS)
+        keeper?.stop()
+        keeper = nil
+        #endif
         statsTimer?.invalidate()
         statsTimer = nil
         rateObserver = nil
@@ -1229,6 +1243,7 @@ struct SystemPlayer: UIViewControllerRepresentable {
     final class Coordinator: NSObject, UIGestureRecognizerDelegate {
         var onTap: (() -> Void)?
         var ready: NSKeyValueObservation?
+        var external: NSKeyValueObservation?
 
         @objc func tapped() { onTap?() }
 
@@ -1251,6 +1266,11 @@ struct SystemPlayer: UIViewControllerRepresentable {
             }
         }
         #if os(iOS)
+        // A TV has the picture: leaving the app must not start Picture in Picture, which would take it back.
+        context.coordinator.external = player.observe(\.isExternalPlaybackActive, options: [.initial, .new]) { p, _ in
+            let onTV = p.isExternalPlaybackActive
+            Task { @MainActor [weak c] in c?.allowsPictureInPicturePlayback = !onTV }
+        }
         context.coordinator.onTap = onTap
         if onTap != nil {
             let tap = UITapGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.tapped))

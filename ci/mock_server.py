@@ -354,6 +354,7 @@ class Handler(BaseHTTPRequestHandler):
     cast = {"state": "idle", "film": None, "stalls": 0}
     played_here = False
     picked = None  # the clash pick (GET /rec/pick)
+    notes = []  # /note
     relayed = []  # playlists and segments that came through the iPhone's relay (Sources/CastRelay.swift)
     waiting = []  # automatic upgrades waiting for Luke's OK (GET /upgrades/waiting)
     plays = []  # every /play asked (Release 3 checks: ask=1, where=, force=1 after Play here)
@@ -409,6 +410,11 @@ class Handler(BaseHTTPRequestHandler):
             Handler.relayed.append(path)
         if path == "/relayed":
             return self._send(200, {"paths": Handler.relayed})
+        if path == "/note":  # what the iPhone says about a cast (Sources/CastAway.swift); /notes lists them for the check
+            Handler.notes.append(dict(q))
+            return self._send(404, {"error": "not found"})
+        if path == "/notes":
+            return self._send(200, {"notes": Handler.notes})
         # The RTX 4K server.
         if path.startswith("/poster/"):
             return self._send(200, png(200, 300, (90, 70, 60)), "image/png")
