@@ -518,6 +518,8 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/imdb/episodes":
             return self._send(200, {"show": "tt0903747", "episodes": {
                 f"5|{n}": {"imdb": f"tt00000{n:02d}", "rating": 9.0, "votes": 50000, "url": None} for n in range(1, 9)}})
+        if path == "/whoami" and not self.headers.get("Host", "").startswith(("127.0.0.1", "localhost")):
+            return self._send(404, {"error": "not here"})  # a search of the runner's own network must not find it
         if path == "/whoami":
             return self._send(200, {"service": "rtx-upscale-stream", "version": 1, "host": "MOCK"})
         if path == "/positions":
