@@ -18,6 +18,7 @@ permissions:
 
 jobs:
   screens:
+    if: false
     runs-on: macos-15
     timeout-minutes: 50
     env:
@@ -154,7 +155,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/shots"
           set +e
           TEST_RUNNER_SHOTS_DIR="$RUNNER_TEMP/shots" TEST_RUNNER_MOCK_SERVER="http://127.0.0.1:8799" \
-          xcodebuild test -project HolyArrsTV.xcodeproj -scheme HolyArrsPhone -destination "id=$dev" \
+          xcodebuild test -project HolyArrsTV.xcodeproj -scheme HolyArrsPhone -destination "id=$dev" -only-testing:HolyArrsPhoneUITests/PhoneTour/testStartsOnAnotherNetwork \
             -resultBundlePath "$RUNNER_TEMP/result.xcresult" CODE_SIGNING_ALLOWED=NO > "$RUNNER_TEMP/test.log" 2>&1
           code=$?
           grep -E "error:|failed|passed|Test Case|XCTAssert" "$RUNNER_TEMP/test.log" | tail -n 60

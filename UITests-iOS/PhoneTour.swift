@@ -181,6 +181,25 @@ final class PhoneTour: XCTestCase {
         }
     }
 
+    /// Christmas 2026, Florida: a fresh start on another house's Wi-Fi searched that network for the PC (about 45 s)
+    /// before signing in through Tailscale, and Luke saw only a spinner. Here the home address is one nobody has and the
+    /// away host is the stand-in PC (127.0.0.1): Home has to be there within seconds.
+    func testStartsOnAnotherNetwork() {
+        app?.terminate()
+        app = XCUIApplication()
+        app.launchArguments += ["-holyarrsAddress", "http://192.168.250.9:8799", "-rtxAddress", "http://192.168.250.9:8799",
+                                "-sportarrAddress", server, "-awayHost", "127.0.0.1", "-tab", "home", "-testSignIn", "luke:test-password-1"]
+        app.launch()
+        let start = Date()
+        let there = app.staticTexts["Continue Watching"].waitForExistence(timeout: 90)
+        let took = Date().timeIntervalSince(start)
+        check(there && took < 15, "a fresh start on another network shows Home within 15 s (\(there ? String(format: "%.0f s", took) : "not in 90 s"))")
+        shot("another-network")
+        // The search for the PC goes on behind it and must not take the page away.
+        sleep(25)
+        check(app.staticTexts["Continue Watching"].exists && !app.buttons["Sign in with Plex"].exists, "and Home stays")
+    }
+
     func testLiveConflict() {
         launch(tab: "sports", rtx: server + "/fixture/conflict")
         let game = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Saints at Bears'")).firstMatch
