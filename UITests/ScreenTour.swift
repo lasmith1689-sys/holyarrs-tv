@@ -167,19 +167,27 @@ final class ScreenTour: XCTestCase {
     /// 2026-12-25: Home's questions are answered from Home, and a focused button can be read. The focused element's own
     /// picture is measured: dark text on the white platter (cream on white was the fault).
     func testAsksAndFocus() {
-        func readable(_ e: XCUIElement, _ what: String) {
+        /// onWhite false: a destructive button, which tvOS lights red instead of white.
+        func readable(_ e: XCUIElement, _ what: String, onWhite: Bool = true) {
             check(e.hasFocus, "\(what) has the focus")
-            check(darkInk(e) > 0.004, "\(what) can be read while focused (dark share \(String(format: "%.3f", darkInk(e))))")
+            let ink = darkInk(e, onWhite: onWhite)
+            check(ink > 0.004, "\(what) can be read while focused (dark share \(String(format: "%.3f", ink)))")
         }
         launch(tab: "home", rtx: server + "/fixture/upgrade")
         _ = app.buttons["More info"].waitForExistence(timeout: 15)
         let allow = app.buttons["Allow"]
         check(allow.waitForExistence(timeout: 10) && app.staticTexts.matching(NSPredicate(format: "label CONTAINS '82 GB free'")).firstMatch.exists,
               "an upgrade waits for an OK on Home, with the free space")
-        if !focus(allow, .down, limit: 8) { _ = focus(allow, .left, limit: 2) }
+        let no = app.buttons["No thanks"]
+        // Down lands on either button of the pair (whichever sits under the shortcut).
+        for _ in 0..<6 where !(allow.hasFocus || no.hasFocus) { press(.down); usleep(400_000) }
+        print("CHECK note: Down from the shortcuts lands on \(allow.hasFocus ? "Allow" : no.hasFocus ? "No thanks" : "neither")")
+        _ = focus(allow, .left, limit: 2)
         readable(allow, "Allow (gold)")
         shot("home-upgrade")
-        if focus(app.buttons["No thanks"], .right, limit: 2) { readable(app.buttons["No thanks"], "No thanks (bordered)"); shot("home-upgrade-no") }
+        _ = focus(no, .right, limit: 2)
+        readable(no, "No thanks", onWhite: false)
+        shot("home-upgrade-no")
 
         launch(tab: "home")
         _ = app.buttons["More info"].waitForExistence(timeout: 15)
@@ -198,7 +206,7 @@ final class ScreenTour: XCTestCase {
             check(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS '139 GB free'")).firstMatch.waitForExistence(timeout: 5),
                   "Requests shows the free space next to Approve")
             let down = app.buttons["Turn down"].firstMatch
-            if focus(app.buttons["Open Dune: Part Two"], .down, limit: 5) && focus(down, .right, limit: 4) { readable(down, "Turn down (destructive)"); shot("requests-turn-down") }
+            if focus(app.buttons["Open Dune: Part Two"], .down, limit: 5) && focus(down, .right, limit: 4) { readable(down, "Turn down (destructive)", onWhite: false); shot("requests-turn-down") }
         } else {
             check(false, "waiting for your OK can take the focus")
         }
@@ -216,7 +224,7 @@ final class ScreenTour: XCTestCase {
     }
 
     /// The share of an element's picture that is dark, sampled inside its middle (its text on the focus platter).
-    private func darkInk(_ e: XCUIElement) -> Double {
+    private func darkInk(_ e: XCUIElement, onWhite: Bool = true) -> Double {
         guard let cg = e.screenshot().image.cgImage else { return 0 }
         let w = 200, h = 60
         var px = [UInt8](repeating: 255, count: w * h * 4)
@@ -232,7 +240,8 @@ final class ScreenTour: XCTestCase {
                 if v < 110 { dark += 1 } else if v > 190 { light += 1 }
             }
         }
-        // Only a light platter counts: dark pixels on an unlit button prove nothing.
+        // Only a lit platter counts: dark pixels on an unlit button prove nothing (a red one is neither dark nor light).
+        if !onWhite { let all = h / 2 * (w * 8 / 10); return dark < all / 2 ? Double(dark) / Double(all) : 0 }
         return light > dark ? Double(dark) / Double(dark + light) : 0
     }
 
