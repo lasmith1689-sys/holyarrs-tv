@@ -200,6 +200,48 @@ final class PhoneTour: XCTestCase {
         check(app.staticTexts["Continue Watching"].exists && !app.buttons["Sign in with Plex"].exists, "and Home stays")
     }
 
+    /// Christmas 2026, Florida: "I couldn't click any gilded age". Away from home, a show's own Play button and an
+    /// episode in its season both have to start playing (the 4 s stand-in episode ends in the Up next card).
+    func testEpisodePlaysAwayFromHome() {
+        app?.terminate()
+        app = XCUIApplication()
+        app.launchArguments += ["-holyarrsAddress", "http://192.168.250.9:8799", "-rtxAddress", "http://192.168.250.9:8799",
+                                "-sportarrAddress", server, "-awayHost", "127.0.0.1", "-tab", "home", "-testSignIn", "luke:test-password-1"]
+        app.launch()
+        let show = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Breaking Bad'")).firstMatch
+        guard show.waitForExistence(timeout: 90), scrollTo(show) else { return check(false, "Breaking Bad on Home, away") }
+        show.tap()
+        let next = app.buttons["upnext-play"], back = app.buttons["upnext-back"]
+        let top = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Resume S5 E3' OR label BEGINSWITH 'Play S5'")).firstMatch
+        check(top.waitForExistence(timeout: 20) && top.isHittable, "away: the show's page offers its next episode")
+        shot("away-show")
+        top.tap()
+        let topPlayed = next.waitForExistence(timeout: 60)
+        shot("away-show-tapped")
+        check(topPlayed, "away: that button plays the episode")
+        if topPlayed { back.tap() } else if app.buttons["Close"].exists { app.buttons["Close"].tap() }
+        let first = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Season 1'")).firstMatch
+        let season = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Season 5'")).firstMatch
+        check(scrollTo(first), "away: the seasons row")
+        let win = app.windows.firstMatch
+        let y = first.frame.midY, w = win.frame.width
+        let origin = win.coordinate(withNormalizedOffset: .zero)
+        for _ in 0..<8 where !(season.exists && season.frame.minX >= 0 && season.frame.maxX <= w) {
+            origin.withOffset(CGVector(dx: w * 0.85, dy: y)).press(forDuration: 0.05, thenDragTo: origin.withOffset(CGVector(dx: w * 0.15, dy: y)))
+            usleep(600_000)
+        }
+        season.tap()
+        let e4 = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Play S5 E4'")).firstMatch
+        check(e4.waitForExistence(timeout: 20), "away: the season's episodes are buttons")
+        shot("away-episodes")
+        check(scrollTo(e4), "away: Play S5 E4 can be reached")
+        e4.tap()
+        let played = next.waitForExistence(timeout: 60)
+        shot("away-episode-tapped")
+        check(played, "away: tapping S5 E4 plays it")
+        if !played { print(app.debugDescription) }
+    }
+
     func testLiveConflict() {
         launch(tab: "sports", rtx: server + "/fixture/conflict")
         let game = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Saints at Bears'")).firstMatch
