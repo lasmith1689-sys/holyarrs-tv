@@ -1,0 +1,122 @@
+Optional(Attributes: Application, 0x1063a02b0, pid: 29288, label: 'Afterglow'
+Element subtree:
+ →Application, 0x1063a02b0, pid: 29288, label: 'Afterglow'
+    Window (Main), 0x1063a08f0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1063a0cb0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1063a0dd0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1063a0a10, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1063a0b30, {{0.0, 0.0}, {402.0, 874.0}}
+              Image, 0x1063a0ef0, {{82.0, -71.0}, {320.0, 269.0}}, label: 'Rays'
+              Other, 0x1063a1010, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1063a1130, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x1063a1250, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x1063a1370, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x1063a1490, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x1063a15b0, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x1063a16d0, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x1063a17f0, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x1063a1910, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x1063a1a30, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x1063a1b50, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Image, 0x1063a1c70, {{82.0, -71.0}, {320.0, 269.0}}, label: 'Rays'
+                                    StaticText, 0x1063a1d90, {{34.0, 71.2}, {96.3, 42.0}}, label: 'Guide'
+                                    SegmentedControl, 0x1063a1eb0, {{34.0, 126.3}, {302.0, 31.0}}
+                                      Button, 0x1063a1fd0, {{34.0, 126.3}, {100.0, 32.0}}, label: 'Live'
+                                      Button, 0x1063a20f0, {{134.0, 126.3}, {101.0, 32.0}}, label: 'Guide', Selected
+                                      Button, 0x1063a2210, {{235.0, 126.3}, {101.0, 32.0}}, label: 'On Demand'
+                                    Button, 0x1063a2330, {{34.0, 191.3}, {136.7, 32.0}}, label: 'All channels'
+                                      Image, 0x1063a2450, {{47.7, 199.7}, {14.7, 15.0}}, identifier: 'magnifyingglass', label: 'Search'
+                                      StaticText, 0x1063a2570, {{34.0, 191.3}, {136.7, 32.0}}, label: 'All channels'
+                                    StaticText, 0x1063a2690, {{34.0, 233.2}, {47.7, 15.7}}, label: 'Nick Jr.'
+                                    StaticText, 0x1063a27b0, {{34.0, 251.8}, {113.3, 26.3}}, label: 'PAW Patrol'
+                                    StaticText, 0x1063a28d0, {{34.0, 281.2}, {90.7, 15.7}}, label: '3:45 - 4:15 PM'
+                                    StaticText, 0x1063a29f0, {{34.0, 299.8}, {138.3, 15.7}}, label: 'PAW Patrol on Nick Jr..'
+                                    Button, 0x1063a2b10, {{276.7, 233.3}, {91.3, 32.0}}, label: 'Watch'
+                                      Image, 0x1063a2c30, {{290.7, 242.7}, {11.7, 13.3}}, identifier: 'play.fill', label: 'Play'
+                                      StaticText, 0x1063a2d50, {{276.7, 233.3}, {91.3, 32.0}}, label: 'Watch'
+                                    ScrollView, 0x1063a2e70, {{34.0, 339.3}, {334.0, 29.7}}
+                                      Other, 0x1063a2f90, {{34.0, 339.3}, {632.7, 29.7}}
+                                        Button, 0x1063a30b0, {{34.0, 341.3}, {38.3, 25.7}}, label: 'All'
+                                        Button, 0x1063a31d0, {{79.3, 341.3}, {64.3, 25.7}}, label: 'Sports'
+                                        Button, 0x1063a32f0, {{150.7, 341.3}, {48.3, 25.7}}, label: 'Golf'
+                                        Button, 0x1063a3410, {{206.0, 341.3}, {65.3, 25.7}}, label: 'Racing'
+                                        Button, 0x1063a3530, {{278.3, 341.3}, {57.0, 25.7}}, label: 'News'
+                                        Button, 0x1063a3650, {{342.3, 341.3}, {49.7, 25.7}}, label: 'Kids', Selected
+                                        Button, 0x1063a3770, {{399.0, 341.3}, {81.7, 25.7}}, label: 'New York'
+                                        Button, 0x1063a3890, {{502.7, 339.3}, {82.3, 29.7}}, label: 'Earlier', Disabled
+                                          Image, 0x1063a39b0, {{515.3, 348.0}, {6.7, 11.7}}, identifier: 'chevron.left', label: 'Back', Disabled
+                                          StaticText, 0x1063a3ad0, {{502.7, 339.3}, {82.3, 29.7}}, label: 'Earlier', Disabled
+                                        Button, 0x1063a3bf0, {{592.0, 339.3}, {74.7, 29.7}}, label: 'Later'
+                                          Image, 0x1063a3d10, {{606.3, 348.0}, {6.7, 11.7}}, identifier: 'chevron.right', label: 'Forward'
+                                          StaticText, 0x1063a3e30, {{592.0, 339.3}, {74.7, 29.7}}, label: 'Later'
+                                    StaticText, 0x1063a8aa0, {{34.0, 378.8}, {35.3, 14.3}}, label: 'Today'
+                                    StaticText, 0x1063a8bc0, {{130.0, 378.8}, {50.0, 14.3}}, label: '4:00 PM'
+                                    StaticText, 0x1063a8ce0, {{189.5, 378.8}, {49.7, 14.3}}, label: '4:30 PM'
+                                    StaticText, 0x1063a8e00, {{249.0, 378.8}, {49.7, 14.3}}, label: '5:00 PM'
+                                    StaticText, 0x1063a64c0, {{308.5, 378.8}, {49.3, 14.3}}, label: '5:30 PM'
+                                    ScrollView, 0x1063a65e0, {{34.0, 397.3}, {334.0, 477.0}}
+                                      Other, 0x1063a6700, {{34.0, 397.3}, {334.0, 153.0}}
+                                        Other, 0x1063a6820, {{34.0, 397.3}, {331.0, 128.0}}
+                                          Image, 0x1063a6940, {{34.0, 410.0}, {40.0, 22.3}}, label: 'Nick Jr.'
+                                          StaticText, 0x1063a7be0, {{34.0, 410.0}, {41.3, 37.5}}, label: 'Nick Jr.'
+                                          Button, 0x1063a7d00, {{130.0, 397.3}, {26.7, 62.0}}, label: 'Nick Jr.: PAW Patrol, 3:45 - 4:15 PM'
+                                          Button, 0x1063a7e20, {{159.7, 397.3}, {116.0, 62.0}}, label: 'Nick Jr.: Evening News, 4:15 - 5:15 PM'
+                                            StaticText, 0x1063a7f40, {{165.8, 413.0}, {82.3, 14.3}}, label: 'Evening News'
+                                            StaticText, 0x1063a8060, {{165.8, 429.3}, {82.3, 14.3}}, label: '4:15 - 5:15 PM'
+                                          Button, 0x1063a8180, {{278.7, 397.3}, {56.7, 62.0}}, label: 'Nick Jr.: Late Movie, 5:15 - 5:45 PM'
+                                          Button, 0x1063a82a0, {{338.3, 397.3}, {26.7, 62.0}}, label: 'Nick Jr.: Overnight, 5:45 - 6:45 PM'
+                                          Image, 0x1063a83c0, {{34.0, 476.0}, {40.0, 22.3}}, label: 'Disney Channel'
+                                          StaticText, 0x1063a84e0, {{34.0, 476.0}, {84.7, 37.5}}, label: 'Disney Channel'
+                                          Button, 0x1063a8600, {{130.0, 463.3}, {86.3, 62.0}}, label: 'Disney Channel: Bluey, 3:45 - 4:45 PM'
+                                          Button, 0x1063a8720, {{219.3, 463.3}, {56.3, 62.0}}, label: 'Disney Channel: Evening News, 4:45 - 5:15 PM'
+                                          Button, 0x1063a8840, {{278.7, 463.3}, {86.3, 62.0}}, label: 'Disney Channel: Late Movie, 5:15 - 6:15 PM'
+                                      Other, 0x106386ba0, {{34.0, 397.3}, {334.0, 477.0}}
+                                        Other, 0x106386cc0, {{34.0, 726.2}, {334.0, 148.1}}
+                                      Other, 0x106386de0, {{34.0, 397.3}, {334.0, 477.0}}
+                                      Other, 0x106386f00, {{335.0, 397.3}, {30.0, 401.8}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                        Other, 0x1063e6d90, {{362.0, 400.3}, {3.0, 170.3}}
+                                      Other, 0x1063e6eb0, {{335.0, 397.3}, {30.0, 401.8}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                        Other, 0x1063e6fd0, {{362.0, 400.3}, {3.0, 170.3}}
+                            Other, 0x1063e70f0, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x1063e7210, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1063e7330, {{0.0, 791.0}, {402.0, 83.0}}
+                  Other, 0x1063e7450, {{0.0, 0.0}, {402.0, 874.0}}
+                    TabBar, 0x1063e7570, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                      Other, 0x1063e7690, {{21.0, 791.0}, {360.0, 62.0}}
+                        Other, 0x1063e77b0, {{21.0, 791.0}, {74.0, 54.0}}
+                        Other, 0x1063e78d0, {{21.0, 791.0}, {360.0, 62.0}}
+                          Button, 0x1063e79f0, {{25.0, 795.0}, {74.0, 54.0}}, label: 'Home'
+                            Image, 0x1063e7b10, {{45.0, 801.0}, {33.3, 28.0}}, identifier: 'house.fill', label: 'home'
+                          Button, 0x1063e7c30, {{91.4, 795.0}, {74.0, 54.0}}, label: 'Live', Selected
+                            Image, 0x1063e7d50, {{111.4, 802.7}, {33.7, 24.7}}, identifier: 'dot.radiowaves.left.and.right', label: 'radio'
+                          Button, 0x1063e7e70, {{157.8, 795.0}, {74.0, 54.0}}, label: 'Library'
+                            Image, 0x1063e7f90, {{177.8, 800.0}, {33.3, 29.3}}, identifier: 'books.vertical.fill', label: 'Bookshelf'
+                          Button, 0x1063e80b0, {{224.2, 795.0}, {74.0, 54.0}}, label: 'Sports'
+                            Image, 0x1063e81d0, {{243.2, 802.3}, {36.3, 25.0}}, identifier: 'sportscourt.fill', label: 'sportscourt.fill'
+                          Button, 0x1063e82f0, {{290.7, 795.0}, {86.3, 54.0}}, label: 'Downloads'
+                            Image, 0x1063e8410, {{320.7, 801.3}, {27.3, 27.3}}, identifier: 'arrow.down.circle.fill', label: 'Arrow Down Circle'
+                        Other, 0x1063e8530, {{91.4, 795.0}, {74.0, 54.0}}
+                          Other, 0x1063e8650, {{91.4, 795.0}, {74.0, 54.0}}
+                            Other, 0x1063e8770, {{91.4, 795.0}, {74.0, 54.0}}
+                            Other, 0x1063e8890, {{91.4, 795.0}, {74.0, 54.0}}
+                              Other, 0x1063e89b0, {{91.4, 795.0}, {74.0, 54.0}}
+                                Other, 0x1063e8ad0, {{91.4, 795.0}, {74.0, 54.0}}
+                                  Other, 0x1063e8bf0, {{91.4, 795.0}, {74.0, 54.0}}
+                                Other, 0x1063e8d10, {{91.4, 795.0}, {74.0, 54.0}}
+                              Other, 0x1063e8e30, {{91.4, 795.0}, {74.0, 54.0}}
+                  Other, 0x1063e8f50, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x1063e9070, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x1063e9190, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x1063e92b0, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x1063e93d0, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x1063e94f0, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x1063e9610, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x1063e9730, {{0.0, 791.0}, {402.0, 83.0}}
+Path to element:
+ →Application, 0x1063a02b0, pid: 29288, label: 'Afterglow'
+Query chain:
+ →Find: Target Application 'com.lasmith1689.slot03'
+  Output: {
+    Application, 0x10b51c470, pid: 29288, label: 'Afterglow'
+  }
+)

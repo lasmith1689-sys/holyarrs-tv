@@ -1,0 +1,100 @@
+Optional(Attributes: Application, 0x10b447970, pid: 29101, label: 'Afterglow'
+Element subtree:
+ →Application, 0x10b447970, pid: 29101, label: 'Afterglow'
+    Window (Main), 0x10b445a70, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10b4466d0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10b445650, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x10b4462b0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10b447d70, {{0.0, 0.0}, {402.0, 874.0}}
+              Image, 0x10b445e90, {{82.0, -71.0}, {320.0, 269.0}}, label: 'Rays'
+              Other, 0x10b446f10, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10b446af0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10b447330, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x10b444e10, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x10b445230, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x10b4449f0, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x10b4443b0, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x10b44e130, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x10b44e250, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x10b44e370, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x10b44e490, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Image, 0x10b44e5b0, {{82.0, -71.0}, {320.0, 269.0}}, label: 'Rays'
+                                    SegmentedControl, 0x10b44e6d0, {{16.0, 62.0}, {370.0, 31.0}}
+                                      Button, 0x10b44e7f0, {{16.0, 62.0}, {185.0, 32.0}}, label: 'Movies'
+                                      Button, 0x10b44e910, {{201.0, 62.0}, {185.0, 32.0}}, label: 'TV Shows', Selected
+                                    ScrollView, 0x10b44ea30, {{0.0, 101.0}, {402.0, 773.0}}
+                                      Other, 0x10b44eb50, {{0.0, 101.0}, {402.0, 676.0}}
+                                        StaticText, 0x10b44ec70, {{34.0, 118.0}, {163.0, 42.0}}, label: 'TV Shows'
+                                        StaticText, 0x10b44ed90, {{34.0, 163.0}, {83.7, 15.7}}, label: '1 downloaded'
+                                        Button, 0x10b44eeb0, {{34.0, 212.7}, {64.0, 27.0}}, label: 'A to Z', Selected
+                                        Button, 0x10b44efd0, {{106.0, 212.7}, {74.7, 27.0}}, label: 'Newest'
+                                        StaticText, 0x10b44f0f0, {{34.0, 258.7}, {141.0, 23.0}}, label: 'Recently added'
+                                        ScrollView, 0x10b44f210, {{0.0, 289.7}, {402.0, 221.7}}
+                                          Other, 0x10b44f330, {{0.0, 289.7}, {173.0, 221.7}}
+                                            Other, 0x10b44f450, {{33.5, 302.2}, {106.0, 196.0}}
+                                              Button, 0x10b44f570, {{33.5, 302.2}, {106.0, 196.0}}, label: 'Breaking Bad, 2008'
+                                                StaticText, 0x10b44f690, {{54.0, 355.5}, {65.0, 33.7}}, label: 'Breaking Bad'
+                                                StaticText, 0x10b44f7b0, {{71.3, 393.2}, {30.3, 14.3}}, label: '2008'
+                                                Image, 0x10b44f8d0, {{34.0, 302.7}, {105.0, 157.7}}
+                                                StaticText, 0x10b44f9f0, {{48.3, 309.7}, {81.7, 14.3}}, label: 'IN LIBRARY'
+                                                StaticText, 0x10b44fb10, {{34.0, 466.2}, {83.7, 15.7}}, label: 'Breaking Bad'
+                                                StaticText, 0x10b44fc30, {{34.0, 483.8}, {30.3, 14.3}}, label: '2008'
+                                        StaticText, 0x10b44fd50, {{34.0, 530.2}, {112.3, 24.0}}, label: 'All tv shows'
+                                        Other, 0x10b44fe70, {{59.8, 563.8}, {106.0, 195.8}}
+                                          Button, 0x10b44ff90, {{59.8, 563.8}, {106.0, 195.8}}, label: 'Breaking Bad, 2008'
+                                            StaticText, 0x10b4500b0, {{80.3, 617.0}, {65.0, 33.7}}, label: 'Breaking Bad'
+                                            StaticText, 0x10b4501d0, {{97.7, 654.7}, {30.3, 14.3}}, label: '2008'
+                                            Image, 0x10b4502f0, {{60.3, 564.3}, {105.0, 157.3}}
+                                            StaticText, 0x10b450410, {{74.7, 571.3}, {81.7, 14.3}}, label: 'IN LIBRARY'
+                                            StaticText, 0x10b450530, {{60.2, 727.7}, {83.7, 15.7}}, label: 'Breaking Bad'
+                                            StaticText, 0x10b450650, {{60.2, 745.3}, {30.3, 14.3}}, label: '2008'
+                                      Other, 0x10b450770, {{0.0, 101.0}, {402.0, 773.0}}
+                                        Other, 0x10b450890, {{0.0, 726.2}, {402.0, 147.8}}
+                                      Other, 0x10b4509b0, {{0.0, 101.0}, {402.0, 773.0}}
+                                      Other, 0x10b450ad0, {{369.0, 129.0}, {30.0, 662.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                        Other, 0x10b450bf0, {{396.0, 486.0}, {3.0, 248.0}}
+                                      Other, 0x10b450d10, {{369.0, 129.0}, {30.0, 662.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                        Other, 0x10b450e30, {{396.0, 486.0}, {3.0, 248.0}}
+                            Other, 0x10b450f50, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x10b451070, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10b451190, {{0.0, 791.0}, {402.0, 83.0}}
+                  Other, 0x10b4512b0, {{0.0, 0.0}, {402.0, 874.0}}
+                    TabBar, 0x10b4513d0, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                      Other, 0x10b4514f0, {{21.0, 791.0}, {360.0, 62.0}}
+                        Other, 0x10b451610, {{21.0, 791.0}, {74.0, 54.0}}
+                        Other, 0x106397660, {{21.0, 791.0}, {360.0, 62.0}}
+                          Button, 0x10b451730, {{25.0, 795.0}, {74.0, 54.0}}, label: 'Home'
+                            Image, 0x10b451850, {{45.0, 801.0}, {33.3, 28.0}}, identifier: 'house.fill', label: 'home'
+                          Button, 0x10b451970, {{91.4, 795.0}, {74.0, 54.0}}, label: 'Live'
+                            Image, 0x10b451a90, {{111.4, 802.7}, {33.7, 24.7}}, identifier: 'dot.radiowaves.left.and.right', label: 'radio'
+                          Button, 0x10b451bb0, {{157.8, 795.0}, {74.0, 54.0}}, label: 'Library', Selected
+                            Image, 0x10b451cd0, {{177.8, 800.0}, {33.3, 29.3}}, identifier: 'books.vertical.fill', label: 'Bookshelf'
+                          Button, 0x10b451df0, {{224.2, 795.0}, {74.0, 54.0}}, label: 'Sports'
+                            Image, 0x10b451f10, {{243.2, 802.3}, {36.3, 25.0}}, identifier: 'sportscourt.fill', label: 'sportscourt.fill'
+                          Button, 0x10b452030, {{290.7, 795.0}, {86.3, 54.0}}, label: 'Downloads'
+                            Image, 0x10b452150, {{320.7, 801.3}, {27.3, 27.3}}, identifier: 'arrow.down.circle.fill', label: 'Arrow Down Circle'
+                        Other, 0x10b452270, {{157.8, 795.0}, {74.0, 54.0}}
+                          Other, 0x10b452390, {{157.8, 795.0}, {74.0, 54.0}}
+                            Other, 0x10b4524b0, {{157.8, 795.0}, {74.0, 54.0}}
+                            Other, 0x10b4525d0, {{157.8, 795.0}, {74.0, 54.0}}
+                              Other, 0x10b4526f0, {{157.8, 795.0}, {74.0, 54.0}}
+                                Other, 0x10b452810, {{157.8, 795.0}, {74.0, 54.0}}
+                                  Other, 0x10b452930, {{157.8, 795.0}, {74.0, 54.0}}
+                                Other, 0x10b452a50, {{157.8, 795.0}, {74.0, 54.0}}
+                              Other, 0x10b452b70, {{157.8, 795.0}, {74.0, 54.0}}
+                  Other, 0x10b452c90, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x10b452db0, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x10b452ed0, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x10b452ff0, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x10b453110, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x10b453230, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x10b453350, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x10b453470, {{0.0, 791.0}, {402.0, 83.0}}
+Path to element:
+ →Application, 0x10b447970, pid: 29101, label: 'Afterglow'
+Query chain:
+ →Find: Target Application 'com.lasmith1689.slot03'
+  Output: {
+    Application, 0x10b44d690, pid: 29101, label: 'Afterglow'
+  }
+)

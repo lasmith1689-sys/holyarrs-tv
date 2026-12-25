@@ -1,0 +1,134 @@
+Optional(Attributes: Application, 0x1196742c0, pid: 49517, label: 'Afterglow'
+Element subtree:
+ →Application, 0x1196742c0, pid: 49517, label: 'Afterglow'
+    Window (Main), 0x119678430, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x11967a030, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x11967a150, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x119679d90, {{-402.0, -874.0}, {1206.0, 2622.0}}
+          Other, 0x119679eb0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x11967a270, {{0.0, 0.0}, {402.0, 874.0}}
+              Image, 0x11967a390, {{82.0, -71.0}, {320.0, 269.0}}, label: 'Rays'
+              Other, 0x11967a4b0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x11967a5d0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x11967a6f0, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x11967a810, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x11967a930, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x11967aa50, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x1195e7e90, {{0.0, 0.0}, {402.0, 874.0}}
+                            NavigationBar, 0x1195e7a70, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI29PresentationHosting'
+                              Button, 0x1195e56b0, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
+                            Other, 0x1195e7650, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x1195e7230, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x1195e4c30, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x1195ea990, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Image, 0x1195eaab0, {{-576.0, 0.0}, {1554.0, 874.0}}
+                                    ScrollView, 0x1195eabd0, {{7.0, 0.0}, {388.0, 874.0}}
+                                      Other, 0x1195eacf0, {{7.0, 0.0}, {388.0, 874.0}}
+                                        Other, 0x1195eae10, {{7.0, 0.0}, {388.0, 170.8}}
+                                        Other, 0x1195eaf30, {{7.0, 726.2}, {388.0, 147.8}}
+                                      Other, 0x1195e9580, {{7.0, 0.0}, {388.0, 874.0}}
+                                      Other, 0x1195e96a0, {{7.0, 116.0}, {388.0, 661.0}}
+                                        StaticText, 0x1195e97c0, {{80.3, 267.5}, {89.3, 17.0}}, label: 'The Odyssey'
+                                        StaticText, 0x1195e98e0, {{41.0, 427.0}, {211.7, 42.0}}, label: 'The Odyssey'
+                                        StaticText, 0x1195e9a00, {{41.0, 479.0}, {291.0, 17.0}}, label: '2026  ·  2h 52m  ·  Adventure, Drama  ·  ★ 7.1'
+                                        Button, 0x1195e9b20, {{41.0, 506.0}, {73.3, 18.3}}, label: 'IMDb rating 8.7, opens IMDb'
+                                        StaticText, 0x1195eb320, {{41.0, 534.3}, {320.0, 33.7}}, label: 'Odysseus makes the long journey home after the Trojan War.'
+                                        StaticText, 0x1195eb440, {{41.0, 578.0}, {146.7, 14.3}}, label: 'Matt Damon, Tom Holland'
+                                        Button, 0x1195eb560, {{41.0, 602.3}, {174.3, 34.3}}, label: 'Resume · 45m in'
+                                          Image, 0x1195eb680, {{55.0, 612.7}, {12.7, 14.0}}, identifier: 'play.fill', label: 'Play'
+                                          StaticText, 0x1195eb7a0, {{41.0, 602.3}, {174.3, 34.3}}, label: 'Resume · 45m in'
+                                        Button, 0x1195eb8c0, {{41.0, 649.7}, {102.3, 20.3}}, label: 'Start over'
+                                          Image, 0x1195eb9e0, {{43.0, 653.3}, {15.7, 13.0}}, identifier: 'backward.end.fill', label: 'Go To End'
+                                          StaticText, 0x1195ebb00, {{41.0, 649.7}, {102.3, 20.3}}, label: 'Start over'
+                                        Button, 0x1195ebc20, {{41.0, 683.0}, {68.0, 21.3}}, label: 'Cast'
+                                          Image, 0x1195ebd40, {{43.0, 685.0}, {26.3, 18.3}}, identifier: 'tv.badge.wifi', label: 'tv.badge.wifi'
+                                          StaticText, 0x1195ebe60, {{41.0, 683.0}, {68.0, 21.3}}, label: 'Cast'
+                                        StaticText, 0x1195ebf80, {{41.0, 714.3}, {312.3, 28.7}}, label: 'Plays through your PC. Your plan plays one stream at a time, so this stops live TV on any other screen.'
+                                      Other, 0x1195ec0a0, {{362.0, 116.0}, {30.0, 675.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                        Other, 0x1195ec1c0, {{389.0, 133.0}, {3.0, 655.0}}
+                                      Other, 0x1195ec2e0, {{362.0, 116.0}, {30.0, 675.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                        Other, 0x1195ec400, {{389.0, 133.0}, {3.0, 655.0}}
+                            Other, 0x1195ec520, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x1195ec640, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1195ec760, {{0.0, 791.0}, {402.0, 83.0}}
+                  Other, 0x1195ec880, {{0.0, 0.0}, {402.0, 874.0}}
+                    TabBar, 0x1195ec9a0, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                      Other, 0x1195ecac0, {{21.0, 791.0}, {360.0, 62.0}}
+                        Other, 0x1195ecbe0, {{21.0, 791.0}, {74.0, 54.0}}
+                        Other, 0x1195ecd00, {{21.0, 791.0}, {360.0, 62.0}}
+                          Button, 0x1195ece20, {{25.0, 795.0}, {74.0, 54.0}}, label: 'Home'
+                            Image, 0x1195ecf40, {{45.0, 801.0}, {33.3, 28.0}}, identifier: 'house.fill', label: 'home'
+                          Button, 0x1195ed060, {{91.4, 795.0}, {74.0, 54.0}}, label: 'Live', Selected
+                            Image, 0x1195ed180, {{111.4, 802.7}, {33.7, 24.7}}, identifier: 'dot.radiowaves.left.and.right', label: 'radio'
+                          Button, 0x1195ed2a0, {{157.8, 795.0}, {74.0, 54.0}}, label: 'Library'
+                            Image, 0x1195ed3c0, {{177.8, 800.0}, {33.3, 29.3}}, identifier: 'books.vertical.fill', label: 'Bookshelf'
+                          Button, 0x1195ed4e0, {{224.2, 795.0}, {74.0, 54.0}}, label: 'Sports'
+                            Image, 0x1195ed600, {{243.2, 802.3}, {36.3, 25.0}}, identifier: 'sportscourt.fill', label: 'sportscourt.fill'
+                          Button, 0x1195ed720, {{290.7, 795.0}, {86.3, 54.0}}, label: 'Downloads'
+                            Image, 0x1195ed840, {{320.7, 801.3}, {27.3, 27.3}}, identifier: 'arrow.down.circle.fill', label: 'Arrow Down Circle'
+                        Other, 0x1195ed960, {{91.4, 795.0}, {74.0, 54.0}}
+                          Other, 0x1195eda80, {{91.4, 795.0}, {74.0, 54.0}}
+                            Other, 0x1195edba0, {{91.4, 795.0}, {74.0, 54.0}}
+                            Other, 0x1195edcc0, {{91.4, 795.0}, {74.0, 54.0}}
+                              Other, 0x1195edde0, {{91.4, 795.0}, {74.0, 54.0}}
+                                Other, 0x1195edf00, {{91.4, 795.0}, {74.0, 54.0}}
+                                  Other, 0x1195ee020, {{91.4, 795.0}, {74.0, 54.0}}
+                                Other, 0x1195ee140, {{91.4, 795.0}, {74.0, 54.0}}
+                              Other, 0x1195ee260, {{91.4, 795.0}, {74.0, 54.0}}
+                  Other, 0x1195ee380, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x1195ee4a0, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x1195ee5c0, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x1195ee6e0, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x1195ee800, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x1195ee920, {{0.0, 791.0}, {402.0, 83.0}}
+      Other, 0x1195eea40, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1195eeb60, {{-402.0, -874.0}, {1206.0, 2622.0}}
+        Other, 0x1195eec80, {{0.0, 62.0}, {402.0, 812.0}}
+          Other, 0x1195eeda0, {{0.0, 62.0}, {402.0, 812.0}}
+            Other, 0x1195eeec0, {{0.0, 62.0}, {402.0, 812.0}}
+              Other, 0x1195eefe0, {{0.0, 62.0}, {402.0, 812.0}}
+                Other, 0x1195ef100, {{0.0, 62.0}, {402.0, 812.0}}
+                  Other, 0x1195ef220, {{0.0, 62.0}, {402.0, 812.0}}
+                    NavigationBar, 0x1195ef340, {{0.0, 78.0}, {402.0, 106.0}}, identifier: 'Cast'
+                      Other, 0x1195ef460, {{20.0, 82.0}, {64.3, 36.0}}, label: 'Done'
+                        Other, 0x1195ef580, {{20.0, 82.0}, {64.3, 36.0}}
+                          Button, 0x1195ef6a0, {{20.0, 82.0}, {64.3, 36.0}}, label: 'Done'
+                      StaticText, 0x1195ef7c0, {{16.0, 135.7}, {74.0, 40.7}}, label: 'Cast'
+                    Other, 0x1195ef8e0, {{0.0, 62.0}, {402.0, 812.0}}
+                      Other, 0x1195efa00, {{0.0, 62.0}, {402.0, 812.0}}
+                        Other, 0x1195efb20, {{0.0, 62.0}, {402.0, 812.0}}
+                          Other, 0x1195efc40, {{0.0, 62.0}, {402.0, 812.0}}
+                            CollectionView, 0x1195efd60, {{0.0, 62.0}, {402.0, 812.0}}
+                              Other, 0x1195efe80, {{-16.0, -1440.0}, {434.0, 3372.0}}
+                              Other, 0x1195effa0, {{0.0, 62.0}, {402.0, 812.0}}
+                              Other, 0x1195f00c0, {{0.0, 62.0}, {402.0, 812.0}}
+                              Cell, 0x1195f01e0, {{16.0, 184.0}, {370.0, 52.0}}
+                                Other, 0x1195f0300, {{16.0, 184.0}, {370.0, 52.0}}
+                                  Other, 0x11967ab70, {{16.0, 184.0}, {370.0, 52.0}}
+                                Other, 0x11967ac90, {{16.0, 184.0}, {370.0, 52.0}}
+                                  Other, 0x11967adb0, {{16.0, 184.0}, {370.0, 52.0}}
+                                    Other, 0x11967aed0, {{16.0, 184.0}, {370.0, 52.0}}
+                                      Image, 0x11967aff0, {{33.3, 199.3}, {21.7, 21.7}}, identifier: 'checkmark.circle.fill', label: 'Selected', Selected
+                                      StaticText, 0x11967b110, {{16.0, 184.0}, {370.0, 52.0}}, label: 'Playing on Patio TV'
+                              Cell, 0x11967b230, {{16.0, 236.0}, {370.0, 52.0}}
+                                Other, 0x11967b350, {{16.0, 236.0}, {370.0, 52.0}}
+                                  Other, 0x11967b470, {{16.0, 236.0}, {370.0, 52.0}}
+                                Other, 0x11967b590, {{16.0, 236.0}, {370.0, 52.0}}
+                                  Other, 0x11967b6b0, {{16.0, 236.0}, {370.0, 52.0}}
+                                    Other, 0x11967b7d0, {{16.0, 236.0}, {370.0, 52.0}}
+                                      Button, 0x11967b8f0, {{16.0, 236.0}, {370.0, 52.0}}, label: 'Stop on Patio TV'
+                              Other, 0x11967ba10, {{72.0, 235.0}, {298.0, 1.0}}
+                              Other, 0x11967bb30, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                Other, 0x11967bc50, {{396.0, 532.7}, {3.0, 276.3}}
+                              Other, 0x11967bd70, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                Other, 0x11967be90, {{396.0, 532.7}, {3.0, 276.3}}
+                    Other, 0x11967bfb0, {{0.0, 62.0}, {402.0, 812.0}}
+                      Other, 0x11967c0d0, {{0.0, 62.0}, {402.0, 812.0}}
+Path to element:
+ →Application, 0x1196742c0, pid: 49517, label: 'Afterglow'
+Query chain:
+ →Find: Target Application 'com.lasmith1689.slot03'
+  Output: {
+    Application, 0x119653320, pid: 49517, label: 'Afterglow'
+  }
+)

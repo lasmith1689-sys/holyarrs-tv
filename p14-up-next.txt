@@ -1,0 +1,265 @@
+Optional(Attributes: Application, 0x118627e50, pid: 40557, label: 'Afterglow'
+Element subtree:
+ →Application, 0x118627e50, pid: 40557, label: 'Afterglow'
+    Window (Main), 0x118623c90, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x118629830, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x118629950, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x118629590, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1186296b0, {{0.0, 0.0}, {402.0, 874.0}}
+              Image, 0x118629a70, {{82.0, -71.0}, {320.0, 269.0}}, label: 'Rays'
+              Other, 0x118629b90, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x118629cb0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x118629dd0, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x118629ef0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x11862a010, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x11862a130, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x11862a250, {{0.0, 0.0}, {402.0, 874.0}}
+                            NavigationBar, 0x11862a370, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI29PresentationHosting'
+                              Button, 0x11862a490, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
+                            Other, 0x11862a5b0, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x11862a6d0, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x11862a7f0, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x11862a910, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Image, 0x11862aa30, {{-576.0, 0.0}, {1554.0, 874.0}}
+                                    ScrollView, 0x11862ab50, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x11862ac70, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x11862ad90, {{0.0, 0.0}, {402.0, 170.8}}
+                                        Other, 0x11862aeb0, {{0.0, 726.2}, {402.0, 147.8}}
+                                      Other, 0x11862afd0, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x11862b0f0, {{0.0, 726.2}, {402.0, 147.8}}
+                                          Image, 0x11862b210, {{-120.0, 731.0}, {642.0, 286.0}}, identifier: 'AdditionalDimmingOverlay'
+                                          Other, 0x11862b330, {{0.0, 726.2}, {402.0, 147.8}}
+                                            Other, 0x11862b450, {{0.0, 726.2}, {402.0, 147.8}}
+                                          Other, 0x11862b570, {{0.0, 726.2}, {402.0, 147.8}}
+                                            Other, 0x11862b690, {{0.0, 726.2}, {402.0, 147.8}}
+                                            Other, 0x11862b7b0, {{0.0, 726.2}, {402.0, 147.8}}
+                                      Other, 0x11862b8d0, {{0.0, 116.0}, {402.0, 1196.0}}
+                                        StaticText, 0x11862b9f0, {{126.0, 279.0}, {160.7, 31.3}}, label: 'Breaking Bad'
+                                        StaticText, 0x11862bb10, {{31.5, 325.0}, {65.0, 33.7}}, label: 'Breaking Bad'
+                                        StaticText, 0x11862bc30, {{126.0, 319.0}, {34.7, 17.0}}, label: '2008'
+                                        StaticText, 0x11862bd50, {{170.7, 319.0}, {31.3, 17.0}}, label: 'AMC'
+                                        Button, 0x11862be70, {{212.0, 318.3}, {73.3, 18.3}}, label: 'IMDb rating 8.7, opens IMDb'
+                                        StaticText, 0x11862bf90, {{127.0, 344.7}, {114.3, 15.7}}, label: '4 of 5 seasons'
+                                        StaticText, 0x11862c0b0, {{48.8, 362.7}, {30.3, 14.3}}, label: '2008'
+                                        Button, 0x11862c1d0, {{16.0, 437.0}, {281.7, 34.3}}, label: 'Resume S5 E3 from 20:00'
+                                          Image, 0x11862c2f0, {{43.0, 446.7}, {13.3, 15.0}}, identifier: 'play.fill', label: 'Play'
+                                          StaticText, 0x11862c410, {{16.0, 437.0}, {281.7, 34.3}}, label: 'Resume S5 E3 from 20:00'
+                                        Button, 0x11862c530, {{16.0, 484.3}, {97.3, 18.0}}, label: 'Download'
+                                          Button, 0x11862c650, {{16.0, 484.3}, {97.3, 18.0}}
+                                            Image, 0x11862c770, {{17.3, 485.7}, {15.3, 15.3}}, identifier: 'arrow.down.circle', label: 'Arrow Down Circle'
+                                            StaticText, 0x11862c890, {{17.3, 484.3}, {96.0, 18.0}}, label: 'Download'
+                                        StaticText, 0x11862c9b0, {{16.0, 506.4}, {253.7, 14.3}}, label: 'Choose a quality to save for offline playback.'
+                                        Button, 0x11862cad0, {{16.0, 533.7}, {182.3, 18.7}}, label: 'Ask for more seasons'
+                                          Image, 0x11862cbf0, {{18.0, 535.0}, {16.3, 16.0}}, identifier: 'plus.square.on.square', label: 'Duplicate'
+                                          StaticText, 0x11862cd10, {{16.0, 533.7}, {182.3, 18.7}}, label: 'Ask for more seasons'
+                                        Button, 0x11862ce30, {{16.0, 565.3}, {71.7, 18.3}}, label: 'Follow'
+                                          Image, 0x11862cf50, {{17.3, 566.7}, {14.7, 15.7}}, identifier: 'bell', label: 'Notifications'
+                                          StaticText, 0x11862d070, {{16.0, 565.3}, {71.7, 18.3}}, label: 'Follow'
+                                        StaticText, 0x11862d190, {{16.0, 597.7}, {279.3, 17.0}}, label: 'A chemistry teacher turns to making drugs.'
+                                        StaticText, 0x11862d2b0, {{16.0, 628.7}, {81.0, 14.3}}, label: 'Drama · Crime'
+                                        StaticText, 0x11862d3d0, {{34.0, 682.0}, {77.0, 23.0}}, label: 'Seasons'
+                                        ScrollView, 0x11862d4f0, {{0.0, 713.0}, {402.0, 95.7}}
+                                          Other, 0x11862d610, {{-431.7, 713.0}, {850.0, 95.7}}
+                                            Other, 0x11862d730, {{-397.7, 726.0}, {782.0, 69.7}}
+                                              Button, 0x11862d850, {{-397.7, 726.0}, {146.0, 69.7}}, label: 'Season 1, 13 episodes · all in library'
+                                                StaticText, 0x11862d970, {{-387.7, 736.0}, {65.0, 18.0}}, label: 'Season 1'
+                                                StaticText, 0x11862da90, {{-387.7, 757.0}, {94.0, 28.7}}, label: '13 episodes · all in library'
+                                              Button, 0x11862dbb0, {{-238.7, 726.0}, {146.0, 69.7}}, label: 'Season 2, 13 episodes · all in library'
+                                                StaticText, 0x11862dcd0, {{-228.7, 736.0}, {67.0, 18.0}}, label: 'Season 2'
+                                                StaticText, 0x11862ddf0, {{-228.7, 757.0}, {94.0, 28.7}}, label: '13 episodes · all in library'
+                                              Button, 0x11862df10, {{-79.7, 726.0}, {146.0, 69.7}}, label: 'Season 3, 13 episodes · all in library'
+                                                StaticText, 0x11862e030, {{-69.7, 736.0}, {67.3, 18.0}}, label: 'Season 3'
+                                                StaticText, 0x11862e150, {{-69.7, 757.0}, {94.0, 28.7}}, label: '13 episodes · all in library'
+                                              Button, 0x11862e270, {{79.3, 726.0}, {146.0, 69.7}}, label: 'Season 4, 13 episodes · all in library'
+                                                StaticText, 0x11862e390, {{89.3, 736.0}, {67.7, 18.0}}, label: 'Season 4'
+                                                StaticText, 0x11862e4b0, {{89.3, 757.0}, {94.0, 28.7}}, label: '13 episodes · all in library'
+                                              Button, 0x11862e5d0, {{238.3, 726.0}, {146.0, 69.7}}, label: 'Season 5, 13 episodes · 8 in library'
+                                                StaticText, 0x11862e6f0, {{248.3, 736.0}, {67.3, 18.0}}, label: 'Season 5'
+                                                StaticText, 0x11862e810, {{248.3, 757.0}, {89.0, 28.7}}, label: '13 episodes · 8 in library'
+                                        StaticText, 0x11862e930, {{34.0, 833.7}, {129.0, 23.0}}, label: 'Cast and crew'
+                                        ScrollView, 0x11862ea50, {{0.0, 864.7}, {402.0, 140.7}}
+                                          Other, 0x11862eb70, {{0.0, 864.7}, {253.0, 140.7}}
+                                            Other, 0x11862ec90, {{35.0, 858.7}, {183.3, 133.7}}
+                                              Button, 0x11862edb0, {{35.0, 858.7}, {82.0, 133.7}}, label: 'Keanu Reeves, Neo'
+                                                StaticText, 0x11862eed0, {{71.0, 907.2}, {10.0, 17.0}}, label: 'K'
+                                                Image, 0x11862eff0, {{38.0, 858.7}, {76.0, 114.0}}
+                                                StaticText, 0x11862f110, {{35.0, 958.7}, {82.0, 14.3}}, label: 'Keanu Reeves'
+                                                StaticText, 0x11862f230, {{64.5, 978.0}, {23.0, 14.3}}, label: 'Neo'
+                                              Button, 0x11862f350, {{135.7, 858.7}, {82.7, 133.7}}, label: 'Carrie-Anne Moss, Trinity'
+                                                StaticText, 0x11862f470, {{171.8, 907.2}, {10.3, 17.0}}, label: 'C'
+                                                Image, 0x11862f590, {{139.0, 858.7}, {76.0, 114.0}}
+                                                StaticText, 0x11862f6b0, {{135.7, 958.7}, {82.7, 14.3}}, label: 'Carrie-Anne Moss'
+                                                StaticText, 0x11862f7d0, {{159.3, 978.0}, {35.3, 14.3}}, label: 'Trinity'
+                                        StaticText, 0x11862f8f0, {{34.0, 1030.4}, {120.3, 23.0}}, label: 'More like this'
+                                        ScrollView, 0x11862fa10, {{0.0, 1061.3}, {402.0, 221.7}}
+                                          Other, 0x11862fb30, {{0.0, 1061.3}, {669.0, 221.7}}
+                                            Other, 0x11862fc50, {{33.5, 1073.8}, {602.0, 196.0}}
+                                              Button, 0x11862fd70, {{33.5, 1073.8}, {106.0, 196.0}}, label: 'The Last of Us, 2023'
+                                                StaticText, 0x11862fe90, {{55.2, 1127.2}, {62.7, 33.7}}, label: 'The Last of Us'
+                                                StaticText, 0x11862ffb0, {{71.7, 1164.8}, {29.7, 14.3}}, label: '2023'
+                                                Image, 0x1186300d0, {{34.0, 1074.3}, {105.0, 157.7}}
+                                                StaticText, 0x1186301f0, {{34.0, 1237.8}, {91.0, 15.7}}, label: 'The Last of Us'
+                                                StaticText, 0x118630310, {{34.0, 1255.5}, {29.7, 14.3}}, label: '2023'
+                                              Button, 0x118630430, {{157.5, 1073.8}, {106.0, 196.0}}, label: 'House of the Dragon, 2022'
+                                                StaticText, 0x118630550, {{172.3, 1127.2}, {76.3, 33.7}}, label: 'House of the Dragon'
+                                                StaticText, 0x118630670, {{195.8, 1164.8}, {29.3, 14.3}}, label: '2022'
+                                                Image, 0x118630790, {{158.0, 1074.3}, {105.0, 157.7}}
+                                                StaticText, 0x1186308b0, {{158.0, 1237.8}, {92.3, 15.7}}, label: 'House of the Dragon'
+                                                StaticText, 0x1186309d0, {{158.0, 1255.5}, {29.3, 14.3}}, label: '2022'
+                                              Button, 0x118630af0, {{281.5, 1073.8}, {106.0, 196.0}}, label: 'Game of Thrones, 2011'
+                                                StaticText, 0x118630c10, {{304.0, 1127.2}, {61.0, 33.7}}, label: 'Game of Thrones'
+                                                StaticText, 0x118630d30, {{321.5, 1164.8}, {26.0, 14.3}}, label: '2011'
+                                                Image, 0x118630e50, {{282.0, 1074.3}, {105.0, 157.7}}
+                                                StaticText, 0x118630f70, {{282.0, 1237.8}, {105.0, 15.7}}, label: 'Game of Thrones'
+                                                StaticText, 0x118631090, {{282.0, 1255.5}, {26.0, 14.3}}, label: '2011'
+                                              Button, 0x1186311b0, {{405.5, 1073.8}, {106.0, 196.0}}, label: 'Stranger Things, 2016'
+                                                StaticText, 0x1186312d0, {{426.3, 1127.2}, {64.3, 33.7}}, label: 'Stranger Things'
+                                                StaticText, 0x1186313f0, {{444.3, 1164.8}, {28.3, 14.3}}, label: '2016'
+                                                Image, 0x118631510, {{406.0, 1074.3}, {105.0, 157.7}}
+                                                StaticText, 0x118631630, {{406.0, 1237.8}, {101.7, 15.7}}, label: 'Stranger Things'
+                                                StaticText, 0x118631750, {{406.0, 1255.5}, {28.3, 14.3}}, label: '2016'
+                                              Button, 0x118631870, {{529.5, 1073.8}, {106.0, 196.0}}, label: 'Severance, 2022'
+                                                StaticText, 0x118631990, {{546.3, 1135.5}, {72.3, 17.0}}, label: 'Severance'
+                                                StaticText, 0x118631ab0, {{567.8, 1156.5}, {29.3, 14.3}}, label: '2022'
+                                                Image, 0x118631bd0, {{530.0, 1074.3}, {105.0, 157.7}}
+                                                StaticText, 0x118631cf0, {{530.0, 1237.8}, {66.3, 15.7}}, label: 'Severance'
+                                                StaticText, 0x118631e10, {{530.0, 1255.5}, {29.3, 14.3}}, label: '2022'
+                                      Other, 0x118631f30, {{369.0, 116.0}, {30.0, 675.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                                        Other, 0x118632050, {{396.0, 119.0}, {3.0, 461.3}}
+                                      Other, 0x118632170, {{369.0, 116.0}, {30.0, 675.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                                        Other, 0x118632290, {{396.0, 119.0}, {3.0, 461.3}}
+                            Other, 0x1186323b0, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x1186324d0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1186325f0, {{0.0, 791.0}, {402.0, 83.0}}
+                  Other, 0x118632710, {{0.0, 0.0}, {402.0, 874.0}}
+                    TabBar, 0x118632830, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                      Other, 0x118632950, {{21.0, 791.0}, {360.0, 62.0}}
+                        Other, 0x118632a70, {{21.0, 791.0}, {74.0, 54.0}}
+                        Other, 0x118632b90, {{21.0, 791.0}, {360.0, 62.0}}
+                          Button, 0x118632cb0, {{25.0, 795.0}, {74.0, 54.0}}, label: 'Home', Selected
+                            Image, 0x118632dd0, {{45.0, 801.0}, {33.3, 28.0}}, identifier: 'house.fill', label: 'home'
+                          Button, 0x118632ef0, {{91.4, 795.0}, {74.0, 54.0}}, label: 'Live'
+                            Image, 0x118633010, {{111.4, 802.7}, {33.7, 24.7}}, identifier: 'dot.radiowaves.left.and.right', label: 'radio'
+                          Button, 0x118633130, {{157.8, 795.0}, {74.0, 54.0}}, label: 'Library'
+                            Image, 0x118633250, {{177.8, 800.0}, {33.3, 29.3}}, identifier: 'books.vertical.fill', label: 'Bookshelf'
+                          Button, 0x118633370, {{224.2, 795.0}, {74.0, 54.0}}, label: 'Sports'
+                            Image, 0x118633490, {{243.2, 802.3}, {36.3, 25.0}}, identifier: 'sportscourt.fill', label: 'sportscourt.fill'
+                          Button, 0x1186335b0, {{290.7, 795.0}, {86.3, 54.0}}, label: 'Downloads'
+                            Image, 0x1186336d0, {{320.7, 801.3}, {27.3, 27.3}}, identifier: 'arrow.down.circle.fill', label: 'Arrow Down Circle'
+                        Other, 0x1186337f0, {{25.0, 795.0}, {74.0, 54.0}}
+                          Other, 0x118633910, {{25.0, 795.0}, {74.0, 54.0}}
+                            Other, 0x118633a30, {{25.0, 795.0}, {74.0, 54.0}}
+                            Other, 0x118633b50, {{25.0, 795.0}, {74.0, 54.0}}
+                              Other, 0x118633c70, {{25.0, 795.0}, {74.0, 54.0}}
+                                Other, 0x118633d90, {{25.0, 795.0}, {74.0, 54.0}}
+                                  Other, 0x118633eb0, {{25.0, 795.0}, {74.0, 54.0}}
+                                Other, 0x118633fd0, {{25.0, 795.0}, {74.0, 54.0}}
+                              Other, 0x1186340f0, {{25.0, 795.0}, {74.0, 54.0}}
+                  Other, 0x118634210, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x118634330, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x118634450, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x118634570, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x118634690, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x1186347b0, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x1186348d0, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x1186349f0, {{0.0, 791.0}, {402.0, 83.0}}
+      Other, 0x118634b10, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x118634c30, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x118634d50, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x118634e70, {{0.0, 0.0}, {402.0, 874.0}}
+              NavigationBar, 0x118634f90, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Breaking Bad'
+                StaticText, 0x1186350b0, {{148.0, 73.7}, {105.7, 20.7}}, label: 'Breaking Bad'
+                Other, 0x1186351d0, {{316.3, 66.0}, {65.7, 36.0}}, label: 'Done'
+                  Other, 0x1186352f0, {{316.3, 66.0}, {65.7, 36.0}}
+                    Button, 0x118635410, {{316.3, 66.0}, {65.7, 36.0}}, label: 'Done'
+              Other, 0x118635530, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x118635650, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x118635770, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x118635890, {{0.0, 0.0}, {402.0, 874.0}}
+                      ScrollView, 0x1186359b0, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x118635ad0, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x118635bf0, {{0.0, 0.0}, {402.0, 170.8}}
+                        Other, 0x118635d10, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x118635e30, {{0.0, 116.0}, {402.0, 2133.7}}
+                          ScrollView, 0x118635f50, {{34.0, 116.0}, {334.0, 33.7}}
+                            Other, 0x118636070, {{34.0, 116.0}, {400.7, 33.7}}
+                              Button, 0x118636190, {{34.0, 121.0}, {72.3, 23.7}}, label: 'Season 1'
+                              Button, 0x1186362b0, {{113.3, 121.0}, {74.0, 23.7}}, label: 'Season 2'
+                              Button, 0x1186363d0, {{194.3, 121.0}, {74.3, 23.7}}, label: 'Season 3'
+                              Button, 0x1186364f0, {{275.7, 121.0}, {74.7, 23.7}}, label: 'Season 4'
+                              Button, 0x118636610, {{357.3, 121.0}, {77.3, 23.7}}, label: 'Season 5'
+                          Other, 0x118636730, {{34.0, 159.7}, {334.0, 1424.7}}
+                            Button, 0x118636850, {{34.0, 159.7}, {334.0, 115.7}}, label: 'Play S5 E1: Episode 1'
+                              StaticText, 0x118636970, {{200.0, 165.7}, {92.3, 20.3}}, label: '1. Episode 1'
+                              StaticText, 0x118636a90, {{200.0, 189.0}, {159.0, 19.3}}, label: '2013-08-11 · 47 min · IMDb 9.0'
+                              StaticText, 0x118636bb0, {{200.0, 211.3}, {32.0, 19.3}}, label: 'Play'
+                              StaticText, 0x118636cd0, {{40.0, 253.7}, {118.3, 15.7}}, label: 'A stand-in episode.'
+                            Button, 0x118636df0, {{332.7, 287.0}, {26.7, 26.7}}, identifier: 'arrow.down.circle', label: 'Download Breaking Bad S5 E1'
+                            Button, 0x118636f10, {{34.0, 331.3}, {334.0, 115.7}}, label: 'Play S5 E2: Episode 2'
+                              StaticText, 0x118637030, {{200.0, 337.3}, {97.3, 20.3}}, label: '2. Episode 2'
+                              StaticText, 0x118637150, {{200.0, 360.7}, {159.0, 19.3}}, label: '2013-08-11 · 47 min · IMDb 9.0'
+                              StaticText, 0x118637270, {{200.0, 383.0}, {32.0, 19.3}}, label: 'Play'
+                              StaticText, 0x118637390, {{40.0, 425.3}, {118.3, 15.7}}, label: 'A stand-in episode.'
+                            Button, 0x1186374b0, {{332.7, 458.7}, {26.7, 26.7}}, identifier: 'arrow.down.circle', label: 'Download Breaking Bad S5 E2'
+                            Button, 0x1186375d0, {{34.0, 503.0}, {334.0, 115.7}}, label: 'Resume S5 E3: Episode 3'
+                              StaticText, 0x1186376f0, {{200.0, 509.0}, {97.7, 20.3}}, label: '3. Episode 3'
+                              StaticText, 0x118637810, {{200.0, 532.3}, {159.0, 19.3}}, label: '2013-08-11 · 47 min · IMDb 9.0'
+                              StaticText, 0x118637930, {{200.0, 554.7}, {110.3, 19.3}}, label: 'Resume 20:00'
+                              StaticText, 0x118637a50, {{40.0, 597.0}, {118.3, 15.7}}, label: 'A stand-in episode.'
+                            Button, 0x118637b70, {{332.7, 630.3}, {26.7, 26.7}}, identifier: 'arrow.down.circle', label: 'Download Breaking Bad S5 E3'
+                            Button, 0x118637c90, {{34.0, 674.7}, {334.0, 115.7}}, label: 'Play S5 E4: Episode 4'
+                              StaticText, 0x118637db0, {{200.0, 680.7}, {98.3, 20.3}}, label: '4. Episode 4'
+                              StaticText, 0x118637ed0, {{200.0, 704.0}, {159.0, 19.3}}, label: '2013-08-11 · 47 min · IMDb 9.0'
+                              StaticText, 0x118637ff0, {{200.0, 726.3}, {32.0, 19.3}}, label: 'Play'
+                              StaticText, 0x118638110, {{40.0, 768.7}, {118.3, 15.7}}, label: 'A stand-in episode.'
+                            Button, 0x118638230, {{332.7, 802.0}, {26.7, 26.7}}, identifier: 'arrow.down.circle', label: 'Download Breaking Bad S5 E4'
+                            Button, 0x118638350, {{34.0, 846.3}, {334.0, 115.7}}, label: 'Play S5 E5: Episode 5'
+                              StaticText, 0x118638470, {{200.0, 852.3}, {97.3, 20.3}}, label: '5. Episode 5'
+                              StaticText, 0x118638590, {{200.0, 875.7}, {159.0, 19.3}}, label: '2013-08-11 · 47 min · IMDb 9.0'
+                              StaticText, 0x1186386b0, {{200.0, 898.0}, {32.0, 19.3}}, label: 'Play'
+                              StaticText, 0x1186387d0, {{40.0, 940.3}, {118.3, 15.7}}, label: 'A stand-in episode.'
+                            Button, 0x1186388f0, {{332.7, 973.7}, {26.7, 26.7}}, identifier: 'arrow.down.circle', label: 'Download Breaking Bad S5 E5'
+                            Button, 0x118638a10, {{34.0, 1018.0}, {334.0, 115.7}}, label: 'Play S5 E6: Episode 6'
+                              StaticText, 0x118638b30, {{200.0, 1024.0}, {98.0, 20.3}}, label: '6. Episode 6'
+                              StaticText, 0x118638c50, {{200.0, 1047.3}, {159.0, 19.3}}, label: '2013-08-11 · 47 min · IMDb 9.0'
+                              StaticText, 0x118638d70, {{200.0, 1069.7}, {32.0, 19.3}}, label: 'Play'
+                              StaticText, 0x118638e90, {{40.0, 1112.0}, {118.3, 15.7}}, label: 'A stand-in episode.'
+                            Button, 0x118638fb0, {{332.7, 1145.3}, {26.7, 26.7}}, identifier: 'arrow.down.circle', label: 'Download Breaking Bad S5 E6'
+                            Button, 0x1186390d0, {{34.0, 1189.7}, {334.0, 115.7}}, label: 'Play S5 E7: Episode 7'
+                              StaticText, 0x1186391f0, {{200.0, 1195.7}, {94.3, 20.3}}, label: '7. Episode 7'
+                              StaticText, 0x118639310, {{200.0, 1219.0}, {159.0, 19.3}}, label: '2013-08-11 · 47 min · IMDb 9.0'
+                              StaticText, 0x118639430, {{200.0, 1241.3}, {32.0, 19.3}}, label: 'Play'
+                              StaticText, 0x118639550, {{40.0, 1283.7}, {118.3, 15.7}}, label: 'A stand-in episode.'
+                            Button, 0x118639670, {{332.7, 1317.0}, {26.7, 26.7}}, identifier: 'arrow.down.circle', label: 'Download Breaking Bad S5 E7'
+                            Button, 0x118639790, {{34.0, 1361.3}, {334.0, 96.0}}, label: 'Play S5 E8: Episode 8'
+                              StaticText, 0x1186398b0, {{200.0, 1367.3}, {98.3, 20.3}}, label: '8. Episode 8'
+                              StaticText, 0x1186399d0, {{200.0, 1390.7}, {159.0, 19.3}}, label: '2013-08-11 · 47 min · IMDb 9.0'
+                              StaticText, 0x118639af0, {{200.0, 1413.0}, {32.0, 19.3}}, label: 'Play'
+                            Button, 0x118639c10, {{332.7, 1469.0}, {26.7, 26.7}}, identifier: 'arrow.down.circle', label: 'Download Breaking Bad S5 E8'
+                            StaticText, 0x118639d30, {{200.0, 1519.3}, {98.0, 20.3}}, label: '9. Episode 9'
+                            StaticText, 0x118639e50, {{200.0, 1542.7}, {146.7, 19.3}}, label: '2013-08-11 · 47 min'
+                            StaticText, 0x118639f70, {{200.0, 1565.0}, {58.3, 19.3}}, label: 'Missing'
+                        Other, 0x11863a090, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 3 pages', value: 0%
+                          Other, 0x11863a1b0, {{396.0, 119.0}, {3.0, 264.0}}
+                        Other, 0x11863a2d0, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 3 pages', value: 0%
+                          Other, 0x11863a3f0, {{396.0, 119.0}, {3.0, 264.0}}
+              Other, 0x11863a510, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x11863a630, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x11863a750, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x11863a870, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x11863a990, {{0.0, 0.0}, {402.0, 874.0}}
+            Image, 0x11863aab0, {{-576.0, 0.0}, {1554.0, 874.0}}
+            StaticText, 0x11863abd0, {{169.5, 358.7}, {63.0, 17.0}}, label: 'UP NEXT'
+            StaticText, 0x11863acf0, {{52.8, 388.7}, {296.3, 37.0}}, label: 'Breaking Bad · S5 E5'
+            StaticText, 0x11863ae10, {{157.5, 438.7}, {87.0, 24.0}}, label: 'Episode 5'
+            StaticText, 0x11863af30, {{154.7, 475.7}, {92.7, 20.3}}, identifier: 'upnext-countdown', label: 'Starting in 9'
+            Button, 0x11863b050, {{118.0, 509.0}, {91.7, 34.3}}, identifier: 'upnext-play', label: 'Play now'
+            Button, 0x11863b170, {{222.7, 509.0}, {61.7, 34.3}}, identifier: 'upnext-back', label: 'Back'
+Path to element:
+ →Application, 0x118627e50, pid: 40557, label: 'Afterglow'
+Query chain:
+ →Find: Target Application 'com.lasmith1689.slot03'
+  Output: {
+    Application, 0x1176facb0, pid: 40557, label: 'Afterglow'
+  }
+)

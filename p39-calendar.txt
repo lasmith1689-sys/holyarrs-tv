@@ -1,0 +1,101 @@
+Optional(Attributes: Application, 0x119b791d0, pid: 55698, label: 'Afterglow'
+Element subtree:
+ →Application, 0x119b791d0, pid: 55698, label: 'Afterglow'
+    Window (Main), 0x119b77c40, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x119b7bcb0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x119b7bdd0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x119b7ba10, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x119b7bb30, {{0.0, 0.0}, {402.0, 874.0}}
+              Image, 0x119b7bef0, {{82.0, -71.0}, {320.0, 269.0}}, label: 'Rays'
+              Other, 0x119b7c010, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x119b7c130, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x119b7c250, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x119b7c370, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x119b7c490, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x119b7c5b0, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x119b7c6d0, {{0.0, 0.0}, {402.0, 874.0}}
+                            NavigationBar, 0x119b7c7f0, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
+                              Button, 0x119b7c910, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
+                            Other, 0x119b7ca30, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x119b7cb50, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x119b7cc70, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x119b7cd90, {{0.0, 0.0}, {402.0, 874.0}}
+                                    SegmentedControl, 0x119b7ceb0, {{34.0, 129.0}, {320.0, 31.0}}
+                                      Button, 0x119b7cfd0, {{34.0, 129.0}, {80.0, 32.0}}, label: 'Downloads'
+                                      Button, 0x119b7d0f0, {{114.0, 129.0}, {80.0, 32.0}}, label: 'Requests'
+                                      Button, 0x119b7d210, {{194.0, 129.0}, {80.0, 32.0}}, label: 'Calendar', Selected
+                                      Button, 0x119b7d330, {{274.0, 129.0}, {80.0, 32.0}}, label: 'Watched'
+                                    ScrollView, 0x119b7d450, {{0.0, 160.0}, {402.0, 714.0}}
+                                      Other, 0x119b7d570, {{0.0, 160.0}, {402.0, 607.7}}
+                                        StaticText, 0x119b7d690, {{34.0, 177.0}, {176.0, 42.0}}, label: 'Coming up'
+                                        StaticText, 0x119b7d7b0, {{34.0, 236.0}, {195.7, 20.3}}, label: 'Saturday, November 21'
+                                        ScrollView, 0x119b7d8d0, {{0.0, 263.3}, {402.0, 221.7}}
+                                          Other, 0x119b7d9f0, {{0.0, 263.3}, {173.0, 221.7}}
+                                            Other, 0x119b7db10, {{33.5, 275.8}, {106.0, 196.0}}
+                                              Button, 0x119b7dc30, {{33.5, 275.8}, {106.0, 196.0}}, label: 'Breaking Bad'
+                                                StaticText, 0x119b7dd50, {{54.0, 338.3}, {65.0, 33.7}}, label: 'Breaking Bad'
+                                                Image, 0x119b7de70, {{34.0, 276.3}, {105.0, 157.7}}
+                                                StaticText, 0x119b7df90, {{48.3, 283.3}, {81.7, 14.3}}, label: 'IN LIBRARY'
+                                                StaticText, 0x119b7e0b0, {{34.0, 439.8}, {83.7, 15.7}}, label: 'Breaking Bad'
+                                                StaticText, 0x119b7e1d0, {{34.0, 457.5}, {105.0, 14.3}}, label: 'S6 E1 · Pilot (again)'
+                                        StaticText, 0x119b7e2f0, {{34.0, 501.8}, {173.3, 20.3}}, label: 'Friday, November 27'
+                                        ScrollView, 0x119b7e410, {{0.0, 529.3}, {402.0, 221.3}}
+                                          Other, 0x119b7e530, {{0.0, 529.3}, {173.0, 221.3}}
+                                            Other, 0x119b7e650, {{33.5, 541.8}, {106.0, 196.0}}
+                                              Button, 0x119b7e770, {{33.5, 541.8}, {106.0, 196.0}}, label: 'Interstellar, 2014'
+                                                StaticText, 0x119b7e890, {{48.3, 603.5}, {76.3, 17.0}}, label: 'Interstellar'
+                                                StaticText, 0x119b7e9b0, {{72.3, 624.5}, {28.3, 14.3}}, label: '2014'
+                                                Image, 0x119b7ead0, {{34.0, 542.3}, {105.0, 157.7}}
+                                                StaticText, 0x119b7ebf0, {{48.3, 549.3}, {81.7, 14.3}}, label: 'IN LIBRARY'
+                                                StaticText, 0x119b7ed10, {{34.0, 705.8}, {69.0, 15.7}}, label: 'Interstellar'
+                                                StaticText, 0x119b7ee30, {{34.0, 723.5}, {80.3, 14.3}}, label: 'Digital release'
+                                      Other, 0x119b7ef50, {{0.0, 160.0}, {402.0, 714.0}}
+                                        Other, 0x119b7f070, {{0.0, 726.2}, {402.0, 147.8}}
+                                      Other, 0x119b7f190, {{0.0, 160.0}, {402.0, 714.0}}
+                                      Other, 0x119b7f2b0, {{369.0, 188.0}, {30.0, 603.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                        Other, 0x119b7f3d0, {{396.0, 709.0}, {3.0, 195.0}}
+                                      Other, 0x119b7f4f0, {{369.0, 188.0}, {30.0, 603.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                        Other, 0x119b7f610, {{396.0, 709.0}, {3.0, 195.0}}
+                            Other, 0x119b7f730, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x119b7f850, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x119b7f970, {{0.0, 791.0}, {402.0, 83.0}}
+                  Other, 0x119b7fa90, {{0.0, 0.0}, {402.0, 874.0}}
+                    TabBar, 0x119b7fbb0, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                      Other, 0x119b7fcd0, {{21.0, 791.0}, {360.0, 62.0}}
+                        Other, 0x119b7fdf0, {{21.0, 791.0}, {74.0, 54.0}}
+                        Other, 0x119b7ff10, {{21.0, 791.0}, {360.0, 62.0}}
+                          Button, 0x119b80030, {{25.0, 795.0}, {74.0, 54.0}}, label: 'Home', Selected
+                            Image, 0x119b80150, {{45.0, 801.0}, {33.3, 28.0}}, identifier: 'house.fill', label: 'home'
+                          Button, 0x119b80270, {{91.4, 795.0}, {74.0, 54.0}}, label: 'Live'
+                            Image, 0x119b80390, {{111.4, 802.7}, {33.7, 24.7}}, identifier: 'dot.radiowaves.left.and.right', label: 'radio'
+                          Button, 0x119b804b0, {{157.8, 795.0}, {74.0, 54.0}}, label: 'Library'
+                            Image, 0x119b805d0, {{177.8, 800.0}, {33.3, 29.3}}, identifier: 'books.vertical.fill', label: 'Bookshelf'
+                          Button, 0x119b806f0, {{224.2, 795.0}, {74.0, 54.0}}, label: 'Sports'
+                            Image, 0x119b80810, {{243.2, 802.3}, {36.3, 25.0}}, identifier: 'sportscourt.fill', label: 'sportscourt.fill'
+                          Button, 0x119b80930, {{290.7, 795.0}, {86.3, 54.0}}, label: 'Downloads'
+                            Image, 0x119b80a50, {{320.7, 801.3}, {27.3, 27.3}}, identifier: 'arrow.down.circle.fill', label: 'Arrow Down Circle'
+                        Other, 0x119b80b70, {{25.0, 795.0}, {74.0, 54.0}}
+                          Other, 0x119b80c90, {{25.0, 795.0}, {74.0, 54.0}}
+                            Other, 0x119b80db0, {{25.0, 795.0}, {74.0, 54.0}}
+                            Other, 0x119b80ed0, {{25.0, 795.0}, {74.0, 54.0}}
+                              Other, 0x119b80ff0, {{25.0, 795.0}, {74.0, 54.0}}
+                                Other, 0x119b81110, {{25.0, 795.0}, {74.0, 54.0}}
+                                  Other, 0x119b81230, {{25.0, 795.0}, {74.0, 54.0}}
+                                Other, 0x119b81350, {{25.0, 795.0}, {74.0, 54.0}}
+                              Other, 0x119b81470, {{25.0, 795.0}, {74.0, 54.0}}
+                  Other, 0x119b81590, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x119b816b0, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x119b817d0, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x119b818f0, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x119b81a10, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x119b81b30, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x119b81c50, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x119b81d70, {{0.0, 791.0}, {402.0, 83.0}}
+Path to element:
+ →Application, 0x119b791d0, pid: 55698, label: 'Afterglow'
+Query chain:
+ →Find: Target Application 'com.lasmith1689.slot03'
+  Output: {
+    Application, 0x119b822d0, pid: 55698, label: 'Afterglow'
+  }
+)

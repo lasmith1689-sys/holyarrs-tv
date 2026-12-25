@@ -1,0 +1,96 @@
+Optional(Attributes: Application, 0x1064ea800, pid: 67029, label: 'Afterglow'
+Element subtree:
+ →Application, 0x1064ea800, pid: 67029, label: 'Afterglow'
+    Window (Main), 0x10b5e8900, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1063bc8d0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1063bd770, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x106385b20, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10b8bf950, {{0.0, 0.0}, {402.0, 874.0}}
+              Image, 0x10b834920, {{82.0, -71.0}, {320.0, 269.0}}, label: 'Rays'
+              Other, 0x10b84c780, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10b84bf30, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x106355d60, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x10633c580, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x1063145e0, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x10635ccc0, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x10635cde0, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x1063cc4f0, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x1063cc610, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x10635d0e0, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x10635d200, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Image, 0x106385700, {{82.0, -71.0}, {320.0, 269.0}}, label: 'Rays'
+                                    StaticText, 0x106385820, {{16.0, 62.0}, {177.3, 40.7}}, label: 'Downloads'
+                                    Button, 0x1063693c0, {{289.7, 73.3}, {96.3, 18.0}}, label: 'PC queue'
+                                      Image, 0x1063694e0, {{291.7, 75.0}, {17.7, 15.0}}, identifier: 'desktopcomputer', label: 'Computer'
+                                      StaticText, 0x10635d920, {{289.7, 73.3}, {96.3, 18.0}}, label: 'PC queue'
+                                    SegmentedControl, 0x10635da40, {{16.0, 114.7}, {370.0, 31.0}}
+                                      Button, 0x1063681c0, {{16.0, 114.7}, {185.0, 32.0}}, label: 'On My iPhone', Selected
+                                      Button, 0x1063682e0, {{201.0, 114.7}, {185.0, 32.0}}, label: 'Latest Movies'
+                                    CollectionView, 0x1063df200, {{0.0, 157.7}, {402.0, 593.0}}
+                                      Other, 0x1063df320, {{-16.0, -1028.3}, {434.0, 2599.0}}
+                                      Cell, 0x1063cb890, {{16.0, 192.7}, {370.0, 120.0}}
+                                        Other, 0x1063cb9b0, {{16.0, 192.7}, {370.0, 120.0}}
+                                          Other, 0x10635d500, {{16.0, 192.7}, {370.0, 120.0}}
+                                        Other, 0x10635d620, {{16.0, 192.7}, {370.0, 120.0}}
+                                          Other, 0x106367da0, {{16.0, 192.7}, {370.0, 120.0}}
+                                            Other, 0x106367ec0, {{16.0, 192.7}, {370.0, 120.0}}
+                                              Button, 0x1063cbcb0, {{16.0, 192.7}, {370.0, 120.0}}, label: 'Alien, 1979 · 720p · 0 MB'
+                                                Image, 0x1063cbdd0, {{32.0, 207.7}, {60.0, 90.0}}
+                                                StaticText, 0x1063bb790, {{106.0, 233.3}, {40.0, 20.3}}, label: 'Alien'
+                                                StaticText, 0x1063bb8b0, {{106.0, 257.7}, {106.3, 14.3}}, label: '1979 · 720p · 0 MB'
+                                      Cell, 0x1063bdf70, {{16.0, 312.7}, {370.0, 52.0}}
+                                        Other, 0x1063be090, {{16.0, 312.7}, {370.0, 52.0}}
+                                          Other, 0x1063be390, {{16.0, 312.7}, {370.0, 52.0}}
+                                        Other, 0x1063be4b0, {{16.0, 312.7}, {370.0, 52.0}}
+                                          Other, 0x106364040, {{16.0, 312.7}, {370.0, 52.0}}
+                                            Other, 0x106364160, {{16.0, 312.7}, {370.0, 52.0}}
+                                              StaticText, 0x106366680, {{16.0, 312.7}, {370.0, 52.0}}, label: '0 MB on this iPhone. Hold a title for quality options.'
+                                      Other, 0x1063667a0, {{106.0, 311.7}, {264.0, 1.0}}
+                                      Other, 0x1063a77c0, {{369.0, 157.7}, {30.0, 593.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                        Other, 0x1063a78e0, {{396.0, 634.7}, {3.0, 7.0}}
+                                      Other, 0x106385f40, {{369.0, 157.7}, {30.0, 593.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                        Other, 0x106386060, {{396.0, 634.7}, {3.0, 7.0}}
+                                    Button, 0x1063be7b0, {{106.7, 762.7}, {189.0, 20.3}}, label: 'Find movies to download'
+                            Other, 0x1063be8d0, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x106368a00, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x106368b20, {{0.0, 791.0}, {402.0, 83.0}}
+                  Other, 0x1063685e0, {{0.0, 0.0}, {402.0, 874.0}}
+                    TabBar, 0x106368700, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                      Other, 0x1063c2fc0, {{21.0, 791.0}, {360.0, 62.0}}
+                        Other, 0x1063c30e0, {{21.0, 791.0}, {86.3, 54.0}}
+                        Other, 0x106364460, {{21.0, 791.0}, {360.0, 62.0}}
+                          Button, 0x106364580, {{25.0, 795.0}, {74.0, 54.0}}, label: 'Home'
+                            Image, 0x1063c9f70, {{45.0, 801.0}, {33.3, 28.0}}, identifier: 'house.fill', label: 'home'
+                          Button, 0x1063ca090, {{91.4, 795.0}, {74.0, 54.0}}, label: 'Live'
+                            Image, 0x1063bdb50, {{111.4, 802.7}, {33.7, 24.7}}, identifier: 'dot.radiowaves.left.and.right', label: 'radio'
+                          Button, 0x1063bdc70, {{157.8, 795.0}, {74.0, 54.0}}, label: 'Library'
+                            Image, 0x1063bb370, {{177.8, 800.0}, {33.3, 29.3}}, identifier: 'books.vertical.fill', label: 'Bookshelf'
+                          Button, 0x1063bb490, {{224.2, 795.0}, {74.0, 54.0}}, label: 'Sports'
+                            Image, 0x106386360, {{243.2, 802.3}, {36.3, 25.0}}, identifier: 'sportscourt.fill', label: 'sportscourt.fill'
+                          Button, 0x106386480, {{290.7, 795.0}, {86.3, 54.0}}, label: 'Downloads', Selected
+                            Image, 0x10635f660, {{320.7, 801.3}, {27.3, 27.3}}, identifier: 'arrow.down.circle.fill', label: 'Arrow Down Circle'
+                        Other, 0x10635f780, {{290.7, 795.0}, {86.3, 54.0}}
+                          Other, 0x10636a560, {{290.7, 795.0}, {86.3, 54.0}}
+                            Other, 0x10636a680, {{290.7, 795.0}, {86.3, 54.0}}
+                            Other, 0x10b8910c0, {{290.7, 795.0}, {86.3, 54.0}}
+                              Other, 0x10b8911e0, {{290.7, 795.0}, {86.3, 54.0}}
+                                Other, 0x10b85f2f0, {{290.7, 795.0}, {86.3, 54.0}}
+                                  Other, 0x10b85f410, {{290.7, 795.0}, {86.3, 54.0}}
+                                Other, 0x10b834bf0, {{290.7, 795.0}, {86.3, 54.0}}
+                              Other, 0x10b834d10, {{290.7, 795.0}, {86.3, 54.0}}
+                  Other, 0x10b8326d0, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x10b8327f0, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x10b832f10, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x10b833030, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x10b832af0, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x10b832c10, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x10b833f90, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x10b8340b0, {{0.0, 791.0}, {402.0, 83.0}}
+Path to element:
+ →Application, 0x1064ea800, pid: 67029, label: 'Afterglow'
+Query chain:
+ →Find: Target Application 'com.lasmith1689.slot03'
+  Output: {
+    Application, 0x1064ead70, pid: 67029, label: 'Afterglow'
+  }
+)

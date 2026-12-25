@@ -1,0 +1,201 @@
+Optional(Attributes: Application, 0x10b405be0, pid: 26606, label: 'Afterglow'
+Element subtree:
+ →Application, 0x10b405be0, pid: 26606, label: 'Afterglow'
+    Window (Main), 0x106175180, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x106199890, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x106194840, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x106197f90, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1061989c0, {{0.0, 0.0}, {402.0, 874.0}}
+              Image, 0x106194bd0, {{82.0, -71.0}, {320.0, 269.0}}, label: 'Rays'
+              Other, 0x1064a6d00, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1064a1e00, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x1064a8d20, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x1064a8e40, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x1064a8f60, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x1064a9080, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x1064a91a0, {{0.0, 0.0}, {402.0, 874.0}}
+                            NavigationBar, 0x1064a92c0, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
+                              Button, 0x1064a93e0, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
+                            Other, 0x1064a9500, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x1064a9620, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x1064a9740, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x1064a9860, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Image, 0x1064a9980, {{-576.0, 0.0}, {1554.0, 874.0}}
+                                    ScrollView, 0x1064a9aa0, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x1064a9bc0, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x1064a9ce0, {{0.0, 0.0}, {402.0, 170.8}}
+                                        Other, 0x1064a9e00, {{0.0, 726.2}, {402.0, 147.8}}
+                                      Other, 0x1064a9f20, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x1064aa040, {{0.0, 726.2}, {402.0, 147.8}}
+                                          Image, 0x1064aa160, {{-120.0, 731.0}, {642.0, 286.0}}, identifier: 'AdditionalDimmingOverlay'
+                                          Other, 0x1064aa280, {{0.0, 726.2}, {402.0, 147.8}}
+                                            Other, 0x1064aa3a0, {{0.0, 726.2}, {402.0, 147.8}}
+                                          Other, 0x1064aa4c0, {{0.0, 726.2}, {402.0, 147.8}}
+                                            Other, 0x1064aa5e0, {{0.0, 726.2}, {402.0, 147.8}}
+                                            Other, 0x1064aa700, {{0.0, 726.2}, {402.0, 147.8}}
+                                      Other, 0x1064aa820, {{0.0, 116.0}, {402.0, 2103.3}}
+                                        StaticText, 0x1064aa940, {{28.3, 309.5}, {71.3, 57.3}}, label: 'The Matrix'
+                                        StaticText, 0x1064aaa60, {{126.0, 347.0}, {56.0, 28.7}}, label: '1999'
+                                        StaticText, 0x1064aab80, {{192.0, 347.0}, {78.0, 28.7}}, label: '2h 16m'
+                                        StaticText, 0x1064aaca0, {{285.0, 351.7}, {12.0, 19.3}}, label: 'R'
+                                        StaticText, 0x1064aadc0, {{43.5, 370.8}, {41.0, 21.7}}, label: '1999'
+                                        Button, 0x1064aaee0, {{126.0, 381.7}, {88.7, 23.3}}, label: 'IMDb rating 8.7, opens IMDb'
+                                        StaticText, 0x1064ab000, {{229.7, 383.7}, {56.0, 19.3}}, label: '1080p'
+                                        StaticText, 0x1064ab120, {{131.0, 413.0}, {112.0, 19.3}}, label: '4K UPSCALE'
+                                        StaticText, 0x1064ab240, {{128.0, 442.6}, {119.3, 26.3}}, label: 'In library'
+                                        Button, 0x1064ab360, {{16.0, 483.0}, {334.3, 78.7}}, label: 'Resume in 4K from 52:00'
+                                          Image, 0x1064ab480, {{53.7, 496.7}, {17.0, 18.7}}, identifier: 'play.fill', label: 'Play'
+                                          StaticText, 0x1064ab5a0, {{16.0, 483.0}, {334.3, 78.7}}, label: 'Resume in 4K from 52:00'
+                                        Button, 0x1064ab6c0, {{16.0, 574.7}, {145.7, 30.0}}, label: 'Start over'
+                                          Image, 0x1064ab7e0, {{19.0, 579.3}, {21.0, 20.0}}, identifier: 'backward.end', label: 'Go To Start'
+                                          StaticText, 0x1064ab900, {{16.0, 574.7}, {145.7, 30.0}}, label: 'Start over'
+                                        Button, 0x1064aba20, {{16.0, 617.7}, {179.0, 32.7}}, label: 'Play outside'
+                                          Image, 0x1064abb40, {{18.3, 620.0}, {28.0, 28.0}}, identifier: 'sun.max', label: 'Brightness Higher'
+                                          StaticText, 0x1064abc60, {{16.0, 617.7}, {179.0, 32.7}}, label: 'Play outside'
+                                        Button, 0x1064abd80, {{16.0, 663.3}, {152.7, 30.3}}, label: 'Download'
+                                          Button, 0x1064abea0, {{16.0, 663.3}, {152.7, 30.3}}
+                                            Image, 0x1064abfc0, {{18.3, 665.7}, {25.7, 25.7}}, identifier: 'arrow.down.circle', label: 'Arrow Down Circle'
+                                            StaticText, 0x1064ac0e0, {{18.3, 663.6}, {150.3, 30.0}}, label: 'Download'
+                                        StaticText, 0x1064ac200, {{16.0, 697.7}, {359.0, 153.3}}, label: 'Choose a quality to save for offline playback.'
+                                        StaticText, 0x1064ac320, {{16.0, 865.0}, {362.7, 86.0}}, label: 'A hacker learns the world is a simulation and joins the fight against its makers. Thomas Anderson works a quiet desk job by day and breaks into systems by night, until a stranger called Morpheus offers him the truth about the life he thinks he lives. What follows is a war fought in two worlds at once, against machines that can rewrite the rules of the one he grew up in, and a choice about who he is.'
+                                        Button, 0x1064ac440, {{16.0, 955.0}, {51.3, 26.3}}, label: 'More'
+                                        StaticText, 0x1064ae440, {{16.0, 995.3}, {342.0, 24.0}}, label: 'Action · Science Fiction · mind-bending'
+                                        Other, 0x1064ae560, {{28.0, 1045.5}, {296.0, 270.8}}
+                                          Image, 0x1064ae680, {{32.7, 1049.0}, {53.0, 53.0}}, identifier: 'arrow.down.circle.fill', label: 'Arrow Down Circle'
+                                          StaticText, 0x1064ae7a0, {{96.3, 1045.5}, {120.0, 60.0}}, label: 'Downloading'
+                                          StaticText, 0x1064ae8c0, {{227.3, 1065.8}, {24.3, 19.3}}, label: '4K'
+                                          StaticText, 0x1064ae9e0, {{270.3, 1061.2}, {53.7, 28.7}}, label: '18%'
+                                          ProgressIndicator, 0x1064aeb00, {{28.0, 1110.7}, {296.0, 4.0}}, value: 18%
+                                            ProgressIndicator, 0x1064aec20, {{28.0, 1100.7}, {296.0, 24.0}}, value: 18%
+                                          StaticText, 0x1064aed40, {{28.0, 1119.7}, {252.7, 48.0}}, label: '10.4 of 58.0 GB · 61 MB/s · 9 min left'
+                                          Button, 0x1064aee60, {{28.0, 1172.7}, {242.3, 74.0}}, label: 'Play now while it downloads'
+                                            Image, 0x1064c0b00, {{52.3, 1185.7}, {15.7, 17.3}}, identifier: 'play.fill', label: 'Play'
+                                            StaticText, 0x1064c0c20, {{28.0, 1172.7}, {242.3, 74.0}}, label: 'Play now while it downloads'
+                                          StaticText, 0x1064c0d40, {{28.0, 1251.7}, {287.7, 64.7}}, label: 'It finishes downloading before the film could catch up, so it plays start to finish.'
+                                        StaticText, 0x1064c0e60, {{34.0, 1367.3}, {206.0, 37.0}}, label: 'Cast and crew'
+                                        ScrollView, 0x1064c0f80, {{0.0, 1412.3}, {402.0, 156.3}}
+                                          Other, 0x1064c10a0, {{0.0, 1412.3}, {455.0, 156.3}}
+                                            Other, 0x1064c11c0, {{37.5, 1406.3}, {380.0, 149.3}}
+                                              Button, 0x1064c12e0, {{37.5, 1406.3}, {77.0, 149.3}}, label: 'Keanu Reeves, Neo'
+                                                StaticText, 0x1064c1400, {{68.0, 1449.0}, {16.0, 28.7}}, label: 'K'
+                                                Image, 0x1064c1520, {{38.0, 1406.3}, {76.0, 114.0}}
+                                                StaticText, 0x1064c1640, {{39.0, 1506.3}, {74.0, 24.0}}, label: 'Keanu Reeves'
+                                                StaticText, 0x1064bb8a0, {{60.3, 1535.3}, {31.3, 20.3}}, label: 'Neo'
+                                              Button, 0x1064bb9c0, {{136.5, 1406.3}, {81.0, 149.3}}, label: 'Carrie-Anne Moss, Trinity'
+                                                StaticText, 0x1064bbae0, {{168.3, 1449.0}, {17.3, 28.7}}, label: 'C'
+                                                Image, 0x1064bbc00, {{139.0, 1406.3}, {76.0, 114.0}}
+                                                StaticText, 0x1064bbd20, {{136.5, 1506.3}, {81.0, 24.0}}, label: 'Carrie-Anne Moss'
+                                                StaticText, 0x1064bbe40, {{153.5, 1535.3}, {47.0, 20.3}}, label: 'Trinity'
+                                              Button, 0x1064bbf60, {{238.2, 1406.3}, {79.7, 149.3}}, label: 'Laurence Fishburne, Morpheus'
+                                                StaticText, 0x1064e8a60, {{271.3, 1449.0}, {13.3, 28.7}}, label: 'L'
+                                                Image, 0x1064e8b80, {{240.0, 1406.3}, {76.0, 114.0}}
+                                                StaticText, 0x1064e8ca0, {{238.2, 1506.3}, {79.7, 24.0}}, label: 'Laurence Fishburne'
+                                                StaticText, 0x1064e8dc0, {{239.5, 1535.3}, {77.0, 20.3}}, label: 'Morpheus'
+                                              Button, 0x1064e8ee0, {{340.5, 1406.3}, {77.0, 149.3}}, label: 'Hugo Weaving, Agent Smith'
+                                                StaticText, 0x1064e9000, {{370.0, 1449.0}, {18.0, 28.7}}, label: 'H'
+                                                Image, 0x1064e9120, {{341.0, 1406.3}, {76.0, 114.0}}
+                                                StaticText, 0x1064e9240, {{346.0, 1506.3}, {66.0, 24.0}}, label: 'Hugo Weaving'
+                                                StaticText, 0x1064e9360, {{342.5, 1535.3}, {73.0, 20.3}}, label: 'Agent Smith'
+                                        StaticText, 0x1064e9480, {{34.0, 1593.7}, {307.0, 37.0}}, label: 'The Matrix Collection'
+                                        ScrollView, 0x1064e95a0, {{0.0, 1638.7}, {402.0, 241.0}}
+                                          Other, 0x1064e96c0, {{0.0, 1638.7}, {297.0, 241.0}}
+                                            Other, 0x1064e97e0, {{33.5, 1651.2}, {230.0, 215.3}}
+                                              Button, 0x1064e9900, {{33.5, 1651.2}, {106.0, 215.3}}, label: 'The Matrix, 1999'
+                                                StaticText, 0x1064e9a20, {{50.8, 1689.0}, {71.3, 57.3}}, label: 'The Matrix'
+                                                StaticText, 0x1064e9b40, {{66.0, 1750.3}, {41.0, 21.7}}, label: '1999'
+                                                Image, 0x1064e9c60, {{34.0, 1651.7}, {105.0, 157.7}}
+                                                StaticText, 0x1064e9d80, {{34.0, 1815.2}, {98.3, 26.3}}, label: 'The Matrix'
+                                                StaticText, 0x1064e9ea0, {{34.0, 1843.5}, {43.3, 23.0}}, label: '1999'
+                                              Button, 0x1064e9fc0, {{157.5, 1651.2}, {106.0, 215.3}}, label: 'The Matrix Reloaded, 2003'
+                                                StaticText, 0x1064ea0e0, {{170.8, 1660.3}, {79.3, 114.7}}, label: 'The Matrix Reloaded'
+                                                StaticText, 0x1064ea200, {{189.0, 1779.0}, {43.0, 21.7}}, label: '2003'
+                                                Image, 0x1064ea320, {{158.0, 1651.7}, {105.0, 157.7}}
+                                                StaticText, 0x1064ea440, {{158.0, 1815.2}, {98.3, 26.3}}, label: 'The Matrix Reloaded'
+                                                StaticText, 0x1064ea560, {{158.0, 1843.5}, {45.3, 23.0}}, label: '2003'
+                                        StaticText, 0x1064ba330, {{34.0, 1904.5}, {191.0, 37.0}}, label: 'More like this'
+                                        ScrollView, 0x1064ba450, {{0.0, 1949.7}, {402.0, 240.7}}
+                                          Other, 0x1064ba570, {{0.0, 1949.7}, {793.0, 240.7}}
+                                            Other, 0x1064ba690, {{33.5, 1962.2}, {726.0, 215.3}}
+                                              Button, 0x1064ba7b0, {{33.5, 1962.2}, {106.0, 215.3}}, label: 'The Dark Knight, 2008'
+                                                StaticText, 0x1064ba8d0, {{49.5, 1985.7}, {74.0, 86.0}}, label: 'The Dark Knight'
+                                                StaticText, 0x1064ba9f0, {{64.8, 2075.7}, {43.3, 21.7}}, label: '2008'
+                                                Image, 0x1064bab10, {{34.0, 1962.7}, {105.0, 157.7}}
+                                                StaticText, 0x1064bb260, {{34.0, 2126.2}, {95.3, 26.3}}, label: 'The Dark Knight'
+                                                StaticText, 0x1064bb380, {{34.0, 2154.5}, {45.7, 23.0}}, label: '2008'
+                                              Button, 0x1064bb4a0, {{157.5, 1962.2}, {106.0, 215.3}}, label: 'Pulp Fiction, 1994'
+                                                StaticText, 0x1064bb5c0, {{172.5, 2000.0}, {76.0, 57.3}}, label: 'Pulp Fiction'
+                                                StaticText, 0x1064c1950, {{189.8, 2061.3}, {41.3, 21.7}}, label: '1994'
+                                                Image, 0x1064c1a70, {{158.0, 1962.7}, {105.0, 157.7}}
+                                                StaticText, 0x1064c1b90, {{158.0, 2126.2}, {103.0, 26.3}}, label: 'Pulp Fiction'
+                                                StaticText, 0x1064c1cb0, {{158.0, 2154.5}, {43.3, 23.0}}, label: '1994'
+                                              Button, 0x1064c1dd0, {{281.5, 1962.2}, {106.0, 215.3}}, label: 'Forrest Gump, 1994'
+                                                StaticText, 0x1064c1ef0, {{291.8, 2000.0}, {85.3, 57.3}}, label: 'Forrest Gump'
+                                                StaticText, 0x1064c2010, {{313.8, 2061.3}, {41.3, 21.7}}, label: '1994'
+                                                Image, 0x1064c2130, {{282.0, 1962.7}, {105.0, 157.7}}
+                                                StaticText, 0x1064c2250, {{282.0, 2126.2}, {88.0, 26.3}}, label: 'Forrest Gump'
+                                                StaticText, 0x1064c2370, {{282.0, 2154.5}, {43.3, 23.0}}, label: '1994'
+                                              Button, 0x1064c2490, {{405.5, 1962.2}, {106.0, 215.3}}, label: 'Fight Club, 1999'
+                                                StaticText, 0x1064c25b0, {{427.3, 2000.0}, {62.3, 57.3}}, label: 'Fight Club'
+                                                StaticText, 0x1064c26d0, {{438.0, 2061.3}, {41.0, 21.7}}, label: '1999'
+                                                Image, 0x1064c5a50, {{406.0, 1962.7}, {105.0, 157.7}}
+                                                StaticText, 0x1064c5b70, {{406.0, 2126.2}, {102.3, 26.3}}, label: 'Fight Club'
+                                                StaticText, 0x1064c5c90, {{406.0, 2154.5}, {43.3, 23.0}}, label: '1999'
+                                              Button, 0x1064c5db0, {{529.5, 1962.2}, {106.0, 215.3}}, label: 'The Lord of the Rings: The Fellowship of the Ring, 2001'
+                                                StaticText, 0x1064c5ed0, {{538.5, 1971.3}, {88.0, 114.7}}, label: 'The Lord of the Rings: The Fellowship of the Ring'
+                                                StaticText, 0x1064c5ff0, {{562.3, 2090.0}, {40.3, 21.7}}, label: '2001'
+                                                Image, 0x1064c6110, {{530.0, 1962.7}, {105.0, 157.7}}
+                                                StaticText, 0x1064c6230, {{530.0, 2126.2}, {105.0, 26.3}}, label: 'The Lord of the Rings: The Fellowship of the Ring'
+                                                StaticText, 0x1064c6350, {{530.0, 2154.5}, {42.3, 23.0}}, label: '2001'
+                                              Button, 0x1064c6470, {{653.5, 1962.2}, {106.0, 215.3}}, label: 'Blade Runner, 1982'
+                                                StaticText, 0x1064c6590, {{666.0, 2000.0}, {81.0, 57.3}}, label: 'Blade Runner'
+                                                StaticText, 0x1064c66b0, {{686.3, 2061.3}, {40.3, 21.7}}, label: '1982'
+                                                Image, 0x1064c67d0, {{654.0, 1962.7}, {105.0, 157.7}}
+                                                StaticText, 0x1064c68f0, {{654.0, 2126.2}, {104.7, 26.3}}, label: 'Blade Runner'
+                                                StaticText, 0x1064c6a10, {{654.0, 2154.5}, {42.7, 23.0}}, label: '1982'
+                                      Other, 0x1064c6b30, {{369.0, 116.0}, {30.0, 675.0}}, label: 'Vertical scroll bar, 4 pages', value: 0%
+                                        Other, 0x1064c6c50, {{396.0, 119.0}, {3.0, 298.0}}
+                                      Other, 0x1064c6d70, {{369.0, 116.0}, {30.0, 675.0}}, label: 'Vertical scroll bar, 4 pages', value: 0%
+                                        Other, 0x1064c6e90, {{396.0, 119.0}, {3.0, 298.0}}
+                            Other, 0x1064c6fb0, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x1064c70d0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1064c71f0, {{0.0, 791.0}, {402.0, 83.0}}
+                  Other, 0x1064c7310, {{0.0, 0.0}, {402.0, 874.0}}
+                    TabBar, 0x1064c7430, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                      Other, 0x1064c7550, {{21.0, 791.0}, {360.0, 62.0}}
+                        Other, 0x1063cc7f0, {{21.0, 791.0}, {74.0, 54.0}}
+                        Other, 0x1064c7670, {{21.0, 791.0}, {360.0, 62.0}}
+                          Button, 0x1064c7790, {{25.0, 795.0}, {74.0, 54.0}}, label: 'Home', Selected
+                            Image, 0x1064c78b0, {{45.0, 801.0}, {33.3, 28.0}}, identifier: 'house.fill', label: 'home'
+                          Button, 0x1064c79d0, {{91.4, 795.0}, {74.0, 54.0}}, label: 'Live'
+                            Image, 0x1064c7af0, {{111.4, 802.7}, {33.7, 24.7}}, identifier: 'dot.radiowaves.left.and.right', label: 'radio'
+                          Button, 0x1064c7c10, {{157.8, 795.0}, {74.0, 54.0}}, label: 'Library'
+                            Image, 0x1064c7d30, {{177.8, 800.0}, {33.3, 29.3}}, identifier: 'books.vertical.fill', label: 'Bookshelf'
+                          Button, 0x1064c7e50, {{224.2, 795.0}, {74.0, 54.0}}, label: 'Sports'
+                            Image, 0x1064c7f70, {{243.2, 802.3}, {36.3, 25.0}}, identifier: 'sportscourt.fill', label: 'sportscourt.fill'
+                          Button, 0x1064c8090, {{290.7, 795.0}, {86.3, 54.0}}, label: 'Downloads'
+                            Image, 0x1064c81b0, {{320.7, 801.3}, {27.3, 27.3}}, identifier: 'arrow.down.circle.fill', label: 'Arrow Down Circle'
+                        Other, 0x1064c82d0, {{25.0, 795.0}, {74.0, 54.0}}
+                          Other, 0x1064c83f0, {{25.0, 795.0}, {74.0, 54.0}}
+                            Other, 0x1064c8510, {{25.0, 795.0}, {74.0, 54.0}}
+                            Other, 0x1064c8630, {{25.0, 795.0}, {74.0, 54.0}}
+                              Other, 0x1064c8750, {{25.0, 795.0}, {74.0, 54.0}}
+                                Other, 0x1064c8870, {{25.0, 795.0}, {74.0, 54.0}}
+                                  Other, 0x1064c8990, {{25.0, 795.0}, {74.0, 54.0}}
+                                Other, 0x1064c8ab0, {{25.0, 795.0}, {74.0, 54.0}}
+                              Other, 0x1064c8bd0, {{25.0, 795.0}, {74.0, 54.0}}
+                  Other, 0x1064c8cf0, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x1064c8e10, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x1064c8f30, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x1064c9050, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x1064c9170, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x1064c9290, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x1064c93b0, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x1064c94d0, {{0.0, 791.0}, {402.0, 83.0}}
+Path to element:
+ →Application, 0x10b405be0, pid: 26606, label: 'Afterglow'
+Query chain:
+ →Find: Target Application 'com.lasmith1689.slot03'
+  Output: {
+    Application, 0x1063cc3d0, pid: 26606, label: 'Afterglow'
+  }
+)
